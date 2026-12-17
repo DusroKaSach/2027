@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Dusro Ka Sach • 2027 Friend Report Card</title>
+<title>2027 Story Card • Funny & Emotional</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   body {
@@ -12,14 +12,14 @@
   }
   .bg-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
   .app { position: relative; z-index: 1; width: 100%; max-width: 430px; padding-bottom: 24px; }
-  .header { text-align: center; margin: 6px 0 14px; }
+  .header { text-align: center; margin: 6px 0 12px; }
   .pill {
     display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 1px;
     padding: 4px 10px; border-radius: 20px; background: rgba(255,77,148,0.18);
     border: 1px solid rgba(255,77,148,0.45); color: #ff8dc0; margin-bottom: 6px;
   }
   .header h1 {
-    font-size: 25px; font-weight: 900;
+    font-size: 24px; font-weight: 900;
     background: linear-gradient(90deg, #ff5ea8, #ffd166, #00f5d4);
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   }
@@ -28,7 +28,7 @@
   .nav a { flex: 1; text-align: center; padding: 10px 6px; border-radius: 10px; color: #a1a1b5; font-weight: 700; font-size: 13px; text-decoration: none; }
   .nav a.active { background: linear-gradient(135deg, #ff4d94, #7b61ff); color: #fff; }
   .card {
-    background: rgba(20, 20, 36, 0.9); border: 1px solid #2d2d4f;
+    background: rgba(20, 20, 36, 0.92); border: 1px solid #2d2d4f;
     border-radius: 20px; padding: 15px; backdrop-filter: blur(8px);
   }
   .preview-wrap { text-align: center; margin-bottom: 14px; }
@@ -46,11 +46,11 @@
   .btn.dark { background: #262645; border: 1px solid #3c3c66; }
   label { display: flex; justify-content: space-between; font-size: 12px; color: #d0d0e6; margin: 11px 0 5px; font-weight: 600; }
   label span.val { color: #ffd166; font-weight: 800; }
-  input[type="text"], textarea {
+  input[type="text"], select {
     width: 100%; padding: 11px 12px; border-radius: 12px;
     border: 1px solid #2f2f52; background: #0c0c19; color: #fff; font-size: 14px; outline: none;
   }
-  input[type="text"]:focus, textarea:focus { border-color: #ff5ea8; }
+  input[type="text"]:focus, select:focus { border-color: #ff5ea8; }
   .photo-btn {
     display: flex; align-items: center; justify-content: center; gap: 8px;
     width: 100%; padding: 10px; border-radius: 12px; border: 1px dashed #ff5ea8;
@@ -63,12 +63,20 @@
     font-size: 11px; font-weight: 700; padding: 6px 10px; border-radius: 20px; cursor: pointer;
   }
   .chip.active { background: linear-gradient(135deg, #ff4d94, #7b61ff); border-color: #fff; color: #fff; }
-  .themes { display: flex; gap: 8px; margin-top: 6px; }
-  .t-btn { flex: 1; padding: 9px; border-radius: 10px; border: 2px solid transparent; color: #fff; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .mood-row { display: flex; gap: 8px; margin-top: 6px; }
+  .mood-btn {
+    flex: 1; padding: 9px; border-radius: 12px; border: 1px solid #3a3a63;
+    background: #1a1a32; color: #fff; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .mood-btn.funny.active { background: linear-gradient(135deg, #ff8a00, #ff4d94); border-color: #fff; }
+  .mood-btn.emo.active { background: linear-gradient(135deg, #6a11cb, #2575fc); border-color: #fff; }
+  .themes { display: flex; gap: 6px; margin-top: 6px; }
+  .t-btn { flex: 1; padding: 8px 4px; border-radius: 10px; border: 2px solid transparent; color: #fff; font-size: 11px; font-weight: 800; cursor: pointer; }
   .t-btn.selected { border-color: #fff; }
   .t-cyber { background: linear-gradient(135deg, #1b0633, #ff4d94); }
   .t-gold { background: linear-gradient(135deg, #1c1303, #d4a017); }
   .t-aqua { background: linear-gradient(135deg, #031926, #00d4aa); }
+  .t-sunset { background: linear-gradient(135deg, #2b0f18, #ff6b35); }
   .note { font-size: 11px; color: #8c8ca6; text-align: center; margin-top: 12px; }
 </style>
 </head>
@@ -77,13 +85,13 @@
 
 <div class="app">
   <div class="header">
-    <div class="pill">✨ 2027 EDITION • VIRAL CARD</div>
+    <div class="pill">✨ 2027 • FOR EVERYONE</div>
     <h1>Dusro Ka Sach</h1>
-    <p>Upload photo, rate your friend & expose the truth</p>
+    <p>Funny & Emotional 2027 cards for Friends, Family & Yourself</p>
   </div>
 
   <div class="nav">
-    <a href="index.html" class="active">Report Card</a>
+    <a href="index.html" class="active">2027 Card</a>
     <a href="secret.html">Secret Box</a>
   </div>
 
@@ -96,77 +104,143 @@
       </div>
     </div>
 
-    <label>Dost Ki Photo Lagao (Optional par BEST)</label>
-    <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="loadPhoto(event)" />
-    <div class="photo-btn" onclick="document.getElementById('photoInput').click()">📸 <span id="photoLabel">Select Friend's Photo from Gallery</span></div>
+    <label>Kiske Liye Card Banana Hai?</label>
+    <select id="relType" onchange="changeRelation()">
+      <option value="friend">Best Friend / Dost</option>
+      <option value="self">Apne Liye (My 2027 Card)</option>
+      <option value="sibling">Bhai / Behen</option>
+      <option value="partner">Partner / Crush ❤️</option>
+      <option value="parents">Mummy / Papa 🙏</option>
+    </select>
 
-    <label>Dost Ka Naam</label>
-    <input type="text" id="fName" value="Rahul" oninput="drawCard()" />
-
-    <label>Viral Stamp / Tag Chuno</label>
-    <div class="chips" id="stampRow">
-      <span class="chip active" onclick="setStamp('100% LEGEND', this)">100% LEGEND</span>
-      <span class="chip" onclick="setStamp('GREEN FLAG', this)">GREEN FLAG</span>
-      <span class="chip" onclick="setStamp('LATE REPLY KING', this)">LATE REPLY KING</span>
-      <span class="chip" onclick="setStamp('RED FLAG 🚩', this)">RED FLAG</span>
-      <span class="chip" onclick="setStamp('2027 STAR', this)">2027 STAR</span>
+    <label>Quick Vibe Chuno (1-Tap Auto Write)</label>
+    <div class="mood-row">
+      <button class="mood-btn funny active" id="mFunny" onclick="applyMood('funny')">😂 Funny Roast</button>
+      <button class="mood-btn emo" id="mEmo" onclick="applyMood('emo')">❤️ Dil Se Emotional</button>
     </div>
 
-    <label>Loyalty & Bharosa <span class="val" id="v1">95%</span></label>
+    <label>Photo Lagao (Optional par BEST)</label>
+    <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="loadPhoto(event)" />
+    <div class="photo-btn" onclick="document.getElementById('photoInput').click()">📸 <span id="photoLabel">Select Photo from Gallery</span></div>
+
+    <label>Naam</label>
+    <input type="text" id="fName" value="Deepak" oninput="drawCard()" />
+
+    <label>Stamp / Badge</label>
+    <div class="chips" id="stampRow">
+      <span class="chip active" onclick="setStamp('2027 KA STAR', this)">2027 KA STAR</span>
+      <span class="chip" onclick="setStamp('DIL SE ACHHA', this)">DIL SE ACHHA</span>
+      <span class="chip" onclick="setStamp('LATE REPLY KING', this)">LATE REPLY KING</span>
+      <span class="chip" onclick="setStamp('FAMILY KI JAAN', this)">FAMILY KI JAAN</span>
+      <span class="chip" onclick="setStamp('100% REAL', this)">100% REAL</span>
+    </div>
+
+    <label><span id="lbl1">Loyalty & Bharosa</span> <span class="val" id="v1">95%</span></label>
     <input type="range" id="s1" min="0" max="100" value="95" oninput="updateSliders()" />
 
-    <label>Bakchodi / Fun Level <span class="val" id="v2">99%</span></label>
-    <input type="range" id="s2" min="0" max="100" value="99" oninput="updateSliders()" />
+    <label><span id="lbl2">Masti / Fun Level</span> <span class="val" id="v2">92%</span></label>
+    <input type="range" id="s2" min="0" max="100" value="92" oninput="updateSliders()" />
 
-    <label>Drama / Attitude <span class="val" id="v3">72%</span></label>
-    <input type="range" id="s3" min="0" max="100" value="72" oninput="updateSliders()" />
+    <label><span id="lbl3">Drama / Gussa</span> <span class="val" id="v3">60%</span></label>
+    <input type="range" id="s3" min="0" max="100" value="60" oninput="updateSliders()" />
 
-    <label>2027 Luck & Paisa <span class="val" id="v4">88%</span></label>
-    <input type="range" id="s4" min="0" max="100" value="88" oninput="updateSliders()" />
+    <label><span id="lbl4">2027 Luck & Khushi</span> <span class="val" id="v4">99%</span></label>
+    <input type="range" id="s4" min="0" max="100" value="99" oninput="updateSliders()" />
 
-    <label>Ek Line Ka Asli Sach (Punchline)</label>
-    <input type="text" id="punchline" value="Plan banakar last minute cancel karne ka world champion!" oninput="drawCard()" />
-    <div class="chips">
-      <span class="chip" onclick="setLine('Dil ka saaf, par reply 3 business days mein deta hai')">Funny</span>
-      <span class="chip" onclick="setLine('2026 mein bina bole har mushkil mein saath diya ❤️')">Emotional</span>
-      <span class="chip" onclick="setLine('Is saal pakka setting ya lottery lagne wali hai!')">2027 Luck</span>
-    </div>
+    <label>Asli Sach / Dil Ki Baat (1 Line)</label>
+    <input type="text" id="punchline" value="Plan banakar last minute cancel karne ka champion, par dil ka heera hai!" oninput="drawCard()" />
 
-    <label>Aapka Naam (Blank = Secret Friend)</label>
-    <input type="text" id="fromName" placeholder="e.g. Secret Friend" oninput="drawCard()" />
+    <label>Aapka Naam (Blank = Secret / Apne Liye)</label>
+    <input type="text" id="fromName" placeholder="e.g. Aapka Dost / Secret" oninput="drawCard()" />
 
     <label>Card Theme</label>
     <div class="themes">
-      <button class="t-btn t-cyber selected" onclick="setTheme('cyber', this)">Cyber Pink</button>
-      <button class="t-btn t-gold" onclick="setTheme('gold', this)">Luxury Gold</button>
-      <button class="t-btn t-aqua" onclick="setTheme('aqua', this)">Neon Aqua</button>
+      <button class="t-btn t-cyber selected" onclick="setTheme('cyber', this)">Pink</button>
+      <button class="t-btn t-gold" onclick="setTheme('gold', this)">Gold</button>
+      <button class="t-btn t-aqua" onclick="setTheme('aqua', this)">Aqua</button>
+      <button class="t-btn t-sunset" onclick="setTheme('sunset', this)">Sunset</button>
     </div>
 
     <div class="action-row" style="margin-top:14px;">
-      <button class="btn green" onclick="shareWhatsAppLink()">Send Challenge Link on WhatsApp</button>
+      <button class="btn green" onclick="shareWhatsAppLink()">Share Link on WhatsApp</button>
     </div>
   </div>
 
-  <p class="note">Photo aapke phone ke andar hi rehti hai — kisi server par upload nahi hoti</p>
+  <p class="note">Photo aapke phone ke andar hi rehti hai — bilkul safe aur private</p>
 </div>
 
 <script>
   let currentTheme = "cyber";
-  let currentStamp = "100% LEGEND";
+  let currentStamp = "2027 KA STAR";
+  let currentMood = "funny";
   let userPhoto = null;
+
+  const relations = {
+    friend: {
+      badge: "2027 FRIEND REPORT CARD",
+      labels: ["LOYALTY & BHAROSA", "MASTI / FUN LEVEL", "DRAMA / ATTITUDE", "2027 LUCK & PAISA"],
+      funny: "Plan banakar last minute cancel karne ka champion, par dil ka heera hai!",
+      emo: "2026 mein bina bole har mushkil mein saath diya. 2027 mein bhi aise hi rehna!",
+      fStamp: "LATE REPLY KING", eStamp: "DIL SE ACHHA"
+    },
+    self: {
+      badge: "MY 2027 REALITY CARD",
+      labels: ["HARDWORK & FOCUS", "OVERTHINKING LEVEL", "CHAI / SLEEP POWER", "2027 SUCCESS CHANCE"],
+      funny: "Alarm 6 baje ka lagata hoon, par aankh seedha 9 baje khulti hai!",
+      emo: "2026 ne bahut kuch sikhaya. Ab 2027 mein chupchaap sab kuch jeetna hai!",
+      fStamp: "LATE REPLY KING", eStamp: "2027 KA STAR"
+    },
+    sibling: {
+      badge: "BHAI / BEHEN 2027 CARD",
+      labels: ["PYAAR & SUPPORT", "LADAI / JHAGDA", "CHUGLI POWER", "2027 KISMAT"],
+      funny: "Ghar mein sabse zyada natak karta hai, par zaroorat par sabse aage khada rehta hai!",
+      emo: "Ladai kitni bhi ho, meri sabse badi taaqat hamesha tum hi rahoge!",
+      fStamp: "LATE REPLY KING", eStamp: "FAMILY KI JAAN"
+    },
+    partner: {
+      badge: "2027 SPECIAL PERSON",
+      labels: ["PYAAR & CARE", "CUTENESS LEVEL", "NAKHRE / GUSSA", "2027 SAATH"],
+      funny: "Gusse mein bhookh lagti hai aur shant hone mein 2 minute!",
+      emo: "2026 ka sabse khoobsurat hissa tum the. Dua hai 2027 aur bhi pyara ho!",
+      fStamp: "2027 KA STAR", eStamp: "DIL SE ACHHA"
+    },
+    parents: {
+      badge: "MERI DUNIYA • 2027",
+      labels: ["BLESSINGS & PYAAR", "STRENGTH & MEHNAT", "MERI CARE", "2027 KHUSHIYAN"],
+      funny: "Subah phone dekh loon toh lecture, par khana khaye bina sone nahi dete!",
+      emo: "Aapka saath aur duayein hi meri sabse badi kamai hai. Love you hamesha!",
+      fStamp: "FAMILY KI JAAN", eStamp: "FAMILY KI JAAN"
+    }
+  };
 
   const params = new URLSearchParams(window.location.search);
   if (params.get("u")) document.getElementById("fName").value = params.get("u");
+
+  function changeRelation() {
+    const r = relations[document.getElementById("relType").value];
+    for (let i = 0; i < 4; i++) {
+      document.getElementById("lbl" + (i + 1)).textContent = r.labels[i];
+    }
+    applyMood(currentMood);
+  }
+
+  function applyMood(mood) {
+    currentMood = mood;
+    document.getElementById("mFunny").classList.toggle("active", mood === "funny");
+    document.getElementById("mEmo").classList.toggle("active", mood === "emo");
+    const r = relations[document.getElementById("relType").value];
+    document.getElementById("punchline").value = (mood === "funny") ? r.funny : r.emo;
+    currentStamp = (mood === "funny") ? r.fStamp : r.eStamp;
+    document.querySelectorAll("#stampRow .chip").forEach(c => {
+      c.classList.toggle("active", c.textContent.trim() === currentStamp);
+    });
+    drawCard();
+  }
 
   function setStamp(stamp, el) {
     currentStamp = stamp;
     document.querySelectorAll("#stampRow .chip").forEach(c => c.classList.remove("active"));
     el.classList.add("active");
-    drawCard();
-  }
-
-  function setLine(txt) {
-    document.getElementById("punchline").value = txt;
     drawCard();
   }
 
@@ -203,8 +277,9 @@
   function drawCard() {
     const c = document.getElementById("storyCanvas");
     const ctx = c.getContext("2d");
+    const rKey = document.getElementById("relType").value;
+    const rData = relations[rKey];
 
-    // Background Gradient
     const grad = ctx.createLinearGradient(0, 0, 720, 1280);
     let accent = "#ff5ea8", accent2 = "#00f5d4";
     if (currentTheme === "gold") {
@@ -213,6 +288,9 @@
     } else if (currentTheme === "aqua") {
       grad.addColorStop(0, "#04121f"); grad.addColorStop(0.5, "#083a5c"); grad.addColorStop(1, "#00c896");
       accent = "#00f5d4"; accent2 = "#ffd166";
+    } else if (currentTheme === "sunset") {
+      grad.addColorStop(0, "#1f0812"); grad.addColorStop(0.5, "#6b1f2a"); grad.addColorStop(1, "#ff7b3b");
+      accent = "#ff9f1c"; accent2 = "#ffd166";
     } else {
       grad.addColorStop(0, "#110426"); grad.addColorStop(0.5, "#3b0b59"); grad.addColorStop(1, "#e62e7a");
       accent = "#ff5ea8"; accent2 = "#ffd166";
@@ -220,51 +298,46 @@
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, 720, 1280);
 
-    // Subtle Grid / Glows
     ctx.fillStyle = "rgba(255,255,255,0.06)";
     ctx.beginPath(); ctx.arc(620, 140, 210, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.arc(80, 1140, 220, 0, Math.PI * 2); ctx.fill();
 
-    // Header badge
-    ctx.fillStyle = "rgba(0,0,0,0.4)";
-    ctx.beginPath(); ctx.roundRect(190, 52, 340, 48, 24); ctx.fill();
+    ctx.fillStyle = "rgba(0,0,0,0.42)";
+    ctx.beginPath(); ctx.roundRect(175, 52, 370, 48, 24); ctx.fill();
     ctx.fillStyle = accent2;
-    ctx.font = "bold 22px sans-serif";
+    ctx.font = "bold 21px sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("2027 FRIEND REPORT CARD", 360, 84);
+    ctx.fillText(rData.badge, 360, 84);
 
-    // Photo Circle
-    const cx = 360, cy = 240, r = 110;
+    const cx = 360, cy = 240, rad = 110;
     ctx.save();
-    ctx.beginPath(); ctx.arc(cx, cy, r + 9, 0, Math.PI * 2);
-    const ring = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+    ctx.beginPath(); ctx.arc(cx, cy, rad + 9, 0, Math.PI * 2);
+    const ring = ctx.createLinearGradient(cx - rad, cy - rad, cx + rad, cy + rad);
     ring.addColorStop(0, accent); ring.addColorStop(1, accent2);
     ctx.fillStyle = ring; ctx.fill();
     ctx.restore();
 
     ctx.save();
-    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.clip();
+    ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.clip();
     if (userPhoto) {
-      const ratio = Math.max((r * 2) / userPhoto.width, (r * 2) / userPhoto.height);
+      const ratio = Math.max((rad * 2) / userPhoto.width, (rad * 2) / userPhoto.height);
       const nw = userPhoto.width * ratio, nh = userPhoto.height * ratio;
       ctx.drawImage(userPhoto, cx - nw / 2, cy - nh / 2, nw, nh);
     } else {
       ctx.fillStyle = "#1a1a30";
-      ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+      ctx.fillRect(cx - rad, cy - rad, rad * 2, rad * 2);
       ctx.fillStyle = "#ffffff";
       ctx.font = "bold 76px sans-serif";
-      const ch = (document.getElementById("fName").value.trim() || "F").charAt(0).toUpperCase();
+      const ch = (document.getElementById("fName").value.trim() || "U").charAt(0).toUpperCase();
       ctx.fillText(ch, cx, cy + 28);
     }
     ctx.restore();
 
-    // Name
-    const fname = document.getElementById("fName").value.trim() || "My Friend";
+    const fname = document.getElementById("fName").value.trim() || "Special One";
     ctx.fillStyle = "#ffffff";
     ctx.font = "bold 62px sans-serif";
     ctx.fillText(fname, 360, 425);
 
-    // Angled Viral Stamp
     ctx.save();
     ctx.translate(360, 488);
     ctx.rotate(-0.04);
@@ -273,66 +346,63 @@
     ctx.lineWidth = 4;
     ctx.beginPath(); ctx.roundRect(-175, -28, 350, 56, 12); ctx.fill(); ctx.stroke();
     ctx.fillStyle = accent2;
-    ctx.font = "bold 26px sans-serif";
-    ctx.fillText("★ " + currentStamp + " ★", 0, 10);
+    ctx.font = "bold 25px sans-serif";
+    ctx.fillText("★ " + currentStamp + " ★", 0, 9);
     ctx.restore();
 
-    // Glass Panel for Stats
     ctx.textAlign = "left";
     ctx.fillStyle = "rgba(8,8,18,0.58)";
     ctx.strokeStyle = "rgba(255,255,255,0.18)";
     ctx.lineWidth = 2;
     ctx.beginPath(); ctx.roundRect(55, 550, 610, 350, 28); ctx.fill(); ctx.stroke();
 
-    const stats = [
-      ["LOYALTY & BHAROSA", document.getElementById("s1").value],
-      ["BAKCHODI / FUN LEVEL", document.getElementById("s2").value],
-      ["DRAMA / ATTITUDE", document.getElementById("s3").value],
-      ["2027 LUCK & PAISA", document.getElementById("s4").value]
+    const vals = [
+      document.getElementById("s1").value,
+      document.getElementById("s2").value,
+      document.getElementById("s3").value,
+      document.getElementById("s4").value
     ];
 
-    stats.forEach((st, idx) => {
+    rData.labels.forEach((lbl, idx) => {
       const y = 602 + idx * 80;
       ctx.fillStyle = "#e6e6f5";
-      ctx.font = "bold 21px sans-serif";
-      ctx.fillText(st[0], 90, y);
+      ctx.font = "bold 20px sans-serif";
+      ctx.fillText(lbl, 90, y);
       ctx.textAlign = "right";
       ctx.fillStyle = accent2;
-      ctx.fillText(st[1] + "%", 630, y);
+      ctx.fillText(vals[idx] + "%", 630, y);
       ctx.textAlign = "left";
 
       ctx.fillStyle = "rgba(255,255,255,0.14)";
       ctx.beginPath(); ctx.roundRect(90, y + 14, 540, 22, 11); ctx.fill();
 
-      const barW = Math.max(22, (540 * parseInt(st[1])) / 100);
+      const barW = Math.max(22, (540 * parseInt(vals[idx])) / 100);
       const bGrad = ctx.createLinearGradient(90, 0, 630, 0);
       bGrad.addColorStop(0, accent); bGrad.addColorStop(1, accent2);
       ctx.fillStyle = bGrad;
       ctx.beginPath(); ctx.roundRect(90, y + 14, barW, 22, 11); ctx.fill();
     });
 
-    // Punchline Box
     ctx.fillStyle = "rgba(255,255,255,0.1)";
     ctx.beginPath(); ctx.roundRect(55, 928, 610, 175, 24); ctx.fill();
     ctx.fillStyle = accent2;
     ctx.font = "bold 20px sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("ASLI SACH", 360, 968);
+    ctx.fillText(currentMood === "funny" ? "😂 FUNNY SACH" : "❤️ DIL KI BAAT", 360, 968);
 
     ctx.fillStyle = "#ffffff";
-    ctx.font = "bold 30px sans-serif";
-    wrapCenterText(ctx, '"' + (document.getElementById("punchline").value.trim() || "Best friend forever!") + '"', 360, 1020, 540, 40);
+    ctx.font = "bold 28px sans-serif";
+    wrapCenterText(ctx, '"' + (document.getElementById("punchline").value.trim() || "Best wishes for 2027!") + '"', 360, 1020, 545, 39);
 
-    // From + Watermark
-    const from = document.getElementById("fromName").value.trim() || "Secret Friend 🤫";
+    const from = document.getElementById("fromName").value.trim();
     ctx.fillStyle = "#f4f4ff";
-    ctx.font = "bold 26px sans-serif";
-    ctx.fillText("— Rated by: " + from, 360, 1152);
+    ctx.font = "bold 25px sans-serif";
+    ctx.fillText(rKey === "self" ? "— Happy New Year 2027 ✨" : ("— From: " + (from || "Secret Well-Wisher 🤫")), 360, 1152);
 
     const host = (window.location.hostname || "dusrokasach.github.io") + "/2027";
     ctx.fillStyle = "rgba(255,255,255,0.8)";
     ctx.font = "bold 21px sans-serif";
-    ctx.fillText("Rate your friend → " + host, 360, 1218);
+    ctx.fillText("Create your 2027 card → " + host, 360, 1218);
     ctx.textAlign = "left";
   }
 
@@ -350,7 +420,7 @@
 
   function downloadCard() {
     const a = document.createElement("a");
-    a.download = "2027-friend-report-card.png";
+    a.download = "2027-special-card.png";
     a.href = document.getElementById("storyCanvas").toDataURL("image/png");
     a.click();
   }
@@ -358,13 +428,13 @@
   async function shareCardImage() {
     const c = document.getElementById("storyCanvas");
     c.toBlob(async (blob) => {
-      const file = new File([blob], "2027-friend-card.png", { type: "image/png" });
+      const file = new File([blob], "2027-special-card.png", { type: "image/png" });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         try {
           await navigator.share({
             files: [file],
-            title: "2027 Friend Report Card",
-            text: "Dekho maine tumhare liye 2027 ka Report Card banaya hai! Tum bhi banao: " + window.location.href
+            title: "2027 Story Card",
+            text: "2027 ke liye ek special Funny/Emotional card! Apna bhi banao: " + window.location.href
           });
           return;
         } catch (e) {}
@@ -378,17 +448,16 @@
     const name = document.getElementById("fName").value.trim() || "Friend";
     const base = window.location.origin + window.location.pathname.replace("index.html", "");
     const url = base + "?u=" + encodeURIComponent(name);
-    const txt = `Maine *${name}* ka *2027 Friend Report Card* bana diya hai! 🔥 Apne dost ka bhi banao:\n${url}`;
+    const txt = `Maine *${name}* ke liye ek *2027 Funny/Emotional Card* banaya hai! Tum bhi apne liye ya doston ke liye banao:\n${url}`;
     window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank");
   }
 
-  // Background Sparkles Animation
   const bg = document.getElementById("bgCanvas");
   const bctx = bg.getContext("2d");
   let pts = [];
   function resizeBg() {
     bg.width = window.innerWidth; bg.height = window.innerHeight;
-    pts = Array.from({ length: 32 }, () => ({
+    pts = Array.from({ length: 30 }, () => ({
       x: Math.random() * bg.width, y: Math.random() * bg.height,
       r: Math.random() * 2.2 + 0.6, s: Math.random() * 0.4 + 0.15,
       c: ["#ff5ea8", "#ffd166", "#00f5d4", "#7b61ff"][Math.floor(Math.random() * 4)]
