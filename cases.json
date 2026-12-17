@@ -1,0 +1,779 @@
+{
+  "version": "2027.1",
+  "boys": [
+    {
+      "id": "B01",
+      "title": "Bina Party Saal Khatam",
+      "charge": "2026 ke 365 din nikaal diye, par ek samosa bhi nahi khilaya.",
+      "fine": "₹501 Party Fund + 2 Plate Momos"
+    },
+    {
+      "id": "B02",
+      "title": "Birthday Chori",
+      "charge": "Chupchaap birthday nikaal kar 'bas ghar pe tha' bolna.",
+      "fine": "Pure group ko Full Biryani / Pizza Treat"
+    },
+    {
+      "id": "B03",
+      "title": "Fake Gym Membership",
+      "charge": "1 Jan ko body banane ki kasam khakar 3 Jan ko samosa khana.",
+      "fine": "1 Mahine ki Chai + 10 Push-ups ka video"
+    },
+    {
+      "id": "B04",
+      "title": "Petrol Bhulne Ki Bimari",
+      "charge": "Dost ki bike maang kar reserve mein lauta dena.",
+      "fine": "₹201 ka Petrol + 1 Cold Drink"
+    },
+    {
+      "id": "B05",
+      "title": "Good News Tax Chori",
+      "charge": "Nayi job, phone ya bike aane par party rok kar rakhna.",
+      "fine": "₹501 Fixed Tax + 2 Plate Paneer Roll"
+    },
+    {
+      "id": "B06",
+      "title": "Udhaar Ghotala",
+      "charge": "'Kal subah UPI kar dunga' bolkar 2027 tak taalna.",
+      "fine": "Asli Paisa + 10% Chai Byaaj"
+    },
+    {
+      "id": "B07",
+      "title": "Bill Aate Hi Washroom",
+      "charge": "Hotel mein bill aate hi phone ya washroom ka bahana banana.",
+      "fine": "Is baar poora bill akele bharna hoga"
+    },
+    {
+      "id": "B08",
+      "title": "Single Hone Ka Rona",
+      "charge": "Group mein 'main single hoon' bolna aur raat 2 baje online rehna.",
+      "fine": "Naam ka khulasa + ₹501 Mithai"
+    },
+    {
+      "id": "B09",
+      "title": "Plan Cancel Minister",
+      "charge": "Sabse zyada 'chal chal' bolkar end time par gayab ho jana.",
+      "fine": "Agle trip ka half petrol kharcha"
+    },
+    {
+      "id": "B10",
+      "title": "Late Aane Ka World Record",
+      "charge": "'Bas 5 minute mein pahunch raha hoon' bolkar nahane jana.",
+      "fine": "Har 10 minute late par 1 Samosa"
+    },
+    {
+      "id": "B11",
+      "title": "Blue Tick Aparadhi",
+      "charge": "Message seen karke 3 din baad 'sorry dekha nahi' bolna.",
+      "fine": "1 hafte tak 30 second mein reply + Chocolate"
+    },
+    {
+      "id": "B12",
+      "title": "Charger / Earphone Chor",
+      "charge": "Bina pooche dost ka charger ya jacket gayab karna.",
+      "fine": "Samaan saaf wapas + 2 Packet Kurkure"
+    },
+    {
+      "id": "B13",
+      "title": "Cricket Umpire Drama",
+      "charge": "Out hone ke baad bhi 'trial ball thi' bolkar crease na chhodna.",
+      "fine": "Agle match mein poora over bowling + Paani pilana"
+    },
+    {
+      "id": "B14",
+      "title": "Fake 'Agli Salary Pe'",
+      "charge": "6 mahine se har baar 'agli salary pe pakka party' bolna.",
+      "fine": "Double Jurmana: ₹1002 ya Full Dinner"
+    },
+    {
+      "id": "B15",
+      "title": "Phone Silent Ghotala",
+      "charge": "Zaroori kaam ke time phone silent karke so jana.",
+      "fine": "2 Cup Chai + 1 Plate Bread Pakoda"
+    },
+    {
+      "id": "B16",
+      "title": "Photo Bigadne Ka Jurm",
+      "charge": "Khud ki 40 photo khichwana aur dost ki 1 hili hui photo bhejna.",
+      "fine": "Agli outing par 50 Perfect Photos"
+    },
+    {
+      "id": "B17",
+      "title": "Chai Pe Charcha Chor",
+      "charge": "Har baar 'bhai tu de de, main agli baar dunga' kehna.",
+      "fine": "Pure hafte ki subah-shaam Chai"
+    },
+    {
+      "id": "B18",
+      "title": "31 Dec Neend Bahana",
+      "charge": "New Year night par doston ko 'neend aa rahi hai' bolna.",
+      "fine": "1 January ka Nashta + Evening Party"
+    },
+    {
+      "id": "B19",
+      "title": "Alarm Terrorist",
+      "charge": "Subah 6 baje ke 6 alarm lagakar khud na uthna.",
+      "fine": "Sabke liye garma-garam Chai banana"
+    },
+    {
+      "id": "B20",
+      "title": "Reel Spamming",
+      "charge": "Din mein 30 Reels bhejna par call na uthana.",
+      "fine": "10 minute ki bina mute Video Call"
+    },
+    {
+      "id": "B21",
+      "title": "Overconfidence Driver",
+      "charge": "Google Maps band karke 'mujhe rasta pata hai' bolkar ghumana.",
+      "fine": "Sabko 1-1 Cold Coffee + Sorry Speech"
+    },
+    {
+      "id": "B22",
+      "title": "Bina Bulaye Gyaan",
+      "charge": "Khud single hokar doston ko love advice dena.",
+      "fine": "2 Plate Golgappe + Chup rehne ka kasam"
+    },
+    {
+      "id": "B23",
+      "title": "Haircut Shock",
+      "charge": "Naai se 'thoda sa kaatna' bolkar katora cut karwa lena.",
+      "fine": "1 Selfie Group mein + 1 Ice Cream"
+    },
+    {
+      "id": "B24",
+      "title": "Game Addiction Case",
+      "charge": "Dost ke bolne par bhi 'bas last match' bolkar 2 ghante lagana.",
+      "fine": "₹251 Party Fine + 1 Cold Drink"
+    },
+    {
+      "id": "B25",
+      "title": "Fake Busy Act",
+      "charge": "Ghar pe let kar 'bhai bahut kaam hai' ka message dalna.",
+      "fine": "1 Plate Chowmein + Sach bolna"
+    },
+    {
+      "id": "B26",
+      "title": "Party Mein Khali Haath",
+      "charge": "Birthday party mein bina gift ke sabse pehle khane par toot padna.",
+      "fine": "₹501 Shagun + Dessert Treat"
+    },
+    {
+      "id": "B27",
+      "title": "Shaadi Mein Free Dance",
+      "charge": "Nagin dance karke doosron ki videos kharab karna.",
+      "fine": "Agle event mein Sabke liye Ice Cream"
+    },
+    {
+      "id": "B28",
+      "title": "OTP / Password Bhoolna",
+      "charge": "Har baar login karne se pehle 'Forgot Password' dabana.",
+      "fine": "1 Chocolate + 1 Cup Coffee"
+    },
+    {
+      "id": "B29",
+      "title": "Diet Plan Joke",
+      "charge": "Dopahar ko 'no junk food' bolkar raat ko burger khana.",
+      "fine": "Sabke liye 1-1 Burger"
+    },
+    {
+      "id": "B30",
+      "title": "Purana Dost Bhulna",
+      "charge": "Nayi bike ya friend milte hi purane doston ko ignore karna.",
+      "fine": "₹501 Friendship Renewal Fee"
+    },
+    {
+      "id": "B31",
+      "title": "Chhota Sa Udhaar Trap",
+      "charge": "'₹50 bhej de urgent' bolkar 3 mahine gayab rehna.",
+      "fine": "₹100 wapas + 2 Samosa"
+    },
+    {
+      "id": "B32",
+      "title": "Offline Ghost Mode",
+      "charge": "Bina bataye 10 din ke liye internet se gayab hona.",
+      "fine": "Poori kahani audio note mein + Chai"
+    },
+    {
+      "id": "B33",
+      "title": "Copy-Paste Wish",
+      "charge": "Happy New Year ka purana forwarded message chipkana.",
+      "fine": "Voice note mein asli wish + ₹101 Treat"
+    },
+    {
+      "id": "B34",
+      "title": "Mummy Ka Bahana",
+      "charge": "25 saal ka hokar bhi 'mummy ne mana kiya' bolna.",
+      "fine": "Agle Sunday sabko Momos Party"
+    },
+    {
+      "id": "B35",
+      "title": "Camera Shy Nautanki",
+      "charge": "Group photo se bhaagna aur baad mein 'meri photo nahi aayi' rona.",
+      "fine": "1 Solo Hero Pose Photo + Coffee"
+    },
+    {
+      "id": "B36",
+      "title": "Subah 11 Baje Good Morning",
+      "charge": "Dopahar ko uthkar 'bhai jaldi uth gaya tha' bolna.",
+      "fine": "Subah 7 baje ki Live Selfie + Chai"
+    },
+    {
+      "id": "B37",
+      "title": "Thand Ka Bahana",
+      "charge": "Thand ke naam par 3 din tak na nahana.",
+      "fine": "1 Perfume Spray + 2 Plate Pakode"
+    },
+    {
+      "id": "B38",
+      "title": "Fake Millionaire Advice",
+      "charge": "Account mein ₹120 hokar crypto aur business gyaan dena.",
+      "fine": "Sabko ₹20 wali Ice Cream"
+    },
+    {
+      "id": "B39",
+      "title": "Last Bite Chor",
+      "charge": "Poore time 'mujhe bhookh nahi' bolkar aakhiri bite kha jana.",
+      "fine": "1 Poori Plate Noodles"
+    },
+    {
+      "id": "B40",
+      "title": "2027 Party Deferral",
+      "charge": "Har cheez '2027 mein dekhenge' par taal kar rakhna.",
+      "fine": "₹501 Advance Party Deposit"
+    }
+  ],
+  "girls": [
+    {
+      "id": "G01",
+      "title": "Bas 5 Minute Ready Drama",
+      "charge": "'Bas 5 minute mein aa rahi hoon' bolkar 1 ghanta lagana.",
+      "fine": "2 Plate Golgappe + 1 Cold Coffee"
+    },
+    {
+      "id": "G02",
+      "title": "Kuch Nahi Hua Case",
+      "charge": "Gusse mein 'kuch nahi hua, main theek hoon' bolkar tension dena.",
+      "fine": "1 Chocolate + Asli reason batana"
+    },
+    {
+      "id": "G03",
+      "title": "Kapde Nahi Hain Ghotala",
+      "charge": "Almari bhari hone ke baad bhi 'mere paas pehne ko kuch nahi' rona.",
+      "fine": "₹501 Party Fund + 1 Momos Plate"
+    },
+    {
+      "id": "G04",
+      "title": "50 Selfie Select Drama",
+      "charge": "50 ek jaisi selfies click karke 1 ghanta select karne mein lagana.",
+      "fine": "Dost ki 10 Perfect Photos khinchna"
+    },
+    {
+      "id": "G05",
+      "title": "Diet Kal Se Scam",
+      "charge": "'Kal se pakka diet' bolkar shaam ko momos aur pizza khana.",
+      "fine": "Sabke liye 1-1 Plate Momos"
+    },
+    {
+      "id": "G06",
+      "title": "Golgappe Extra Paani",
+      "charge": "Bhayia se 'thoda teekha' bolkar 3 baar free sukhi papdi maangna.",
+      "fine": "Full Golgappe Treat (bina count kiye)"
+    },
+    {
+      "id": "G07",
+      "title": "Online Shopping Addiction",
+      "charge": "'Bas window shopping kar rahi hoon' bolkar 5 parcel mangwana.",
+      "fine": "₹501 Sale Tax Party"
+    },
+    {
+      "id": "G08",
+      "title": "Blue Tick Queen",
+      "charge": "Message read karke 2 din baad 'so gayi thi' ka bahana marna.",
+      "fine": "1 KitKat + Turant Reply Promise"
+    },
+    {
+      "id": "G09",
+      "title": "Secret Gossip Tax",
+      "charge": "'Kisi ko batana mat' bolkar poori story sabko bata dena.",
+      "fine": "Agla secret sabse pehle batana + Chai"
+    },
+    {
+      "id": "G10",
+      "title": "Birthday Party Escape",
+      "charge": "Birthday par cute story lagakar treat dene se bhaagna.",
+      "fine": "Full Cafe / Pizza Party"
+    },
+    {
+      "id": "G11",
+      "title": "Screenshot Collector",
+      "charge": "Har chat ka screenshot rakhkar future ke liye saboot banana.",
+      "fine": "1 Ice Cream + Phone Safe Guarantee"
+    },
+    {
+      "id": "G12",
+      "title": "Zero Battery Alert",
+      "charge": "Hamesha 3% battery par ghoomna aur charger maangna.",
+      "fine": "1 Cold Drink + Powerbank Loan"
+    },
+    {
+      "id": "G13",
+      "title": "Good News Chhupana",
+      "charge": "Naya suit, phone ya crush update chhupakar rakhna.",
+      "fine": "₹501 Khushkhabri Tax + Mithai"
+    },
+    {
+      "id": "G14",
+      "title": "Plan Cancel Queen",
+      "charge": "Outfit finalize karke last minute 'mood nahi hai' bolna.",
+      "fine": "Agli outing ki poori Coffee Treat"
+    },
+    {
+      "id": "G15",
+      "title": "Food Stealing Case",
+      "charge": "'Mujhe sirf 1 bite chahiye' bolkar aadha burger kha jana.",
+      "fine": "1 Full Fries + Cold Coffee"
+    },
+    {
+      "id": "G16",
+      "title": "Hair Flip & Attitude",
+      "charge": "Chhoti si baat par muh phulana aur 1 ghante mein normal hona.",
+      "fine": "1 Cute Selfie + Chocolate Shake"
+    },
+    {
+      "id": "G17",
+      "title": "Overthinking Olympic",
+      "charge": "2 shabd ke message se 2 ghante ki kahani bana dena.",
+      "fine": "1 Cup Chai + Shant rehna"
+    },
+    {
+      "id": "G18",
+      "title": "Filter Chhupana",
+      "charge": "Heavy filter lagakar 'no makeup look' ka caption dalna.",
+      "fine": "1 Real Photo + Ice Cream Treat"
+    },
+    {
+      "id": "G19",
+      "title": "Makeup Touch-up Delay",
+      "charge": "Bahar nikalte waqt darwaze par 15 minute lip gloss set karna.",
+      "fine": "Auto/Cab ka kharcha + Momos"
+    },
+    {
+      "id": "G20",
+      "title": "Reel Bhejne Ki Factory",
+      "charge": "Subah se shaam tak 40 Reels bhejna par reply 1 line ka dena.",
+      "fine": "5 minute ki Voice Note Story"
+    },
+    {
+      "id": "G21",
+      "title": "Thandi Coffee Drama",
+      "charge": "Photo kheenchne ke chakkar mein garma-garam khana thanda kar dena.",
+      "fine": "Sabko 1-1 Fresh Cold Coffee"
+    },
+    {
+      "id": "G22",
+      "title": "Sale Notification Victim",
+      "charge": "'70% Off hai, sasta mil raha hai' bolkar ₹3000 kharch karna.",
+      "fine": "₹501 Shopping Tax Party"
+    },
+    {
+      "id": "G23",
+      "title": "Lipstick / Scrunchie Chor",
+      "charge": "Dost ki lip balm, clip ya scrunchie lekar wapas na karna.",
+      "fine": "Samaan wapas + 2 Dairy Milk"
+    },
+    {
+      "id": "G24",
+      "title": "Bestie Ka Phone Check",
+      "charge": "'Ek second dikhana' bolkar poori gallery scroll kar dena.",
+      "fine": "1 Plate Maggi + Cheese"
+    },
+    {
+      "id": "G25",
+      "title": "Neend Priority Case",
+      "charge": "Dinner plan ke time 'neend aa rahi hai' bolkar so jana.",
+      "fine": "Kal ka Breakfast Treat"
+    },
+    {
+      "id": "G26",
+      "title": "Mummy Se Puchhungi",
+      "charge": "Har trip par 'pehle mummy se puchhungi' bolkar 3 din latkana.",
+      "fine": "2 Plate Chaat + Confirmed Plan"
+    },
+    {
+      "id": "G27",
+      "title": "Crush Name Hide",
+      "charge": "'Koi nahi hai' bolkar uski story 10 baar dekhna.",
+      "fine": "First Letter batana + ₹251 Mithai"
+    },
+    {
+      "id": "G28",
+      "title": "Bag Mein Poori Duniya",
+      "charge": "Chhote se bag mein 25 cheezein bhar kar phir bhi chaabi na milna.",
+      "fine": "1 Chocolate + Bag Clean Promise"
+    },
+    {
+      "id": "G29",
+      "title": "Bill Time Cute Smile",
+      "charge": "Bill aane par pyaari si smile dekar purse dhoondhne ka natak karna.",
+      "fine": "Is baar bill akele pay karna"
+    },
+    {
+      "id": "G30",
+      "title": "31 Dec Pajama Party",
+      "charge": "New Year night par bina party diye blanket mein ghus jana.",
+      "fine": "1 Jan ko Pizza + Brownie"
+    },
+    {
+      "id": "G31",
+      "title": "Alarm Snooze Champion",
+      "charge": "10 alarm lagakar sabko uthana aur khud aaram se sona.",
+      "fine": "Sabke liye Chai / Coffee banana"
+    },
+    {
+      "id": "G32",
+      "title": "Drama Series Addiction",
+      "charge": "Raat 3 baje tak Web Series dekhkar subah 'sir dard' bolna.",
+      "fine": "1 Plate Pasta Treat"
+    },
+    {
+      "id": "G33",
+      "title": "Group Exit Threat",
+      "charge": "Chhoti si baat par 'main group leave kar rahi hoon' bolna.",
+      "fine": "₹201 Re-entry Fee + Ice Cream"
+    },
+    {
+      "id": "G34",
+      "title": "Mirror Check Obsession",
+      "charge": "Har shop ke sheeshe mein 2 second ruk kar baal theek karna.",
+      "fine": "1 Cold Drink + Smile"
+    },
+    {
+      "id": "G35",
+      "title": "Cute Voice Scam",
+      "charge": "Kaam nikalwane ke liye achanak bahut meethi aawaz mein bolna.",
+      "fine": "2 Plate Momos + Sach Bolna"
+    },
+    {
+      "id": "G36",
+      "title": "Story Mute Crime",
+      "charge": "Dost ki achhi story dekhkar bhi react na karna.",
+      "fine": "3 Nice Comments + Chocolate"
+    },
+    {
+      "id": "G37",
+      "title": "Pehle Tum Bolo Game",
+      "charge": "'Kahan khana hai?' puchhne par 'jo tumhari marzi' bolna.",
+      "fine": "Aaj jagah aur bill dono tumhara"
+    },
+    {
+      "id": "G38",
+      "title": "Hair Tie Missing Case",
+      "charge": "Har hafte 5 hair tie gayab karke poochhna 'mere clips kahan gaye?'",
+      "fine": "1 Packet Chips + Cold Coffee"
+    },
+    {
+      "id": "G39",
+      "title": "Double Text Allergy",
+      "charge": "Reply pending rakhkar bhi stories post karna.",
+      "fine": "1 KitKat + 5 Min Call"
+    },
+    {
+      "id": "G40",
+      "title": "2027 Party Escape",
+      "charge": "2026 khatam hone wala hai aur abhi tak ek treat pending hai.",
+      "fine": "₹501 Permanent Party Fix"
+    }
+  ],
+  "common": [
+    {
+      "id": "C01",
+      "title": "2026 Bina Party Khatam",
+      "charge": "Poora saal nikal gaya par ek samosa ya cold drink bhi nahi mili.",
+      "fine": "₹501 Party Fund (Fixed)"
+    },
+    {
+      "id": "C02",
+      "title": "WhatsApp Seen-Zone",
+      "charge": "Message seen karke gayab ho jana aur reply agle janam mein dena.",
+      "fine": "1 Chocolate + Immediate Reply"
+    },
+    {
+      "id": "C03",
+      "title": "Fake 'Busy Hoon'",
+      "charge": "Free hokar bhi 'bahut busy hoon' ka dialogue chipkana.",
+      "fine": "2 Cup Chai + 1 Plate Maggi"
+    },
+    {
+      "id": "C04",
+      "title": "Plan Cancel Syndrome",
+      "charge": "Plan banana aur end moment par sabse pehle peeche hatna.",
+      "fine": "Agle plan ka ₹301 Advance"
+    },
+    {
+      "id": "C05",
+      "title": "Udhaar Amnesia",
+      "charge": "Chhota-bada udhaar lekar yaaddasht kho dene ki acting karna.",
+      "fine": "Asli paisa + 2 Samosa"
+    },
+    {
+      "id": "C06",
+      "title": "Birthday Treat Missing",
+      "charge": "Birthday wishes le lena par party dene ke waqt underground hona.",
+      "fine": "Group ko Pizza / Biryani Party"
+    },
+    {
+      "id": "C07",
+      "title": "Reel Overload",
+      "charge": "50 Reels bhej dena par haal-chaal puchhne ka time na hona.",
+      "fine": "10 Minute Direct Phone Call"
+    },
+    {
+      "id": "C08",
+      "title": "Late Entry Award",
+      "charge": "Har jagah aadha ghanta late aakar 'traffic tha' bolna.",
+      "fine": "Sabke liye 1-1 Cold Drink"
+    },
+    {
+      "id": "C09",
+      "title": "New Year Forward Chor",
+      "charge": "Copy-paste Happy New Year message bina naam padhe bhejna.",
+      "fine": "Personal Voice Note + ₹101 Treat"
+    },
+    {
+      "id": "C10",
+      "title": "Good News Chori",
+      "charge": "Badi khushkhabri group se chhupakar rakhna.",
+      "fine": "₹501 Mithai & Party Tax"
+    },
+    {
+      "id": "C11",
+      "title": "Free Wi-Fi / Hotspot Chor",
+      "charge": "'Bas 1 minute hotspot on kar do' bolkar 2GB khatam karna.",
+      "fine": "₹101 Data Recharge + Chai"
+    },
+    {
+      "id": "C12",
+      "title": "One-Word Reply Crime",
+      "charge": "Poori kahani ke badle sirf 'hmm', 'ok' ya 'accha' likhna.",
+      "fine": "1 Ice Cream + 5 Line Explanation"
+    },
+    {
+      "id": "C13",
+      "title": "Status Watcher (No Like)",
+      "charge": "Sabse pehle status dekhna par ek reaction tak na dena.",
+      "fine": "2 Plate Momos + Comment"
+    },
+    {
+      "id": "C14",
+      "title": "Photo Delay Crime",
+      "charge": "Group photos kheenchna par 2 mahine tak send na karna.",
+      "fine": "Turant Sab Photos + Cold Coffee"
+    },
+    {
+      "id": "C15",
+      "title": "No Call-Back Offense",
+      "charge": "3 missed call dekhkar bhi wapas call na karna.",
+      "fine": "1 Chocolate + Sorry Message"
+    },
+    {
+      "id": "C16",
+      "title": "Foodie Scam",
+      "charge": "'Main sirf taste karunga/karungi' bolkar poori plate saaf karna.",
+      "fine": "1 Full Plate Extra Order"
+    },
+    {
+      "id": "C17",
+      "title": "Winter Laziness",
+      "charge": "Razai se bahar na nikalne ke liye har plan mana karna.",
+      "fine": "1 Plate Pakode + Adrak Chai"
+    },
+    {
+      "id": "C18",
+      "title": "Fake Promise 2026",
+      "charge": "Saal bhar jhoote waade karke '2027 mein pakka' kehna.",
+      "fine": "₹501 Guaranteed Party Bond"
+    },
+    {
+      "id": "C19",
+      "title": "Group Silent Member",
+      "charge": "Group mein rehkar 3 mahine se ek message tak na karna.",
+      "fine": "₹201 Attendance Fine + Chai"
+    },
+    {
+      "id": "C20",
+      "title": "2027 Friendship Tax",
+      "charge": "Naye saal mein dosti renew karne ka time aa gaya hai.",
+      "fine": "₹501 Fixed Treat + 1 Hug"
+    }
+  ],
+  "appealReplies": [
+    "Appeal Rejected! Saboot pakke hain (screenshot mere paas hai).",
+    "Itna bhaag kyun rahe ho? Party toh deni hi padegi!",
+    "Judge sahab gussa ho gaye hain — ab jurmana double (₹1002) ho gaya!",
+    "Bahana #420 is adalat mein accept nahi hota!",
+    "Seedha 'Galti Maan Li' dabao warna group mein post kar dunga!",
+    "Button pakadne ki koshish bekaar hai, party fix hai!",
+    "Error 404: Tumhari safai (excuse) system ne reject kar di.",
+    "Arre samosa bachane ke liye itni mehnat mat karo!",
+    "Court order final hai — Appeal box band kar diya gaya hai!",
+    "Jhoot mat bolo, sab doston ko tumhara sach pata hai!",
+    "Ab bhaagne se kuch nahi hoga, UPI ya Momos ready rakho!",
+    "Judge sahab ne muskurakar tumhari appeal dustbin mein daal di!",
+    "Alert: Jitni baar 'Inkaar' dabaoge, 1 cold drink extra jud jayegi!",
+    "Galti maan lene mein hi izzat hai, dost!",
+    "System hang nahi hua, tumhara luck kharab hai — Party do!",
+    "Witness ready baithe hain, ab sirf party ki date batao!",
+    "Nice try! Par ₹501 wala bill cancel nahi ho sakta.",
+    "Police siren baj raha hai, chupchaap haar maan lo!",
+    "Appeal padhkar judge sahab ko hasi aa gayi — Rejected!",
+    "Last warning: 'Galti Maan Li' dabao aur izzat se bahar niklo!",
+    "Aapka vakil bhi party khane ke liye ready baitha hai!",
+    "No mercy! 2027 se pehle purana hisaab chukta karo.",
+    "Itni jaldi bhaagne se button bhi thak gaya — maan jao!",
+    "Aaj nahi toh 1 Jan ko, party toh yahin se niklegi!",
+    "FINAL NOTICE: Inkaar block, ab sirf Treat mode active hai!"
+  ],
+  "acceptVerdicts": [
+    "CASE CLOSED: ₹501 PARTY CONFIRMED!",
+    "DOSHI NE SAAMNE SE HAAR MAAN LI!",
+    "VERDICT: SAMOSA + COLD DRINK PAKKA!",
+    "HONEST DOST AWARD 2027 GRANTED!",
+    "PARTY LOCKED — SCREENSHOT LE KAR RAKHO!",
+    "JUDGE SAHAB KHUSH HUE — TREAT APPROVED!",
+    "FINALLY! 2026 KA SABSE BADA SACH SAAMNE AAYA!",
+    "APPROVED: AB DATE AUR TIME GROUP MEIN BATAO!",
+    "GUILTY AS CHARGED — PARTY TAX REGISTERED!",
+    "SHABAASH! IZZAT SE HAAR MAAN LI!",
+    "OFFICIAL PROOF: PARTY AB CANCEL NAHI HO SAKTI!",
+    "2027 KI PEHLI PARTY IS BANDE/BANDI KI TARAF SE!",
+    "STAMPED: MOMOS & COLD COFFEE WARRANT ISSUED!",
+    "CONGRATS! AB TUMHARA NAAM GROUP KE TOP PAR AAYEGA!",
+    "NO MORE EXCUSES — PARTY STATUS: CONFIRMED!",
+    "VERDICT DELIVERED: DIL KA ACHHA, BAS KANJOOS THA!",
+    "CASE SETTLED WITH 100% MASTI & 0% RONA!",
+    "RECEIPT READY: ₹501 TREAT PENDING!",
+    "WELCOME TO 2027 — PURANA HISAAB CLEAR!",
+    "SEALED & SIGNED: BEST FRIEND PARTY AGREEMENT!"
+  ],
+  "girlNames": [
+    "aarti",
+    "aditi",
+    "aishwarya",
+    "ananya",
+    "anjali",
+    "archana",
+    "arti",
+    "ayesha",
+    "bhavna",
+    "deepika",
+    "divya",
+    "diya",
+    "fatima",
+    "garima",
+    "geeta",
+    "gita",
+    "gunjan",
+    "himani",
+    "hina",
+    "isha",
+    "jyoti",
+    "kajal",
+    "kanchan",
+    "kavya",
+    "khushi",
+    "kiran",
+    "kirti",
+    "kittu",
+    "komal",
+    "kriti",
+    "lata",
+    "madhu",
+    "mahima",
+    "mala",
+    "mamta",
+    "mansi",
+    "meena",
+    "meera",
+    "megha",
+    "minakshi",
+    "monika",
+    "muskan",
+    "naina",
+    "nandini",
+    "neetu",
+    "neha",
+    "nikita",
+    "nisha",
+    "padmini",
+    "palak",
+    "pallavi",
+    "parul",
+    "payal",
+    "pooja",
+    "poonam",
+    "prachi",
+    "pragya",
+    "preeti",
+    "priya",
+    "priyanka",
+    "puja",
+    "punam",
+    "rachna",
+    "radha",
+    "rani",
+    "rashi",
+    "rashmi",
+    "reena",
+    "rekha",
+    "renu",
+    "richa",
+    "ritika",
+    "ritu",
+    "riya",
+    "roopa",
+    "roshni",
+    "ruchi",
+    "rupa",
+    "sadhna",
+    "sakshi",
+    "sana",
+    "sapna",
+    "sara",
+    "sarita",
+    "savita",
+    "seema",
+    "shalu",
+    "sheetal",
+    "shikha",
+    "shilpa",
+    "shivani",
+    "shobha",
+    "shreya",
+    "shruti",
+    "shweta",
+    "simran",
+    "sita",
+    "sneha",
+    "sonali",
+    "sonam",
+    "sonia",
+    "soniya",
+    "suman",
+    "sunita",
+    "surbhi",
+    "sushma",
+    "swati",
+    "tanvi",
+    "tanya",
+    "taruna",
+    "tina",
+    "urvashi",
+    "usha",
+    "vaishnavi",
+    "vandana",
+    "varsha",
+    "vidya",
+    "yashika",
+    "zoya"
+  ]
+}

@@ -3,478 +3,640 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>2027 Story Card • Funny & Emotional</title>
+<title>2027 Janata Adalat & Fun Challan • Dusro Ka Sach</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   body {
-    background: radial-gradient(circle at top, #1f0a3a 0%, #090914 55%, #05050a 100%);
-    color: #fff; min-height: 100vh; padding: 14px; display: flex; justify-content: center; overflow-x: hidden;
+    background: #14121d;
+    color: #fff;
+    min-height: 100vh;
+    padding: 12px;
+    display: flex;
+    justify-content: center;
+    overflow-x: hidden;
   }
-  .bg-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
-  .app { position: relative; z-index: 1; width: 100%; max-width: 430px; padding-bottom: 24px; }
-  .header { text-align: center; margin: 6px 0 12px; }
-  .pill {
-    display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 1px;
-    padding: 4px 10px; border-radius: 20px; background: rgba(255,77,148,0.18);
-    border: 1px solid rgba(255,77,148,0.45); color: #ff8dc0; margin-bottom: 6px;
+  .app { width: 100%; max-width: 440px; padding-bottom: 28px; position: relative; }
+  .nav {
+    display: flex; gap: 6px; background: #1f1c2e; padding: 5px;
+    border-radius: 14px; margin-bottom: 12px; border: 1px solid #322d47;
   }
-  .header h1 {
-    font-size: 24px; font-weight: 900;
-    background: linear-gradient(90deg, #ff5ea8, #ffd166, #00f5d4);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  .nav a {
+    flex: 1; text-align: center; padding: 10px 6px; border-radius: 10px;
+    color: #b4aec9; font-weight: 700; font-size: 13px; text-decoration: none;
   }
-  .header p { font-size: 12px; color: #a7a7c2; margin-top: 3px; }
-  .nav { display: flex; gap: 6px; background: rgba(21,21,38,0.9); padding: 5px; border-radius: 14px; margin-bottom: 14px; border: 1px solid #2b2b4a; }
-  .nav a { flex: 1; text-align: center; padding: 10px 6px; border-radius: 10px; color: #a1a1b5; font-weight: 700; font-size: 13px; text-decoration: none; }
-  .nav a.active { background: linear-gradient(135deg, #ff4d94, #7b61ff); color: #fff; }
-  .card {
-    background: rgba(20, 20, 36, 0.92); border: 1px solid #2d2d4f;
-    border-radius: 20px; padding: 15px; backdrop-filter: blur(8px);
+  .nav a.active { background: linear-gradient(135deg, #c62828, #ef6c00); color: #fff; }
+  .panel {
+    background: #1f1c2e; border: 1px solid #322d47;
+    border-radius: 18px; padding: 14px; margin-bottom: 12px;
   }
-  .preview-wrap { text-align: center; margin-bottom: 14px; }
-  canvas#storyCanvas {
-    width: 100%; max-width: 270px; border-radius: 18px;
-    border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 12px 35px rgba(255,77,148,0.25);
+  .top-title { text-align: center; margin-bottom: 10px; }
+  .top-title h1 { font-size: 21px; color: #ffca28; font-weight: 900; }
+  .top-title p { font-size: 12px; color: #b8b2cc; margin-top: 2px; }
+  label { display: block; font-size: 12px; color: #d5d0e6; margin: 9px 0 4px; font-weight: 600; }
+  input, select {
+    width: 100%; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid #3a3454; background: #12101c; color: #fff; font-size: 14px; outline: none;
   }
-  .action-row { display: flex; gap: 8px; margin-top: 10px; }
+  input:focus, select:focus { border-color: #ffca28; }
+  .row { display: flex; gap: 8px; }
+  .row > * { flex: 1; }
+  .seg { display: flex; gap: 6px; margin-top: 4px; }
+  .seg button {
+    flex: 1; padding: 8px 4px; border-radius: 10px; border: 1px solid #3a3454;
+    background: #141220; color: #c9c3de; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .seg button.active { background: #ffca28; color: #16131f; border-color: #ffca28; }
   .btn {
-    flex: 1; padding: 12px 10px; border: none; border-radius: 12px;
-    background: linear-gradient(135deg, #ff4d94, #ff8a3d);
-    color: #fff; font-weight: 800; font-size: 13px; cursor: pointer;
+    width: 100%; padding: 12px; border: none; border-radius: 12px; margin-top: 10px;
+    font-weight: 800; font-size: 14px; cursor: pointer; color: #fff;
+    background: linear-gradient(135deg, #d32f2f, #f57c00);
   }
-  .btn.green { background: linear-gradient(135deg, #1ea952, #0f8a3d); }
-  .btn.dark { background: #262645; border: 1px solid #3c3c66; }
-  label { display: flex; justify-content: space-between; font-size: 12px; color: #d0d0e6; margin: 11px 0 5px; font-weight: 600; }
-  label span.val { color: #ffd166; font-weight: 800; }
-  input[type="text"], select {
-    width: 100%; padding: 11px 12px; border-radius: 12px;
-    border: 1px solid #2f2f52; background: #0c0c19; color: #fff; font-size: 14px; outline: none;
+  .btn.green { background: linear-gradient(135deg, #1b9e4b, #0f7a36); }
+  .btn.blue { background: #2d4c8a; }
+  .btn.dark { background: #2f2a45; border: 1px solid #443e61; }
+
+  /* NOTICE PAPER STYLES */
+  .paper-wrap { position: relative; margin: 12px 0; }
+  .notice {
+    border-radius: 12px; padding: 16px 14px; position: relative; overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
   }
-  input[type="text"]:focus, select:focus { border-color: #ff5ea8; }
-  .photo-btn {
-    display: flex; align-items: center; justify-content: center; gap: 8px;
-    width: 100%; padding: 10px; border-radius: 12px; border: 1px dashed #ff5ea8;
-    background: rgba(255,77,148,0.08); color: #ffb3d4; font-weight: 700; font-size: 13px; cursor: pointer; margin-top: 6px;
+  .notice.court {
+    background: #fdf6e3; color: #1f1a14;
+    border: 3px solid #8b1e1e; outline: 2px solid #1f1a14; outline-offset: -7px;
   }
-  input[type="range"] { width: 100%; accent-color: #ff4d94; cursor: pointer; height: 6px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-  .chip {
-    background: #1d1d36; border: 1px solid #36365e; color: #d8d8ef;
-    font-size: 11px; font-weight: 700; padding: 6px 10px; border-radius: 20px; cursor: pointer;
+  .notice.challan {
+    background: #fff8d6; color: #111827;
+    border: 3px solid #0d47a1; outline: 2px dashed #d32f2f; outline-offset: -7px;
   }
-  .chip.active { background: linear-gradient(135deg, #ff4d94, #7b61ff); border-color: #fff; color: #fff; }
-  .mood-row { display: flex; gap: 8px; margin-top: 6px; }
-  .mood-btn {
-    flex: 1; padding: 9px; border-radius: 12px; border: 1px solid #3a3a63;
-    background: #1a1a32; color: #fff; font-size: 12px; font-weight: 800; cursor: pointer;
+  .n-head { text-align: center; border-bottom: 2px solid currentColor; padding-bottom: 8px; margin-bottom: 10px; }
+  .n-badge {
+    display: inline-block; font-size: 10px; font-weight: 900; letter-spacing: 1px;
+    padding: 3px 8px; border-radius: 4px; color: #fff; margin-bottom: 4px;
   }
-  .mood-btn.funny.active { background: linear-gradient(135deg, #ff8a00, #ff4d94); border-color: #fff; }
-  .mood-btn.emo.active { background: linear-gradient(135deg, #6a11cb, #2575fc); border-color: #fff; }
-  .themes { display: flex; gap: 6px; margin-top: 6px; }
-  .t-btn { flex: 1; padding: 8px 4px; border-radius: 10px; border: 2px solid transparent; color: #fff; font-size: 11px; font-weight: 800; cursor: pointer; }
-  .t-btn.selected { border-color: #fff; }
-  .t-cyber { background: linear-gradient(135deg, #1b0633, #ff4d94); }
-  .t-gold { background: linear-gradient(135deg, #1c1303, #d4a017); }
-  .t-aqua { background: linear-gradient(135deg, #031926, #00d4aa); }
-  .t-sunset { background: linear-gradient(135deg, #2b0f18, #ff6b35); }
-  .note { font-size: 11px; color: #8c8ca6; text-align: center; margin-top: 12px; }
+  .court .n-badge { background: #8b1e1e; }
+  .challan .n-badge { background: #0d47a1; }
+  .n-head h2 { font-size: 19px; font-weight: 900; letter-spacing: 0.4px; }
+  .n-sub { font-size: 11px; opacity: 0.8; font-weight: 700; margin-top: 2px; }
+  .n-meta {
+    display: flex; justify-content: space-between; font-size: 11px; font-weight: 700;
+    margin-bottom: 10px; background: rgba(0,0,0,0.06); padding: 6px 8px; border-radius: 6px;
+  }
+  .n-field { margin: 8px 0; font-size: 13px; line-height: 1.4; }
+  .n-field b { font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; display: block; opacity: 0.72; }
+  .n-name { font-size: 20px; font-weight: 900; color: #b71c1c; }
+  .n-fine-box {
+    margin-top: 10px; padding: 9px 10px; border-radius: 8px;
+    background: rgba(183,28,28,0.1); border: 1.5px dashed #b71c1c;
+    font-size: 14px; font-weight: 900; color: #9a0007; text-align: center;
+  }
+  .stamp {
+    position: absolute; top: 54px; right: 12px;
+    transform: rotate(-14deg); border: 3px solid #c62828; color: #c62828;
+    font-size: 11px; font-weight: 900; padding: 4px 8px; border-radius: 6px;
+    text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.88;
+    background: rgba(255,255,255,0.55); pointer-events: none;
+  }
+  .stamp.closed {
+    border-color: #1b5e20; color: #1b5e20; top: 48%; left: 50%; right: auto;
+    transform: translate(-50%, -50%) rotate(-12deg) scale(1.08);
+    font-size: 16px; padding: 8px 14px; background: rgba(255,255,255,0.94);
+    text-align: center; z-index: 4; box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  }
+  .n-foot {
+    margin-top: 12px; padding-top: 7px; border-top: 1px solid rgba(0,0,0,0.2);
+    font-size: 10px; text-align: center; opacity: 0.72; font-weight: 600;
+  }
+
+  /* LOADER */
+  .loader-box {
+    text-align: center; padding: 40px 18px;
+    background: #1f1c2e; border: 1px solid #3c3457; border-radius: 18px;
+  }
+  .siren { font-size: 38px; animation: pulse 0.7s infinite alternate; }
+  @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.18); } }
+  .bar-bg { width: 100%; height: 8px; background: #100e18; border-radius: 8px; margin-top: 14px; overflow: hidden; }
+  .bar-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #ff1744, #ffca28); transition: width 0.2s linear; }
+
+  /* PRANK ACTION AREA */
+  .prank-actions { position: relative; min-height: 112px; margin-top: 10px; }
+  .toast {
+    margin-top: 8px; padding: 9px 11px; border-radius: 10px;
+    background: #3a1720; border: 1px solid #ff5252; color: #ffd7d7;
+    font-size: 12.5px; font-weight: 700; text-align: center; display: none;
+  }
+  .toast.ok { background: #10331e; border-color: #2ecc71; color: #d4ffe4; }
+  .link-box {
+    margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: #12101c;
+    border: 1px dashed #ffca28; font-size: 11px; color: #ffe082; word-break: break-all;
+  }
+  .hidden { display: none !important; }
+  .small-note { font-size: 11px; color: #9c95b3; text-align: center; margin-top: 8px; }
+  #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+  #exportCanvas { display: none; }
 </style>
 </head>
 <body>
-<canvas class="bg-canvas" id="bgCanvas"></canvas>
+<canvas id="confetti"></canvas>
+<canvas id="exportCanvas" width="720" height="1080"></canvas>
 
 <div class="app">
-  <div class="header">
-    <div class="pill">✨ 2027 • FOR EVERYONE</div>
-    <h1>Dusro Ka Sach</h1>
-    <p>Funny & Emotional 2027 cards for Friends, Family & Yourself</p>
-  </div>
-
   <div class="nav">
-    <a href="index.html" class="active">2027 Card</a>
+    <a href="index.html" class="active">Court Notice</a>
     <a href="secret.html">Secret Box</a>
   </div>
 
-  <div class="card">
-    <div class="preview-wrap">
-      <canvas id="storyCanvas" width="720" height="1280"></canvas>
-      <div class="action-row">
-        <button class="btn" onclick="shareCardImage()">Share Story Card 🚀</button>
-        <button class="btn dark" onclick="downloadCard()">Download</button>
+  <!-- LOADER (ONLY IN PRANK VIEW) -->
+  <div id="loaderView" class="loader-box hidden">
+    <div class="siren">🚨</div>
+    <h2 style="margin-top:10px;font-size:18px;color:#ffca28;">Checking 2026 Records...</h2>
+    <p id="loaderText" style="font-size:12px;color:#c7c1da;margin-top:6px;">Searching case file in Janata Adalat...</p>
+    <div class="bar-bg"><div class="bar-fill" id="barFill"></div></div>
+  </div>
+
+  <!-- SENDER / CREATE PANEL -->
+  <div id="createView" class="panel">
+    <div class="top-title">
+      <h1>⚖️ 2027 Janata Adalat</h1>
+      <p>100 Funny Court Notices & Police Challans (Auto Boy/Girl)</p>
+    </div>
+
+    <div class="row">
+      <div>
+        <label>Notice Style</label>
+        <div class="seg" id="styleSeg">
+          <button class="active" onclick="setStyle('court', this)">Court Notice</button>
+          <button onclick="setStyle('challan', this)">Police Challan</button>
+        </div>
+      </div>
+      <div>
+        <label>Category (Auto)</label>
+        <div class="seg" id="catSeg">
+          <button class="active" data-cat="boys" onclick="setCategory('boys', this)">Boy</button>
+          <button data-cat="girls" onclick="setCategory('girls', this)">Girl</button>
+          <button data-cat="common" onclick="setCategory('common', this)">All</button>
+        </div>
       </div>
     </div>
 
-    <label>Kiske Liye Card Banana Hai?</label>
-    <select id="relType" onchange="changeRelation()">
-      <option value="friend">Best Friend / Dost</option>
-      <option value="self">Apne Liye (My 2027 Card)</option>
-      <option value="sibling">Bhai / Behen</option>
-      <option value="partner">Partner / Crush ❤️</option>
-      <option value="parents">Mummy / Papa 🙏</option>
-    </select>
+    <label>Dost Ka Naam (Type karke auto-detect dekho)</label>
+    <input id="friendName" type="text" placeholder="e.g. Rahul ya Priya" value="Rahul" oninput="onNameInput()" />
 
-    <label>Quick Vibe Chuno (1-Tap Auto Write)</label>
-    <div class="mood-row">
-      <button class="mood-btn funny active" id="mFunny" onclick="applyMood('funny')">😂 Funny Roast</button>
-      <button class="mood-btn emo" id="mEmo" onclick="applyMood('emo')">❤️ Dil Se Emotional</button>
+    <label>Funny Case Chunein (<span id="caseCount">0</span> Cases)</label>
+    <div class="row">
+      <select id="caseSelect" onchange="onCaseChange()" style="flex:3;"></select>
+      <button class="btn dark" style="flex:1;margin-top:0;padding:10px 6px;font-size:12px;" onclick="randomCase()">🎲 Mix</button>
     </div>
 
-    <label>Photo Lagao (Optional par BEST)</label>
-    <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="loadPhoto(event)" />
-    <div class="photo-btn" onclick="document.getElementById('photoInput').click()">📸 <span id="photoLabel">Select Photo from Gallery</span></div>
+    <label>Custom Ilzaam (Optional — blank = auto)</label>
+    <input id="customCharge" type="text" placeholder="Apna ilzaam likho ya chhod do..." oninput="renderPreview()" />
 
-    <label>Naam</label>
-    <input type="text" id="fName" value="Deepak" oninput="drawCard()" />
+    <label>Jurmana / Fine (Edit kar sakte ho)</label>
+    <input id="customFine" type="text" value="₹501 Party Fund + 2 Plate Momos" oninput="renderPreview()" />
 
-    <label>Stamp / Badge</label>
-    <div class="chips" id="stampRow">
-      <span class="chip active" onclick="setStamp('2027 KA STAR', this)">2027 KA STAR</span>
-      <span class="chip" onclick="setStamp('DIL SE ACHHA', this)">DIL SE ACHHA</span>
-      <span class="chip" onclick="setStamp('LATE REPLY KING', this)">LATE REPLY KING</span>
-      <span class="chip" onclick="setStamp('FAMILY KI JAAN', this)">FAMILY KI JAAN</span>
-      <span class="chip" onclick="setStamp('100% REAL', this)">100% REAL</span>
+    <label>Aapka Naam (Sender)</label>
+    <input id="senderName" type="text" placeholder="e.g. Secret Judge" oninput="renderPreview()" />
+  </div>
+
+  <!-- LIVE NOTICE CARD (USED IN BOTH CREATE & PRANK VIEW) -->
+  <div id="noticeSection" class="hidden">
+    <div class="paper-wrap">
+      <div class="notice court" id="noticeCard">
+        <div class="stamp" id="noticeStamp">SUMMON<br>ISSUED</div>
+        <div class="n-head">
+          <div class="n-badge" id="nBadge">2027 JANATA ADALAT</div>
+          <h2 id="nTitle">URGENT COURT NOTICE</h2>
+          <div class="n-sub" id="nSub">Sirf masti aur party vasooli ke liye</div>
+        </div>
+        <div class="n-meta">
+          <span id="nCaseNo">CASE: 2027/B01</span>
+          <span id="nDate">DATE: 17 DEC 2026</span>
+        </div>
+        <div class="n-field">
+          <b>Aaropi / Doshi Ka Naam</b>
+          <div class="n-name" id="nName">Rahul</div>
+        </div>
+        <div class="n-field">
+          <b>Ilzaam / Charge Sheet</b>
+          <div id="nCharge">-</div>
+        </div>
+        <div class="n-fine-box">
+          JURMANA: <span id="nFine">₹501 Party Fund</span>
+        </div>
+        <div class="n-field" style="display:flex;justify-content:space-between;margin-top:10px;">
+          <div><b>Bhejne Wala</b><span id="nSender">Secret Judge</span></div>
+          <div style="text-align:right;"><b>Tarikh</b><span>31 Dec 2026 se pehle</span></div>
+        </div>
+        <div class="n-foot">Sirf masti aur manoranjan ke liye (Just for Fun) • Fake Prank Notice</div>
+      </div>
     </div>
 
-    <label><span id="lbl1">Loyalty & Bharosa</span> <span class="val" id="v1">95%</span></label>
-    <input type="range" id="s1" min="0" max="100" value="95" oninput="updateSliders()" />
-
-    <label><span id="lbl2">Masti / Fun Level</span> <span class="val" id="v2">92%</span></label>
-    <input type="range" id="s2" min="0" max="100" value="92" oninput="updateSliders()" />
-
-    <label><span id="lbl3">Drama / Gussa</span> <span class="val" id="v3">60%</span></label>
-    <input type="range" id="s3" min="0" max="100" value="60" oninput="updateSliders()" />
-
-    <label><span id="lbl4">2027 Luck & Khushi</span> <span class="val" id="v4">99%</span></label>
-    <input type="range" id="s4" min="0" max="100" value="99" oninput="updateSliders()" />
-
-    <label>Asli Sach / Dil Ki Baat (1 Line)</label>
-    <input type="text" id="punchline" value="Plan banakar last minute cancel karne ka champion, par dil ka heera hai!" oninput="drawCard()" />
-
-    <label>Aapka Naam (Blank = Secret / Apne Liye)</label>
-    <input type="text" id="fromName" placeholder="e.g. Aapka Dost / Secret" oninput="drawCard()" />
-
-    <label>Card Theme</label>
-    <div class="themes">
-      <button class="t-btn t-cyber selected" onclick="setTheme('cyber', this)">Pink</button>
-      <button class="t-btn t-gold" onclick="setTheme('gold', this)">Gold</button>
-      <button class="t-btn t-aqua" onclick="setTheme('aqua', this)">Aqua</button>
-      <button class="t-btn t-sunset" onclick="setTheme('sunset', this)">Sunset</button>
+    <!-- CREATE MODE BUTTONS -->
+    <div id="createActions" class="panel" style="padding:12px;">
+      <button class="btn green" onclick="shareWhatsApp()">Send Urgent Notice on WhatsApp</button>
+      <div class="row">
+        <button class="btn blue" onclick="copyShareLink()">Copy Link</button>
+        <button class="btn dark" onclick="downloadNoticePNG()">Save PNG</button>
+      </div>
+      <div class="link-box" id="generatedLink"></div>
     </div>
 
-    <div class="action-row" style="margin-top:14px;">
-      <button class="btn green" onclick="shareWhatsAppLink()">Share Link on WhatsApp</button>
+    <!-- PRANK / FRIEND VIEW BUTTONS -->
+    <div id="prankActions" class="panel hidden" style="padding:12px;">
+      <div class="prank-actions" id="dodgeArea">
+        <button class="btn green" id="acceptBtn" onclick="acceptFine()">Galti Maan Li (Party Dunga) ✅</button>
+        <button class="btn" id="appealBtn" style="background:#b71c1c;" onclick="dodgeAppeal()" onmouseenter="dodgeAppealHover()">Appeal / Inkaar ❌</button>
+      </div>
+      <div class="toast" id="toastBox"></div>
+      <div class="row" style="margin-top:10px;">
+        <button class="btn dark" onclick="downloadNoticePNG()">Save Proof PNG</button>
+        <button class="btn blue" onclick="openCreateNew()">Apne Dost Par Case Thoko</button>
+      </div>
     </div>
   </div>
 
-  <p class="note">Photo aapke phone ke andar hi rehti hai — bilkul safe aur private</p>
+  <p class="small-note">Just for Fun • Koi real court ya police notice nahi hai</p>
 </div>
 
 <script>
-  let currentTheme = "cyber";
-  let currentStamp = "2027 KA STAR";
-  let currentMood = "funny";
-  let userPhoto = null;
-
-  const relations = {
-    friend: {
-      badge: "2027 FRIEND REPORT CARD",
-      labels: ["LOYALTY & BHAROSA", "MASTI / FUN LEVEL", "DRAMA / ATTITUDE", "2027 LUCK & PAISA"],
-      funny: "Plan banakar last minute cancel karne ka champion, par dil ka heera hai!",
-      emo: "2026 mein bina bole har mushkil mein saath diya. 2027 mein bhi aise hi rehna!",
-      fStamp: "LATE REPLY KING", eStamp: "DIL SE ACHHA"
-    },
-    self: {
-      badge: "MY 2027 REALITY CARD",
-      labels: ["HARDWORK & FOCUS", "OVERTHINKING LEVEL", "CHAI / SLEEP POWER", "2027 SUCCESS CHANCE"],
-      funny: "Alarm 6 baje ka lagata hoon, par aankh seedha 9 baje khulti hai!",
-      emo: "2026 ne bahut kuch sikhaya. Ab 2027 mein chupchaap sab kuch jeetna hai!",
-      fStamp: "LATE REPLY KING", eStamp: "2027 KA STAR"
-    },
-    sibling: {
-      badge: "BHAI / BEHEN 2027 CARD",
-      labels: ["PYAAR & SUPPORT", "LADAI / JHAGDA", "CHUGLI POWER", "2027 KISMAT"],
-      funny: "Ghar mein sabse zyada natak karta hai, par zaroorat par sabse aage khada rehta hai!",
-      emo: "Ladai kitni bhi ho, meri sabse badi taaqat hamesha tum hi rahoge!",
-      fStamp: "LATE REPLY KING", eStamp: "FAMILY KI JAAN"
-    },
-    partner: {
-      badge: "2027 SPECIAL PERSON",
-      labels: ["PYAAR & CARE", "CUTENESS LEVEL", "NAKHRE / GUSSA", "2027 SAATH"],
-      funny: "Gusse mein bhookh lagti hai aur shant hone mein 2 minute!",
-      emo: "2026 ka sabse khoobsurat hissa tum the. Dua hai 2027 aur bhi pyara ho!",
-      fStamp: "2027 KA STAR", eStamp: "DIL SE ACHHA"
-    },
-    parents: {
-      badge: "MERI DUNIYA • 2027",
-      labels: ["BLESSINGS & PYAAR", "STRENGTH & MEHNAT", "MERI CARE", "2027 KHUSHIYAN"],
-      funny: "Subah phone dekh loon toh lecture, par khana khaye bina sone nahi dete!",
-      emo: "Aapka saath aur duayein hi meri sabse badi kamai hai. Love you hamesha!",
-      fStamp: "FAMILY KI JAAN", eStamp: "FAMILY KI JAAN"
-    }
+  let DB = null;
+  let state = {
+    style: "court",
+    cat: "boys",
+    caseId: "B01",
+    isPrankView: false,
+    accepted: false,
+    appeals: 0,
+    manualCat: false
   };
 
-  const params = new URLSearchParams(window.location.search);
-  if (params.get("u")) document.getElementById("fName").value = params.get("u");
-
-  function changeRelation() {
-    const r = relations[document.getElementById("relType").value];
-    for (let i = 0; i < 4; i++) {
-      document.getElementById("lbl" + (i + 1)).textContent = r.labels[i];
-    }
-    applyMood(currentMood);
+  function beep(freq, dur) {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle"; osc.frequency.value = freq;
+      gain.gain.value = 0.08;
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start();
+      setTimeout(() => { osc.stop(); ctx.close(); }, dur);
+    } catch (e) {}
   }
 
-  function applyMood(mood) {
-    currentMood = mood;
-    document.getElementById("mFunny").classList.toggle("active", mood === "funny");
-    document.getElementById("mEmo").classList.toggle("active", mood === "emo");
-    const r = relations[document.getElementById("relType").value];
-    document.getElementById("punchline").value = (mood === "funny") ? r.funny : r.emo;
-    currentStamp = (mood === "funny") ? r.fStamp : r.eStamp;
-    document.querySelectorAll("#stampRow .chip").forEach(c => {
-      c.classList.toggle("active", c.textContent.trim() === currentStamp);
-    });
-    drawCard();
-  }
-
-  function setStamp(stamp, el) {
-    currentStamp = stamp;
-    document.querySelectorAll("#stampRow .chip").forEach(c => c.classList.remove("active"));
-    el.classList.add("active");
-    drawCard();
-  }
-
-  function setTheme(theme, el) {
-    currentTheme = theme;
-    document.querySelectorAll(".t-btn").forEach(b => b.classList.remove("selected"));
-    el.classList.add("selected");
-    drawCard();
-  }
-
-  function updateSliders() {
-    for (let i = 1; i <= 4; i++) {
-      document.getElementById("v" + i).textContent = document.getElementById("s" + i).value + "%";
-    }
-    drawCard();
-  }
-
-  function loadPhoto(e) {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = function(ev) {
-      const img = new Image();
-      img.onload = function() {
-        userPhoto = img;
-        document.getElementById("photoLabel").textContent = "Photo Set! Tap to Change";
-        drawCard();
-      };
-      img.src = ev.target.result;
-    };
-    reader.readAsDataURL(file);
-  }
-
-  function drawCard() {
-    const c = document.getElementById("storyCanvas");
+  function launchConfetti() {
+    const c = document.getElementById("confetti");
     const ctx = c.getContext("2d");
-    const rKey = document.getElementById("relType").value;
-    const rData = relations[rKey];
-
-    const grad = ctx.createLinearGradient(0, 0, 720, 1280);
-    let accent = "#ff5ea8", accent2 = "#00f5d4";
-    if (currentTheme === "gold") {
-      grad.addColorStop(0, "#120c02"); grad.addColorStop(0.5, "#3a2807"); grad.addColorStop(1, "#c7941a");
-      accent = "#ffd166"; accent2 = "#fff3b0";
-    } else if (currentTheme === "aqua") {
-      grad.addColorStop(0, "#04121f"); grad.addColorStop(0.5, "#083a5c"); grad.addColorStop(1, "#00c896");
-      accent = "#00f5d4"; accent2 = "#ffd166";
-    } else if (currentTheme === "sunset") {
-      grad.addColorStop(0, "#1f0812"); grad.addColorStop(0.5, "#6b1f2a"); grad.addColorStop(1, "#ff7b3b");
-      accent = "#ff9f1c"; accent2 = "#ffd166";
-    } else {
-      grad.addColorStop(0, "#110426"); grad.addColorStop(0.5, "#3b0b59"); grad.addColorStop(1, "#e62e7a");
-      accent = "#ff5ea8"; accent2 = "#ffd166";
+    c.width = window.innerWidth; c.height = window.innerHeight;
+    const cols = ["#ffca28", "#ff5252", "#2ecc71", "#00e5ff", "#ff4081"];
+    let ps = Array.from({ length: 70 }, () => ({
+      x: Math.random() * c.width, y: -20 - Math.random() * 150,
+      w: 7 + Math.random() * 6, h: 6 + Math.random() * 6,
+      vy: 3 + Math.random() * 4, vx: (Math.random() - 0.5) * 3,
+      col: cols[Math.floor(Math.random() * cols.length)]
+    }));
+    let frames = 0;
+    function step() {
+      ctx.clearRect(0, 0, c.width, c.height);
+      ps.forEach(p => {
+        p.x += p.vx; p.y += p.vy;
+        ctx.fillStyle = p.col; ctx.fillRect(p.x, p.y, p.w, p.h);
+      });
+      if (++frames < 110) requestAnimationFrame(step);
+      else ctx.clearRect(0, 0, c.width, c.height);
     }
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, 720, 1280);
-
-    ctx.fillStyle = "rgba(255,255,255,0.06)";
-    ctx.beginPath(); ctx.arc(620, 140, 210, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(80, 1140, 220, 0, Math.PI * 2); ctx.fill();
-
-    ctx.fillStyle = "rgba(0,0,0,0.42)";
-    ctx.beginPath(); ctx.roundRect(175, 52, 370, 48, 24); ctx.fill();
-    ctx.fillStyle = accent2;
-    ctx.font = "bold 21px sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText(rData.badge, 360, 84);
-
-    const cx = 360, cy = 240, rad = 110;
-    ctx.save();
-    ctx.beginPath(); ctx.arc(cx, cy, rad + 9, 0, Math.PI * 2);
-    const ring = ctx.createLinearGradient(cx - rad, cy - rad, cx + rad, cy + rad);
-    ring.addColorStop(0, accent); ring.addColorStop(1, accent2);
-    ctx.fillStyle = ring; ctx.fill();
-    ctx.restore();
-
-    ctx.save();
-    ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.clip();
-    if (userPhoto) {
-      const ratio = Math.max((rad * 2) / userPhoto.width, (rad * 2) / userPhoto.height);
-      const nw = userPhoto.width * ratio, nh = userPhoto.height * ratio;
-      ctx.drawImage(userPhoto, cx - nw / 2, cy - nh / 2, nw, nh);
-    } else {
-      ctx.fillStyle = "#1a1a30";
-      ctx.fillRect(cx - rad, cy - rad, rad * 2, rad * 2);
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 76px sans-serif";
-      const ch = (document.getElementById("fName").value.trim() || "U").charAt(0).toUpperCase();
-      ctx.fillText(ch, cx, cy + 28);
-    }
-    ctx.restore();
-
-    const fname = document.getElementById("fName").value.trim() || "Special One";
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "bold 62px sans-serif";
-    ctx.fillText(fname, 360, 425);
-
-    ctx.save();
-    ctx.translate(360, 488);
-    ctx.rotate(-0.04);
-    ctx.fillStyle = "rgba(0,0,0,0.45)";
-    ctx.strokeStyle = accent2;
-    ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.roundRect(-175, -28, 350, 56, 12); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = accent2;
-    ctx.font = "bold 25px sans-serif";
-    ctx.fillText("★ " + currentStamp + " ★", 0, 9);
-    ctx.restore();
-
-    ctx.textAlign = "left";
-    ctx.fillStyle = "rgba(8,8,18,0.58)";
-    ctx.strokeStyle = "rgba(255,255,255,0.18)";
-    ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.roundRect(55, 550, 610, 350, 28); ctx.fill(); ctx.stroke();
-
-    const vals = [
-      document.getElementById("s1").value,
-      document.getElementById("s2").value,
-      document.getElementById("s3").value,
-      document.getElementById("s4").value
-    ];
-
-    rData.labels.forEach((lbl, idx) => {
-      const y = 602 + idx * 80;
-      ctx.fillStyle = "#e6e6f5";
-      ctx.font = "bold 20px sans-serif";
-      ctx.fillText(lbl, 90, y);
-      ctx.textAlign = "right";
-      ctx.fillStyle = accent2;
-      ctx.fillText(vals[idx] + "%", 630, y);
-      ctx.textAlign = "left";
-
-      ctx.fillStyle = "rgba(255,255,255,0.14)";
-      ctx.beginPath(); ctx.roundRect(90, y + 14, 540, 22, 11); ctx.fill();
-
-      const barW = Math.max(22, (540 * parseInt(vals[idx])) / 100);
-      const bGrad = ctx.createLinearGradient(90, 0, 630, 0);
-      bGrad.addColorStop(0, accent); bGrad.addColorStop(1, accent2);
-      ctx.fillStyle = bGrad;
-      ctx.beginPath(); ctx.roundRect(90, y + 14, barW, 22, 11); ctx.fill();
-    });
-
-    ctx.fillStyle = "rgba(255,255,255,0.1)";
-    ctx.beginPath(); ctx.roundRect(55, 928, 610, 175, 24); ctx.fill();
-    ctx.fillStyle = accent2;
-    ctx.font = "bold 20px sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText(currentMood === "funny" ? "😂 FUNNY SACH" : "❤️ DIL KI BAAT", 360, 968);
-
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "bold 28px sans-serif";
-    wrapCenterText(ctx, '"' + (document.getElementById("punchline").value.trim() || "Best wishes for 2027!") + '"', 360, 1020, 545, 39);
-
-    const from = document.getElementById("fromName").value.trim();
-    ctx.fillStyle = "#f4f4ff";
-    ctx.font = "bold 25px sans-serif";
-    ctx.fillText(rKey === "self" ? "— Happy New Year 2027 ✨" : ("— From: " + (from || "Secret Well-Wisher 🤫")), 360, 1152);
-
-    const host = (window.location.hostname || "dusrokasach.github.io") + "/2027";
-    ctx.fillStyle = "rgba(255,255,255,0.8)";
-    ctx.font = "bold 21px sans-serif";
-    ctx.fillText("Create your 2027 card → " + host, 360, 1218);
-    ctx.textAlign = "left";
+    step();
   }
 
-  function wrapCenterText(ctx, text, cx, y, maxWidth, lineHeight) {
-    const words = text.split(" ");
-    let line = "", lines = [];
-    for (let n = 0; n < words.length; n++) {
-      const test = line + words[n] + " ";
-      if (ctx.measureText(test).width > maxWidth && n > 0) { lines.push(line.trim()); line = words[n] + " "; }
-      else { line = test; }
+  async function init() {
+    try {
+      const res = await fetch("cases.json");
+      DB = await res.json();
+    } catch (e) {
+      alert("cases.json load nahi hui! GitHub Pages ya local server par open karein.");
+      return;
     }
-    lines.push(line.trim());
-    lines.slice(0, 2).forEach((l, i) => ctx.fillText(l, cx, y + i * lineHeight));
-  }
 
-  function downloadCard() {
-    const a = document.createElement("a");
-    a.download = "2027-special-card.png";
-    a.href = document.getElementById("storyCanvas").toDataURL("image/png");
-    a.click();
-  }
-
-  async function shareCardImage() {
-    const c = document.getElementById("storyCanvas");
-    c.toBlob(async (blob) => {
-      const file = new File([blob], "2027-special-card.png", { type: "image/png" });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        try {
-          await navigator.share({
-            files: [file],
-            title: "2027 Story Card",
-            text: "2027 ke liye ek special Funny/Emotional card! Apna bhi banao: " + window.location.href
-          });
-          return;
-        } catch (e) {}
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("to") && params.get("cid")) {
+      state.isPrankView = true;
+      state.style = params.get("st") === "challan" ? "challan" : "court";
+      const found = findCaseById(params.get("cid"));
+      if (found) {
+        state.cat = found.cat;
+        state.caseId = found.item.id;
       }
-      downloadCard();
-      alert("Image download ho gayi! Ab seedha WhatsApp Status / Instagram Story par laga do.");
-    });
+      document.getElementById("friendName").value = params.get("to");
+      document.getElementById("senderName").value = params.get("fr") || "Secret Judge";
+      if (params.get("ch")) document.getElementById("customCharge").value = params.get("ch");
+      if (params.get("fn")) document.getElementById("customFine").value = params.get("fn");
+
+      document.getElementById("createView").classList.add("hidden");
+      document.getElementById("createActions").classList.add("hidden");
+      document.getElementById("prankActions").classList.remove("hidden");
+      runLoader();
+    } else {
+      populateCases();
+      document.getElementById("noticeSection").classList.remove("hidden");
+      renderPreview();
+    }
   }
 
-  function shareWhatsAppLink() {
-    const name = document.getElementById("fName").value.trim() || "Friend";
-    const base = window.location.origin + window.location.pathname.replace("index.html", "");
-    const url = base + "?u=" + encodeURIComponent(name);
-    const txt = `Maine *${name}* ke liye ek *2027 Funny/Emotional Card* banaya hai! Tum bhi apne liye ya doston ke liye banao:\n${url}`;
+  function runLoader() {
+    const lv = document.getElementById("loaderView");
+    const bf = document.getElementById("barFill");
+    const lt = document.getElementById("loaderText");
+    lv.classList.remove("hidden");
+    let p = 0;
+    const msgs = [
+      "Searching case file in Janata Adalat...",
+      "Checking 2026 party history...",
+      "Matching screenshot proofs...",
+      "Notice ready! Opening..."
+    ];
+    const iv = setInterval(() => {
+      p += 12;
+      bf.style.width = Math.min(100, p) + "%";
+      lt.textContent = msgs[Math.min(3, Math.floor(p / 26))];
+      if (p >= 100) {
+        clearInterval(iv);
+        lv.classList.add("hidden");
+        document.getElementById("noticeSection").classList.remove("hidden");
+        renderPreview();
+        beep(620, 120);
+      }
+    }, 180);
+  }
+
+  function findCaseById(id) {
+    for (const cat of ["boys", "girls", "common"]) {
+      const item = (DB[cat] || []).find(x => x.id === id);
+      if (item) return { cat, item };
+    }
+    return { cat: "common", item: DB.common[0] };
+  }
+
+  function setStyle(st, el) {
+    state.style = st;
+    document.querySelectorAll("#styleSeg button").forEach(b => b.classList.remove("active"));
+    el.classList.add("active");
+    renderPreview();
+  }
+
+  function setCategory(cat, el, manual = true) {
+    if (manual) state.manualCat = true;
+    state.cat = cat;
+    document.querySelectorAll("#catSeg button").forEach(b => {
+      b.classList.toggle("active", b.dataset.cat === cat);
+    });
+    populateCases();
+    renderPreview();
+  }
+
+  function onNameInput() {
+    if (!state.manualCat && DB) {
+      const first = (document.getElementById("friendName").value || "").trim().toLowerCase().split(/\s+/)[0];
+      if (first && DB.girlNames.includes(first) && state.cat !== "girls") {
+        setCategory("girls", null, false);
+        return;
+      } else if (first && !DB.girlNames.includes(first) && state.cat === "girls") {
+        setCategory("boys", null, false);
+        return;
+      }
+    }
+    renderPreview();
+  }
+
+  function populateCases() {
+    const list = DB[state.cat] || DB.boys;
+    const sel = document.getElementById("caseSelect");
+    document.getElementById("caseCount").textContent = list.length;
+    sel.innerHTML = list.map(c => `<option value="${c.id}">${c.id} • ${c.title}</option>`).join("");
+    if (list.length) {
+      state.caseId = list[0].id;
+      document.getElementById("customFine").value = list[0].fine;
+    }
+  }
+
+  function onCaseChange() {
+    state.caseId = document.getElementById("caseSelect").value;
+    const found = findCaseById(state.caseId);
+    document.getElementById("customFine").value = found.item.fine;
+    document.getElementById("customCharge").value = "";
+    renderPreview();
+  }
+
+  function randomCase() {
+    const list = DB[state.cat] || DB.boys;
+    const pick = list[Math.floor(Math.random() * list.length)];
+    document.getElementById("caseSelect").value = pick.id;
+    onCaseChange();
+    beep(520, 80);
+  }
+
+  function getActiveNoticeData() {
+    const found = findCaseById(state.caseId);
+    const name = document.getElementById("friendName").value.trim() || "Dost";
+    const charge = document.getElementById("customCharge").value.trim() || found.item.charge;
+    const fine = document.getElementById("customFine").value.trim() || found.item.fine;
+    const sender = document.getElementById("senderName").value.trim() || "Secret Judge";
+    return { id: found.item.id, title: found.item.title, name, charge, fine, sender };
+  }
+
+  function renderPreview() {
+    if (!DB) return;
+    const d = getActiveNoticeData();
+    const card = document.getElementById("noticeCard");
+    card.className = "notice " + state.style;
+
+    if (state.style === "challan") {
+      document.getElementById("nBadge").textContent = "FUN TRAFFIC & DOSTI CHALLAN";
+      document.getElementById("nTitle").textContent = "2027 E-CHALLAN SLIP";
+      document.getElementById("nSub").textContent = "Bina Party ghoomne par jaari";
+    } else {
+      document.getElementById("nBadge").textContent = "2027 JANATA ADALAT";
+      document.getElementById("nTitle").textContent = "URGENT COURT NOTICE";
+      document.getElementById("nSub").textContent = "Sirf masti aur party vasooli ke liye";
+    }
+
+    document.getElementById("nCaseNo").textContent = "CASE: 2027/" + d.id;
+    document.getElementById("nDate").textContent = "DEC 2026";
+    document.getElementById("nName").textContent = d.name;
+    document.getElementById("nCharge").textContent = d.title + " — " + d.charge;
+    document.getElementById("nFine").textContent = d.fine;
+    document.getElementById("nSender").textContent = d.sender;
+
+    const st = document.getElementById("noticeStamp");
+    if (!state.accepted) {
+      st.className = "stamp";
+      st.innerHTML = state.style === "challan" ? "FINE<br>PENDING" : "SUMMON<br>ISSUED";
+    }
+    if (!state.isPrankView) {
+      document.getElementById("generatedLink").textContent = buildShareUrl();
+    }
+  }
+
+  function buildShareUrl() {
+    const d = getActiveNoticeData();
+    const base = window.location.origin + window.location.pathname;
+    const q = new URLSearchParams({
+      to: d.name, cid: d.id, st: state.style, fr: d.sender
+    });
+    const cc = document.getElementById("customCharge").value.trim();
+    if (cc) q.set("ch", cc);
+    q.set("fn", d.fine);
+    return base + "?" + q.toString();
+  }
+
+  function copyShareLink() {
+    const url = buildShareUrl();
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => alert("Link copy ho gaya!"));
+    else prompt("Copy link:", url);
+  }
+
+  function shareWhatsApp() {
+    const d = getActiveNoticeData();
+    const url = buildShareUrl();
+    const txt = `🚨 *URGENT ${state.style === "challan" ? "CHALLAN" : "COURT NOTICE"}* 🚨
+*${d.name}*, tumhare khilaaf 2027 ka Case *#${d.id}* darj hua hai!
+Turant apna notice check karo:
+${url}`;
     window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank");
   }
 
-  const bg = document.getElementById("bgCanvas");
-  const bctx = bg.getContext("2d");
-  let pts = [];
-  function resizeBg() {
-    bg.width = window.innerWidth; bg.height = window.innerHeight;
-    pts = Array.from({ length: 30 }, () => ({
-      x: Math.random() * bg.width, y: Math.random() * bg.height,
-      r: Math.random() * 2.2 + 0.6, s: Math.random() * 0.4 + 0.15,
-      c: ["#ff5ea8", "#ffd166", "#00f5d4", "#7b61ff"][Math.floor(Math.random() * 4)]
-    }));
+  function dodgeAppealHover() {
+    if (state.accepted || state.appeals >= 1) return;
   }
-  function animBg() {
-    bctx.clearRect(0, 0, bg.width, bg.height);
-    pts.forEach(p => {
-      p.y -= p.s; if (p.y < -5) { p.y = bg.height + 5; p.x = Math.random() * bg.width; }
-      bctx.fillStyle = p.c; bctx.globalAlpha = 0.5;
-      bctx.beginPath(); bctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); bctx.fill();
-    });
-    requestAnimationFrame(animBg);
+
+  function dodgeAppeal() {
+    if (state.accepted) return;
+    state.appeals++;
+    beep(240, 120);
+    const btn = document.getElementById("appealBtn");
+    const box = document.getElementById("dodgeArea");
+    const maxX = Math.max(20, box.clientWidth - btn.offsetWidth - 8);
+    const rx = Math.floor(Math.random() * maxX);
+    btn.style.width = "auto";
+    btn.style.padding = "10px 14px";
+    btn.style.position = "absolute";
+    btn.style.left = rx + "px";
+    btn.style.top = (Math.random() > 0.5 ? 58 : 8) + "px";
+
+    const list = DB.appealReplies || ["Appeal Rejected!"];
+    const msg = list[(state.appeals - 1) % list.length];
+    const tb = document.getElementById("toastBox");
+    tb.className = "toast";
+    tb.style.display = "block";
+    tb.textContent = "⚖️ " + msg;
   }
-  window.addEventListener("resize", resizeBg);
-  resizeBg(); animBg();
-  drawCard();
+
+  function acceptFine() {
+    if (state.accepted) return;
+    state.accepted = true;
+    beep(780, 180);
+    launchConfetti();
+    const list = DB.acceptVerdicts || ["CASE CLOSED: PARTY CONFIRMED!"];
+    const verdict = list[Math.floor(Math.random() * list.length)];
+    const st = document.getElementById("noticeStamp");
+    st.className = "stamp closed";
+    st.textContent = verdict;
+    document.getElementById("appealBtn").classList.add("hidden");
+    const tb = document.getElementById("toastBox");
+    tb.className = "toast ok";
+    tb.style.display = "block";
+    tb.textContent = "🎉 " + verdict + " Screenshot lekar group mein bhej do!";
+  }
+
+  function openCreateNew() {
+    window.location.href = window.location.origin + window.location.pathname;
+  }
+
+  function downloadNoticePNG() {
+    const d = getActiveNoticeData();
+    const c = document.getElementById("exportCanvas");
+    const ctx = c.getContext("2d");
+    const isCh = state.style === "challan";
+
+    ctx.fillStyle = isCh ? "#fff8d6" : "#fdf6e3";
+    ctx.fillRect(0, 0, 720, 1080);
+    ctx.strokeStyle = isCh ? "#0d47a1" : "#8b1e1e";
+    ctx.lineWidth = 14;
+    ctx.strokeRect(24, 24, 672, 1032);
+
+    ctx.fillStyle = isCh ? "#0d47a1" : "#8b1e1e";
+    ctx.fillRect(170, 68, 380, 52);
+    ctx.fillStyle = "#fff";
+    ctx.font = "bold 24px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(isCh ? "2027 FUN CHALLAN SLIP" : "2027 JANATA ADALAT", 360, 102);
+
+    ctx.fillStyle = "#1f1a14";
+    ctx.font = "bold 46px sans-serif";
+    ctx.fillText(isCh ? "E-CHALLAN NOTICE" : "URGENT COURT NOTICE", 360, 185);
+    ctx.font = "bold 22px sans-serif";
+    ctx.fillText("CASE NO: 2027/" + d.id + "  |  DEC 2026", 360, 232);
+
+    ctx.fillStyle = "#555";
+    ctx.font = "bold 22px sans-serif";
+    ctx.fillText("AAROPI / DOSHI KA NAAM", 360, 320);
+    ctx.fillStyle = "#b71c1c";
+    ctx.font = "bold 62px sans-serif";
+    ctx.fillText(d.name, 360, 392);
+
+    ctx.fillStyle = "#333";
+    ctx.font = "bold 22px sans-serif";
+    ctx.fillText("ILZAAM / CHARGE", 360, 480);
+    ctx.fillStyle = "#111";
+    ctx.font = "bold 32px sans-serif";
+    wrapCenter(ctx, d.title + " — " + d.charge, 360, 535, 580, 44);
+
+    ctx.fillStyle = "rgba(183,28,28,0.12)";
+    ctx.fillRect(70, 680, 580, 130);
+    ctx.strokeStyle = "#b71c1c";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(70, 680, 580, 130);
+    ctx.fillStyle = "#9a0007";
+    ctx.font = "bold 26px sans-serif";
+    ctx.fillText("JURMANA / FINE", 360, 725);
+    ctx.font = "bold 36px sans-serif";
+    ctx.fillText(d.fine, 360, 778);
+
+    ctx.fillStyle = "#333";
+    ctx.font = "bold 26px sans-serif";
+    ctx.fillText("From: " + d.sender, 360, 885);
+
+    if (state.accepted) {
+      ctx.save();
+      ctx.translate(360, 945);
+      ctx.rotate(-0.04);
+      ctx.fillStyle = "#1b5e20";
+      ctx.font = "bold 30px sans-serif";
+      ctx.fillText("✓ CASE CLOSED • PARTY CONFIRMED", 0, 0);
+      ctx.restore();
+    }
+
+    ctx.fillStyle = "#666";
+    ctx.font = "bold 20px sans-serif";
+    ctx.fillText("Just for Fun • Make yours at " + (window.location.hostname || "dusrokasach.github.io"), 360, 1015);
+
+    const a = document.createElement("a");
+    a.download = "2027-notice-" + d.id + ".png";
+    a.href = c.toDataURL("image/png");
+    a.click();
+  }
+
+  function wrapCenter(ctx, text, cx, y, maxW, lh) {
+    const words = text.split(" ");
+    let line = "", lines = [];
+    for (let i = 0; i < words.length; i++) {
+      const test = line + words[i] + " ";
+      if (ctx.measureText(test).width > maxW && i > 0) { lines.push(line.trim()); line = words[i] + " "; }
+      else line = test;
+    }
+    lines.push(line.trim());
+    lines.slice(0, 3).forEach((l, i) => ctx.fillText(l, cx, y + i * lh));
+  }
+
+  init();
 </script>
 </body>
 </html>
