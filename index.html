@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dusro Ka Sach • Friend Story Card</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: #090912; color: #fff; min-height: 100vh; padding: 14px; display: flex; justify-content: center; }
+  .app { width: 100%; max-width: 420px; }
+  .header { text-align: center; margin: 6px 0 14px; }
+  .header h1 { font-size: 23px; background: linear-gradient(90deg, #ff5ea8, #ffb347, #7b61ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .header p { font-size: 12px; color: #a1a1b5; margin-top: 4px; }
+  .nav { display: flex; gap: 6px; background: #151524; padding: 5px; border-radius: 14px; margin-bottom: 14px; }
+  .nav a { flex: 1; text-align: center; padding: 10px 6px; border-radius: 10px; color: #a1a1b5; font-weight: 700; font-size: 13px; text-decoration: none; }
+  .nav a.active { background: linear-gradient(135deg, #ff4d94, #7b61ff); color: #fff; }
+  .card { background: #151524; border: 1px solid #262640; border-radius: 18px; padding: 15px; margin-bottom: 14px; }
+  label { display: block; font-size: 12px; color: #c1c1d6; margin: 10px 0 5px; }
+  input, select { width: 100%; padding: 11px 12px; border-radius: 12px; border: 1px solid #2d2d4a; background: #0d0d1a; color: #fff; font-size: 14px; outline: none; }
+  input:focus, select:focus { border-color: #ff5ea8; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .chip { background: #23233d; border: 1px solid #35355a; color: #e2e2f2; font-size: 11px; padding: 6px 10px; border-radius: 20px; cursor: pointer; }
+  .themes { display: flex; gap: 8px; margin-top: 8px; }
+  .t-btn { flex: 1; padding: 9px; border-radius: 10px; border: 2px solid transparent; color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .t-btn.selected { border-color: #fff; }
+  .t-neon { background: linear-gradient(135deg, #1b0a33, #ff4d94); }
+  .t-gold { background: linear-gradient(135deg, #1f1606, #d4a017); }
+  .t-royal { background: linear-gradient(135deg, #06182c, #00b4d8); }
+  .preview-wrap { text-align: center; margin-top: 14px; }
+  canvas { width: 100%; max-width: 260px; border-radius: 16px; border: 1px solid #2d2d4a; }
+  .btn { width: 100%; padding: 13px; border: none; border-radius: 12px; margin-top: 12px; background: linear-gradient(135deg, #ff4d94, #ff8a3d); color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; }
+  .btn.wa { background: #1ea952; }
+  .note { font-size: 11px; color: #8c8ca6; text-align: center; margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <h1>🔥 Dusro Ka Sach</h1>
+    <p>Make 2026 truth cards for your friends</p>
+  </div>
+
+  <div class="nav">
+    <a href="index.html" class="active">Dost Ke Liye Card</a>
+    <a href="secret.html">Mere Liye Sach</a>
+  </div>
+
+  <div class="card">
+    <label>Card Template Chunein</label>
+    <select id="tplType" onchange="applyTemplate()">
+      <option value="truth">Dost Ki Nazar Mein (Truth Card)</option>
+      <option value="roast">Brutal Roast / Real Talk</option>
+      <option value="thanks">2026 Thank You Card</option>
+    </select>
+
+    <label>Dost Ka Naam</label>
+    <input id="fName" value="Rahul" oninput="drawCard()" />
+
+    <label id="lbl1">2026 Mein Sabse Achhi Aadat</label>
+    <input id="line1" value="Hamesha musibat mein kaam aana" oninput="drawCard()" />
+
+    <label id="lbl2">1 Funny Burai / Sach</label>
+    <input id="line2" value="Plan banakar last minute cancel karna" oninput="drawCard()" />
+
+    <label id="lbl3">2027 Ke Liye Salah</label>
+    <input id="line3" value="Thoda jaldi utha kar aur party de!" oninput="drawCard()" />
+
+    <div class="chip-row">
+      <span class="chip" onclick="quickFill('Dil ka saaf aur bharosemand','Udhaar wapas dene mein slow','Is saal pakka setting/shaadi!')">Funny Dost</span>
+      <span class="chip" onclick="quickFill('Har situation mein chill rehna','Phone silent karke gayab hona','Kam soya kar, kaam badha')">Bestie</span>
+      <span class="chip" onclick="quickFill('Bina bole madad karna','Late reply ka world record','Hamesha aise hi rehna')">Emotional</span>
+    </div>
+
+    <label>Aapka Naam (Blank = Secret Friend)</label>
+    <input id="fromName" placeholder="e.g. Secret Friend" oninput="drawCard()" />
+
+    <label>Card Theme</label>
+    <div class="themes">
+      <button class="t-btn t-neon selected" onclick="setTheme('neon', this)">Neon</button>
+      <button class="t-btn t-gold" onclick="setTheme('gold', this)">Gold</button>
+      <button class="t-btn t-royal" onclick="setTheme('royal', this)">Royal</button>
+    </div>
+
+    <div class="preview-wrap">
+      <canvas id="storyCanvas" width="720" height="1280"></canvas>
+    </div>
+
+    <button class="btn" onclick="downloadCard()">Download Story Card (PNG)</button>
+    <button class="btn wa" onclick="shareOnWhatsApp()">Share on WhatsApp</button>
+  </div>
+
+  <p class="note">Download karke seedha WhatsApp Status / Instagram Story par lagayein</p>
+</div>
+
+<script>
+  let currentTheme = "neon";
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("u")) document.getElementById("fName").value = params.get("u");
+
+  function setTheme(theme, el) {
+    currentTheme = theme;
+    document.querySelectorAll(".t-btn").forEach(b => b.classList.remove("selected"));
+    el.classList.add("selected");
+    drawCard();
+  }
+
+  function applyTemplate() {
+    const t = document.getElementById("tplType").value;
+    if (t === "truth") {
+      document.getElementById("lbl1").textContent = "2026 Mein Sabse Achhi Aadat";
+      document.getElementById("lbl2").textContent = "1 Funny Burai / Sach";
+      document.getElementById("lbl3").textContent = "2027 Ke Liye Salah";
+    } else if (t === "roast") {
+      document.getElementById("lbl1").textContent = "Agar In Par Movie Bane Toh Title";
+      document.getElementById("lbl2").textContent = "Sabse Bada Jhooth Jo Yeh Bolte Hain";
+      document.getElementById("lbl3").textContent = "Dosti Rating (Out of 100)";
+    } else {
+      document.getElementById("lbl1").textContent = "Thank You Is Baat Ke Liye";
+      document.getElementById("lbl2").textContent = "2026 Ki Best Memory";
+      document.getElementById("lbl3").textContent = "2027 Ka Promise";
+    }
+    drawCard();
+  }
+
+  function quickFill(a, b, c) {
+    document.getElementById("line1").value = a;
+    document.getElementById("line2").value = b;
+    document.getElementById("line3").value = c;
+    drawCard();
+  }
+
+  function drawCard() {
+    const c = document.getElementById("storyCanvas");
+    const ctx = c.getContext("2d");
+    const grad = ctx.createLinearGradient(0, 0, 720, 1280);
+    if (currentTheme === "gold") {
+      grad.addColorStop(0, "#120d04"); grad.addColorStop(0.5, "#3d2c0a"); grad.addColorStop(1, "#c8961e");
+    } else if (currentTheme === "royal") {
+      grad.addColorStop(0, "#041221"); grad.addColorStop(0.5, "#083d66"); grad.addColorStop(1, "#00b4d8");
+    } else {
+      grad.addColorStop(0, "#120724"); grad.addColorStop(0.5, "#3b1053"); grad.addColorStop(1, "#ff4d94");
+    }
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 720, 1280);
+
+    ctx.fillStyle = "rgba(255,255,255,0.08)";
+    ctx.beginPath(); ctx.arc(620, 160, 180, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(90, 1110, 210, 0, Math.PI * 2); ctx.fill();
+
+    const tpl = document.getElementById("tplType").value;
+    const badge = tpl === "roast" ? "REAL TALK / ROAST CARD" : (tpl === "thanks" ? "2026 THANK YOU CARD" : "DOST KI NAZAR MEIN");
+    const accent = currentTheme === "gold" ? "#ffd166" : (currentTheme === "royal" ? "#72efdd" : "#ff9d42");
+
+    ctx.fillStyle = accent;
+    ctx.font = "bold 30px sans-serif";
+    ctx.fillText(badge, 60, 115);
+
+    const fname = document.getElementById("fName").value.trim() || "My Friend";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 70px sans-serif";
+    ctx.fillText(fname, 60, 200);
+
+    drawBox(ctx, 60, 275, document.getElementById("lbl1").textContent.toUpperCase(), document.getElementById("line1").value, accent);
+    drawBox(ctx, 60, 525, document.getElementById("lbl2").textContent.toUpperCase(), document.getElementById("line2").value, accent);
+    drawBox(ctx, 60, 775, document.getElementById("lbl3").textContent.toUpperCase(), document.getElementById("line3").value, accent);
+
+    const from = document.getElementById("fromName").value.trim() || "Secret Friend 🤫";
+    ctx.fillStyle = "#f1f1f9";
+    ctx.font = "bold 32px sans-serif";
+    ctx.fillText("— From: " + from, 60, 1085);
+
+    const siteTag = window.location.hostname || "sachcard.github.io";
+    ctx.fillStyle = "rgba(255,255,255,0.88)";
+    ctx.font = "bold 24px sans-serif";
+    ctx.fillText("Apne dost ke liye card banayein → " + siteTag, 60, 1190);
+  }
+
+  function drawBox(ctx, x, y, label, text, accent) {
+    ctx.fillStyle = "rgba(10,10,18,0.55)";
+    ctx.strokeStyle = "rgba(255,255,255,0.22)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(x, y, 600, 205, 26);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = accent;
+    ctx.font = "bold 21px sans-serif";
+    ctx.fillText(label, x + 28, y + 52);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 32px sans-serif";
+    wrapText(ctx, text || "-", x + 28, y + 108, 544, 42);
+  }
+
+  function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+    const words = text.split(" ");
+    let line = "";
+    for (let n = 0; n < words.length; n++) {
+      const testLine = line + words[n] + " ";
+      if (ctx.measureText(testLine).width > maxWidth && n > 0) {
+        ctx.fillText(line, x, y); line = words[n] + " "; y += lineHeight;
+      } else { line = testLine; }
+    }
+    ctx.fillText(line, x, y);
+  }
+
+  function downloadCard() {
+    const a = document.createElement("a");
+    a.download = "dusro-ka-sach-card.png";
+    a.href = document.getElementById("storyCanvas").toDataURL("image/png");
+    a.click();
+  }
+
+  function shareOnWhatsApp() {
+    const name = document.getElementById("fName").value.trim() || "Friend";
+    const base = window.location.origin + window.location.pathname.replace("index.html", "");
+    const url = base + "?u=" + encodeURIComponent(name);
+    const txt = `Maine *${name}* ke liye ek *2026 Truth Card* banaya hai! Apna bhi banao:\n${url}`;
+    window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank");
+  }
+
+  drawCard();
+</script>
+</body>
+</html>
