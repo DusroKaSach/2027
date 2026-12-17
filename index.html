@@ -11,6 +11,7 @@
     padding: 12px; display: flex; justify-content: center; overflow-x: hidden;
   }
   .app { width: 100%; max-width: 440px; padding-bottom: 28px; position: relative; }
+  .app.prank-mode { padding-bottom: 168px; }
   .nav {
     display: flex; gap: 6px; background: #1f1c2e; padding: 5px;
     border-radius: 14px; margin-bottom: 12px; border: 1px solid #322d47; align-items: center;
@@ -55,57 +56,205 @@
   .btn.blue { background: #2d4c8a; }
   .btn.dark { background: #2f2a45; border: 1px solid #443e61; }
 
-  /* NOTICE PAPER */
-  .paper-wrap { position: relative; margin: 12px 0; }
+  /* NOTICE PAPER - UPGRADED OFFICIAL DESIGN */
+  .paper-wrap { position: relative; margin: 8px 0; }
   .notice {
-    border-radius: 12px; padding: 16px 14px; position: relative; overflow: hidden;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    border-radius: 14px; padding: 0; position: relative; overflow: hidden;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.08);
   }
+
+  /* COURT NOTICE: Authentic Parchment Paper */
   .notice.court {
-    background: #fdf6e3; color: #1f1a14;
-    border: 3px solid #8b1e1e; outline: 2px solid #1f1a14; outline-offset: -7px;
+    background: linear-gradient(160deg, #fffdf5 0%, #f9efd4 48%, #f2e2b8 100%);
+    color: #1f1712;
+    border: 4px solid #7a1616;
   }
+  .notice.court::before {
+    content: "";
+    position: absolute; inset: 7px;
+    border: 1.5px solid rgba(122,22,22,0.55);
+    border-radius: 8px;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .notice.court::after {
+    content: "⚖";
+    position: absolute; top: 52%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 165px; opacity: 0.055;
+    color: #7a1616; pointer-events: none; z-index: 0;
+  }
+
+  /* POLICE CHALLAN: Crisp E-Challan Slip */
   .notice.challan {
-    background: #fff8d6; color: #111827;
-    border: 3px solid #0d47a1; outline: 2px dashed #d32f2f; outline-offset: -7px;
+    background: linear-gradient(180deg, #fffdf0 0%, #fff7d1 100%);
+    color: #0f172a;
+    border: 3px solid #0b3b8c;
   }
-  .n-head { text-align: center; border-bottom: 2px solid currentColor; padding-bottom: 8px; margin-bottom: 10px; }
+  .notice.challan::after {
+    content: "CHALLAN";
+    position: absolute; top: 54%; left: 50%;
+    transform: translate(-50%, -50%) rotate(-24deg);
+    font-size: 56px; font-weight: 900; letter-spacing: 6px;
+    opacity: 0.05; color: #0b3b8c; pointer-events: none; z-index: 0;
+  }
+
+  .n-inner { position: relative; z-index: 2; }
+  .n-banner {
+    padding: 10px 12px 8px; text-align: center;
+    position: relative;
+  }
+  .court .n-banner {
+    background: linear-gradient(180deg, rgba(122,22,22,0.09) 0%, rgba(122,22,22,0.02) 100%);
+    border-bottom: 2px double #7a1616;
+    margin: 7px 7px 0;
+    border-radius: 7px 7px 0 0;
+  }
+  .challan .n-banner {
+    background: linear-gradient(135deg, #0b3b8c 0%, #1553b8 100%);
+    color: #ffffff;
+    border-bottom: 4px solid #f59e0b;
+  }
+  .n-crest {
+    width: 38px; height: 38px; margin: 0 auto 4px;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 19px;
+  }
+  .court .n-crest {
+    background: #7a1616; color: #ffdf80;
+    box-shadow: 0 0 0 3px #f9efd4, 0 0 0 5px #7a1616;
+  }
+  .challan .n-crest {
+    background: #fbbf24; color: #0b3b8c;
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.35);
+  }
   .n-badge {
-    display: inline-block; font-size: 10px; font-weight: 900; letter-spacing: 1px;
-    padding: 3px 8px; border-radius: 4px; color: #fff; margin-bottom: 4px;
+    display: inline-block; font-size: 10px; font-weight: 900; letter-spacing: 1.4px;
+    padding: 3px 10px; border-radius: 20px; margin-bottom: 5px;
+    text-transform: uppercase;
   }
-  .court .n-badge { background: #8b1e1e; }
-  .challan .n-badge { background: #0d47a1; }
-  .n-head h2 { font-size: 19px; font-weight: 900; letter-spacing: 0.4px; }
-  .n-sub { font-size: 11px; opacity: 0.8; font-weight: 700; margin-top: 2px; }
-  .n-meta {
-    display: flex; justify-content: space-between; font-size: 11px; font-weight: 700;
-    margin-bottom: 10px; background: rgba(0,0,0,0.06); padding: 6px 8px; border-radius: 6px;
+  .court .n-badge { background: #7a1616; color: #ffebaa; }
+  .challan .n-badge { background: rgba(255,255,255,0.18); color: #fde68a; border: 1px solid rgba(255,255,255,0.35); }
+  .n-banner h2 {
+    font-size: 17px; font-weight: 900; letter-spacing: 0.5px;
+    font-family: Georgia, "Times New Roman", serif;
   }
-  .n-field { margin: 8px 0; font-size: 13px; line-height: 1.4; }
-  .n-field b { font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; display: block; opacity: 0.72; }
-  .n-name { font-size: 20px; font-weight: 900; color: #b71c1c; }
+  .challan .n-banner h2 { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .n-sub { font-size: 11px; opacity: 0.82; font-weight: 700; margin-top: 2px; }
+
+  .n-body { padding: 9px 12px 10px; }
+  .n-meta-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5px;
+    margin-bottom: 8px;
+  }
+  .n-meta-cell {
+    padding: 4px 8px; border-radius: 6px; font-size: 10.5px; font-weight: 800;
+  }
+  .court .n-meta-cell {
+    background: rgba(122,22,22,0.06); border: 1px solid rgba(122,22,22,0.22); color: #3d1414;
+  }
+  .challan .n-meta-cell {
+    background: #ffffff; border: 1px solid #cbd5e1; color: #0f172a;
+  }
+  .n-meta-cell span { display: block; font-size: 9.5px; opacity: 0.68; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 1px; }
+
+  .n-accused-box {
+    text-align: center; padding: 7px 10px; border-radius: 9px; margin-bottom: 8px;
+  }
+  .court .n-accused-box {
+    background: rgba(255,255,255,0.68);
+    border: 1.5px solid rgba(122,22,22,0.3);
+  }
+  .challan .n-accused-box {
+    background: #ffffff;
+    border: 1.5px solid #0b3b8c;
+  }
+  .n-label {
+    font-size: 10px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 1px; opacity: 0.7; margin-bottom: 2px;
+  }
+  .n-name {
+    font-size: 21px; font-weight: 900; color: #a31212;
+    letter-spacing: 0.3px;
+  }
+  .challan .n-name { color: #0b3b8c; }
+
+  .n-charge-box {
+    padding: 7px 10px; border-radius: 9px; margin-bottom: 8px;
+    font-size: 12.5px; line-height: 1.38; font-weight: 600;
+  }
+  .court .n-charge-box {
+    background: rgba(255,255,255,0.58);
+    border-left: 4px solid #7a1616;
+    color: #241914;
+  }
+  .challan .n-charge-box {
+    background: #ffffff;
+    border-left: 4px solid #d32f2f;
+    color: #1e293b;
+  }
+
   .n-fine-box {
-    margin-top: 10px; padding: 9px 10px; border-radius: 8px;
-    background: rgba(183,28,28,0.1); border: 1.5px dashed #b71c1c;
-    font-size: 14px; font-weight: 900; color: #9a0007; text-align: center;
+    padding: 8px 10px; border-radius: 9px; text-align: center;
+    background: linear-gradient(135deg, #b71c1c 0%, #8e0f0f 100%);
+    color: #fff;
+    border: 2px dashed #ffdf80;
+    box-shadow: 0 5px 14px rgba(183,28,28,0.28);
   }
+  .n-fine-box .f-lbl {
+    display: block; font-size: 9.5px; font-weight: 800; letter-spacing: 1.2px;
+    color: #ffe082; margin-bottom: 3px; text-transform: uppercase;
+  }
+  .n-fine-box .f-val { font-size: 14.5px; font-weight: 900; line-height: 1.2; }
+
+  .n-sign-row {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-top: 8px; padding-top: 7px;
+    border-top: 1px dashed rgba(0,0,0,0.22);
+    font-size: 11.5px;
+  }
+  .n-sign-col b { display: block; font-size: 9.5px; opacity: 0.65; text-transform: uppercase; letter-spacing: 0.4px; }
+  .n-sign-name { font-weight: 800; font-size: 13px; margin-top: 2px; }
+  .n-sign-script {
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic; font-weight: 700; font-size: 15px; color: #7a1616;
+  }
+  .challan .n-sign-script { color: #0b3b8c; }
+
+  .n-barcode {
+    height: 14px; margin: 7px auto 2px; width: 65%;
+    background: repeating-linear-gradient(
+      90deg,
+      rgba(0,0,0,0.75) 0px, rgba(0,0,0,0.75) 2px,
+      transparent 2px, transparent 5px,
+      rgba(0,0,0,0.75) 5px, rgba(0,0,0,0.75) 6px,
+      transparent 6px, transparent 9px,
+      rgba(0,0,0,0.75) 9px, rgba(0,0,0,0.75) 12px,
+      transparent 12px, transparent 14px
+    );
+    opacity: 0.55;
+  }
+  .n-foot {
+    padding: 5px 10px 7px;
+    font-size: 9.5px; text-align: center; opacity: 0.72; font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+
   .stamp {
-    position: absolute; top: 54px; right: 12px;
+    position: absolute; top: 82px; right: 14px; z-index: 4;
     transform: rotate(-14deg); border: 3px solid #c62828; color: #c62828;
-    font-size: 11px; font-weight: 900; padding: 4px 8px; border-radius: 6px;
-    text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.88;
-    background: rgba(255,255,255,0.65); pointer-events: none;
+    font-size: 10.5px; font-weight: 900; padding: 4px 8px; border-radius: 6px;
+    text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.92;
+    background: rgba(255,255,255,0.78); pointer-events: none;
+    text-align: center; line-height: 1.15;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
   }
   .stamp.closed {
     border-color: #1b5e20; color: #1b5e20; top: 48%; left: 50%; right: auto;
     transform: translate(-50%, -50%) rotate(-12deg) scale(1.06);
-    font-size: 15px; padding: 8px 14px; background: rgba(255,255,255,0.95);
-    text-align: center; z-index: 4; box-shadow: 0 6px 18px rgba(0,0,0,0.22);
-  }
-  .n-foot {
-    margin-top: 12px; padding-top: 7px; border-top: 1px solid rgba(0,0,0,0.2);
-    font-size: 10px; text-align: center; opacity: 0.72; font-weight: 600;
+    font-size: 15px; padding: 9px 15px; background: rgba(255,255,255,0.96);
+    text-align: center; z-index: 5; box-shadow: 0 8px 22px rgba(0,0,0,0.28);
+    border-width: 4px;
   }
 
   /* TAP TO OPEN + LOADER */
@@ -118,7 +267,34 @@
   .bar-bg { width: 100%; height: 8px; background: #100e18; border-radius: 8px; margin-top: 14px; overflow: hidden; }
   .bar-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #ff1744, #ffca28); transition: width 0.16s linear; }
 
-  .prank-actions { position: relative; min-height: 118px; margin-top: 8px; }
+  /* STICKY BOTTOM ACTION BAR (PRANK VIEW) */
+  #prankActions {
+    position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 100%; max-width: 440px; z-index: 40;
+    margin: 0; border-radius: 18px 18px 0 0;
+    background: rgba(24, 20, 36, 0.96);
+    border: 1px solid #4d3f6b; border-bottom: none;
+    box-shadow: 0 -10px 28px rgba(0,0,0,0.65);
+    backdrop-filter: blur(8px);
+    padding: 9px 12px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .nudge-label {
+    text-align: center; font-size: 11.5px; font-weight: 800; color: #ffca28;
+    letter-spacing: 0.2px; margin-bottom: 5px;
+    animation: nudgeBounce 1.4s ease-in-out infinite;
+  }
+  @keyframes nudgeBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(2px); }
+  }
+  @keyframes glowPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.65); }
+    50% { box-shadow: 0 0 14px 4px rgba(46, 204, 113, 0.45); }
+  }
+  #acceptBtn.pulse-glow { animation: glowPulse 1.6s infinite; }
+  .prank-actions { position: relative; min-height: 92px; margin-top: 2px; }
+  .prank-actions .btn { margin-top: 6px; padding: 11px 10px; font-size: 13.5px; }
+  #prankActions .row .btn { margin-top: 6px; padding: 9px 8px; font-size: 12px; }
   .toast {
     margin-top: 8px; padding: 9px 11px; border-radius: 10px;
     background: #3a1720; border: 1px solid #ff5252; color: #ffd7d7;
@@ -215,31 +391,55 @@
     <div class="paper-wrap">
       <div class="notice court" id="noticeCard">
         <div class="stamp" id="noticeStamp">SUMMON<br>ISSUED</div>
-        <div class="n-head">
-          <div class="n-badge" id="nBadge">2027 JANATA ADALAT</div>
-          <h2 id="nTitle">URGENT COURT NOTICE</h2>
-          <div class="n-sub" id="nSub">Sirf masti aur party vasooli ke liye</div>
+        <div class="n-inner">
+          <div class="n-banner">
+            <div class="n-crest" id="nCrest">⚖️</div>
+            <div class="n-badge" id="nBadge">2027 JANATA ADALAT</div>
+            <h2 id="nTitle">URGENT COURT NOTICE</h2>
+            <div class="n-sub" id="nSub">Sirf masti aur party vasooli ke liye</div>
+          </div>
+          <div class="n-body">
+            <div class="n-meta-grid">
+              <div class="n-meta-cell">
+                <span>Case No.</span>
+                <strong id="nCaseNo">2027/B001</strong>
+              </div>
+              <div class="n-meta-cell" style="text-align:right;">
+                <span>Issued On</span>
+                <strong id="nDate">DEC 2026</strong>
+              </div>
+            </div>
+
+            <div class="n-accused-box">
+              <div class="n-label">Aaropi / Doshi Ka Naam</div>
+              <div class="n-name" id="nName">Rahul</div>
+            </div>
+
+            <div class="n-charge-box">
+              <div class="n-label">Ilzaam / Charge Sheet</div>
+              <div id="nCharge">-</div>
+            </div>
+
+            <div class="n-fine-box">
+              <span class="f-lbl">Saza / Jurmana (Fixed)</span>
+              <div class="f-val" id="nFine">₹501 Party Fund</div>
+            </div>
+
+            <div class="n-sign-row">
+              <div class="n-sign-col">
+                <b>Bhejne Wala</b>
+                <div class="n-sign-name" id="nSender">Secret Judge</div>
+              </div>
+              <div class="n-sign-col" style="text-align:right;">
+                <b>Authorized By</b>
+                <div class="n-sign-script" id="nAuthSign">Judge Sahab</div>
+              </div>
+            </div>
+
+            <div class="n-barcode"></div>
+          </div>
+          <div class="n-foot">Sirf masti aur manoranjan ke liye (Just for Fun) • Fake Prank Notice</div>
         </div>
-        <div class="n-meta">
-          <span id="nCaseNo">CASE: 2027/B001</span>
-          <span id="nDate">DEC 2026</span>
-        </div>
-        <div class="n-field">
-          <b>Aaropi / Doshi Ka Naam</b>
-          <div class="n-name" id="nName">Rahul</div>
-        </div>
-        <div class="n-field">
-          <b>Ilzaam / Charge Sheet</b>
-          <div id="nCharge">-</div>
-        </div>
-        <div class="n-fine-box">
-          JURMANA: <span id="nFine">₹501 Party Fund</span>
-        </div>
-        <div class="n-field" style="display:flex;justify-content:space-between;margin-top:10px;">
-          <div><b>Bhejne Wala</b><span id="nSender">Secret Judge</span></div>
-          <div style="text-align:right;"><b>Tarikh</b><span>31 Dec 2026 se pehle</span></div>
-        </div>
-        <div class="n-foot">Sirf masti aur manoranjan ke liye (Just for Fun) • Fake Prank Notice</div>
       </div>
     </div>
 
@@ -253,14 +453,15 @@
       <div class="link-box" id="generatedLink"></div>
     </div>
 
-    <!-- PRANK / FRIEND VIEW ACTIONS -->
-    <div id="prankActions" class="panel hidden" style="padding:12px;">
+    <!-- PRANK / FRIEND VIEW ACTIONS (STICKY BOTTOM) -->
+    <div id="prankActions" class="panel hidden">
+      <div class="nudge-label" id="nudgeLabel">👇 Neeche faisla chuno (Galti Maan Li ya Appeal)</div>
       <div class="prank-actions" id="dodgeArea">
-        <button class="btn green" id="acceptBtn" onclick="acceptFine()">Galti Maan Li (Party Dunga) ✅</button>
+        <button class="btn green pulse-glow" id="acceptBtn" onclick="acceptFine()">Galti Maan Li (Party Dunga) ✅</button>
         <button class="btn" id="appealBtn" style="background:#b71c1c;" onclick="dodgeAppeal()">Appeal / Inkaar ❌</button>
       </div>
       <div class="toast" id="toastBox"></div>
-      <div class="row" style="margin-top:10px;">
+      <div class="row">
         <button class="btn dark" onclick="downloadNoticePNG()">Save Proof PNG</button>
         <button class="btn blue" onclick="openCreateNew()">Apne Dost Par Case Thoko</button>
       </div>
@@ -391,6 +592,7 @@
       document.getElementById("createView").classList.add("hidden");
       document.getElementById("createActions").classList.add("hidden");
       document.getElementById("prankActions").classList.remove("hidden");
+      document.querySelector(".app").classList.add("prank-mode");
       try {
         const r = await fetch(`${FB_URL}/notices/${encodeURIComponent(id)}.json`);
         const d = await r.json();
@@ -411,6 +613,7 @@
         document.getElementById("createView").classList.add("hidden");
         document.getElementById("createActions").classList.add("hidden");
         document.getElementById("prankActions").classList.remove("hidden");
+      document.querySelector(".app").classList.add("prank-mode");
         document.getElementById("tapOpenView").classList.remove("hidden");
         return;
       } catch (e) {}
@@ -423,6 +626,7 @@
       document.getElementById("createView").classList.add("hidden");
       document.getElementById("createActions").classList.add("hidden");
       document.getElementById("prankActions").classList.remove("hidden");
+      document.querySelector(".app").classList.add("prank-mode");
       document.getElementById("tapOpenView").classList.remove("hidden");
       return;
     }
@@ -573,16 +777,20 @@
     card.className = "notice " + state.style;
 
     if (state.style === "challan") {
+      document.getElementById("nCrest").textContent = "🚔";
       document.getElementById("nBadge").textContent = "FUN TRAFFIC & DOSTI CHALLAN";
       document.getElementById("nTitle").textContent = "2027 E-CHALLAN SLIP";
-      document.getElementById("nSub").textContent = "Bina Party ghoomne par jaari";
+      document.getElementById("nSub").textContent = "Bina party ghoomne par jaari";
+      document.getElementById("nAuthSign").textContent = "Traffic Inspector";
     } else {
+      document.getElementById("nCrest").textContent = "⚖️";
       document.getElementById("nBadge").textContent = "2027 JANATA ADALAT";
       document.getElementById("nTitle").textContent = "URGENT COURT NOTICE";
       document.getElementById("nSub").textContent = "Sirf masti aur party vasooli ke liye";
+      document.getElementById("nAuthSign").textContent = "Judge Sahab";
     }
 
-    document.getElementById("nCaseNo").textContent = "CASE: 2027/" + d.id;
+    document.getElementById("nCaseNo").textContent = "2027/" + d.id;
     document.getElementById("nDate").textContent = "DEC 2026";
     document.getElementById("nName").textContent = d.name;
     document.getElementById("nCharge").textContent = d.title + " — " + d.charge;
@@ -670,7 +878,7 @@
     btn.style.padding = "10px 14px";
     btn.style.position = "absolute";
     btn.style.left = rx + "px";
-    btn.style.top = (Math.random() > 0.5 ? 62 : 6) + "px";
+    btn.style.top = (Math.random() > 0.5 ? 48 : 4) + "px";
 
     const list = DB.appealReplies || ["Appeal Rejected!"];
     const msg = list[(state.appeals - 1) % list.length];
@@ -692,6 +900,10 @@
     st.className = "stamp closed";
     st.textContent = verdict;
     document.getElementById("appealBtn").classList.add("hidden");
+    document.getElementById("acceptBtn").classList.remove("pulse-glow");
+    document.getElementById("dodgeArea").style.minHeight = "0px";
+    const nl = document.getElementById("nudgeLabel");
+    if (nl) { nl.textContent = "✅ Faisla ho chuka hai! Proof save ya share karo"; nl.style.animation = "none"; }
     const tb = document.getElementById("toastBox");
     tb.className = "toast ok";
     tb.style.display = "block";
@@ -710,67 +922,150 @@
     const ctx = c.getContext("2d");
     const isCh = state.style === "challan";
 
-    ctx.fillStyle = isCh ? "#fff8d6" : "#fdf6e3";
+    // Background gradient
+    const bgGrad = ctx.createLinearGradient(0, 0, 0, 1080);
+    if (isCh) {
+      bgGrad.addColorStop(0, "#fffdf0");
+      bgGrad.addColorStop(1, "#fff3bf");
+    } else {
+      bgGrad.addColorStop(0, "#fffdf5");
+      bgGrad.addColorStop(0.5, "#f9efd4");
+      bgGrad.addColorStop(1, "#f0ddb0");
+    }
+    ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, 720, 1080);
-    ctx.strokeStyle = isCh ? "#0d47a1" : "#8b1e1e";
+
+    // Outer & inner borders
+    ctx.strokeStyle = isCh ? "#0b3b8c" : "#7a1616";
     ctx.lineWidth = 14;
-    ctx.strokeRect(24, 24, 672, 1032);
+    ctx.strokeRect(18, 18, 684, 1044);
+    if (!isCh) {
+      ctx.strokeStyle = "rgba(122,22,22,0.5)";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(34, 34, 652, 1012);
+    }
 
-    ctx.fillStyle = isCh ? "#0d47a1" : "#8b1e1e";
-    ctx.fillRect(170, 68, 380, 52);
-    ctx.fillStyle = "#fff";
-    ctx.font = "bold 24px sans-serif";
+    // Header banner
+    if (isCh) {
+      ctx.fillStyle = "#0b3b8c";
+      ctx.fillRect(25, 25, 670, 210);
+      ctx.fillStyle = "#f59e0b";
+      ctx.fillRect(25, 235, 670, 10);
+    } else {
+      ctx.fillStyle = "rgba(122,22,22,0.08)";
+      ctx.fillRect(36, 36, 648, 204);
+      ctx.strokeStyle = "#7a1616";
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(36, 240); ctx.lineTo(684, 240); ctx.stroke();
+    }
+
+    // Crest circle
+    ctx.fillStyle = isCh ? "#fbbf24" : "#7a1616";
+    ctx.beginPath(); ctx.arc(360, 88, 34, 0, Math.PI * 2); ctx.fill();
+    ctx.font = "34px sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText(isCh ? "2027 FUN CHALLAN SLIP" : "2027 JANATA ADALAT", 360, 102);
+    ctx.fillText(isCh ? "🚔" : "⚖️", 360, 101);
 
-    ctx.fillStyle = "#1f1a14";
-    ctx.font = "bold 46px sans-serif";
-    ctx.fillText(isCh ? "E-CHALLAN NOTICE" : "URGENT COURT NOTICE", 360, 185);
-    ctx.font = "bold 22px sans-serif";
-    ctx.fillText("CASE NO: 2027/" + d.id + "  |  DEC 2026", 360, 232);
+    ctx.fillStyle = isCh ? "#fde68a" : "#7a1616";
+    ctx.font = "bold 20px sans-serif";
+    ctx.fillText(isCh ? "FUN TRAFFIC & DOSTI CHALLAN" : "2027 JANATA ADALAT", 360, 154);
 
-    ctx.fillStyle = "#555";
-    ctx.font = "bold 22px sans-serif";
-    ctx.fillText("AAROPI / DOSHI KA NAAM", 360, 320);
-    ctx.fillStyle = "#b71c1c";
-    ctx.font = "bold 62px sans-serif";
-    ctx.fillText(d.name, 360, 392);
+    ctx.fillStyle = isCh ? "#ffffff" : "#1f1712";
+    ctx.font = (isCh ? "bold 44px sans-serif" : "bold 44px Georgia, serif");
+    ctx.fillText(isCh ? "2027 E-CHALLAN SLIP" : "URGENT COURT NOTICE", 360, 210);
 
-    ctx.fillStyle = "#333";
-    ctx.font = "bold 22px sans-serif";
-    ctx.fillText("ILZAAM / CHARGE", 360, 480);
-    ctx.fillStyle = "#111";
-    ctx.font = "bold 32px sans-serif";
-    wrapCenter(ctx, d.title + " — " + d.charge, 360, 535, 580, 44);
+    // Meta cells
+    ctx.fillStyle = isCh ? "#ffffff" : "rgba(122,22,22,0.06)";
+    ctx.fillRect(60, 275, 285, 72);
+    ctx.fillRect(375, 275, 285, 72);
+    ctx.strokeStyle = isCh ? "#cbd5e1" : "rgba(122,22,22,0.28)";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(60, 275, 285, 72);
+    ctx.strokeRect(375, 275, 285, 72);
 
-    ctx.fillStyle = "rgba(183,28,28,0.12)";
-    ctx.fillRect(70, 680, 580, 130);
-    ctx.strokeStyle = "#b71c1c";
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#555"; ctx.font = "bold 16px sans-serif";
+    ctx.fillText("CASE NO.", 80, 302);
+    ctx.fillStyle = "#111"; ctx.font = "bold 24px sans-serif";
+    ctx.fillText("2027/" + d.id, 80, 333);
+
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#555"; ctx.font = "bold 16px sans-serif";
+    ctx.fillText("ISSUED ON", 640, 302);
+    ctx.fillStyle = "#111"; ctx.font = "bold 24px sans-serif";
+    ctx.fillText("DEC 2026", 640, 333);
+
+    // Accused Box
+    ctx.fillStyle = "rgba(255,255,255,0.85)";
+    ctx.fillRect(60, 375, 600, 125);
+    ctx.strokeStyle = isCh ? "#0b3b8c" : "rgba(122,22,22,0.4)";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(60, 375, 600, 125);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#666"; ctx.font = "bold 18px sans-serif";
+    ctx.fillText("AAROPI / DOSHI KA NAAM", 360, 412);
+    ctx.fillStyle = isCh ? "#0b3b8c" : "#a31212";
+    ctx.font = "bold 54px sans-serif";
+    ctx.fillText(d.name, 360, 474);
+
+    // Charge Box
+    ctx.fillStyle = "rgba(255,255,255,0.8)";
+    ctx.fillRect(60, 526, 600, 165);
+    ctx.fillStyle = isCh ? "#d32f2f" : "#7a1616";
+    ctx.fillRect(60, 526, 10, 165);
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#666"; ctx.font = "bold 17px sans-serif";
+    ctx.fillText("ILZAAM / CHARGE SHEET", 92, 560);
+    ctx.fillStyle = "#1e1e1e"; ctx.font = "bold 26px sans-serif";
+    wrapCenter(ctx, d.title + " — " + d.charge, 368, 605, 535, 36);
+
+    // Fine Box
+    ctx.fillStyle = "#a31212";
+    ctx.fillRect(60, 718, 600, 130);
+    ctx.strokeStyle = "#ffdf80";
+    ctx.setLineDash([12, 8]);
     ctx.lineWidth = 4;
-    ctx.strokeRect(70, 680, 580, 130);
-    ctx.fillStyle = "#9a0007";
-    ctx.font = "bold 26px sans-serif";
-    ctx.fillText("JURMANA / FINE", 360, 725);
-    ctx.font = "bold 34px sans-serif";
-    ctx.fillText(d.fine, 360, 778);
+    ctx.strokeRect(68, 726, 584, 114);
+    ctx.setLineDash([]);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#ffe082"; ctx.font = "bold 20px sans-serif";
+    ctx.fillText("SAZA / JURMANA (FIXED)", 360, 764);
+    ctx.fillStyle = "#ffffff"; ctx.font = "bold 32px sans-serif";
+    ctx.fillText(d.fine, 360, 814);
 
-    ctx.fillStyle = "#333";
-    ctx.font = "bold 26px sans-serif";
-    ctx.fillText("From: " + d.sender, 360, 885);
+    // Sign Row
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#666"; ctx.font = "bold 16px sans-serif";
+    ctx.fillText("BHEJNE WALA", 64, 892);
+    ctx.fillStyle = "#111"; ctx.font = "bold 24px sans-serif";
+    ctx.fillText(d.sender, 64, 924);
+
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#666"; ctx.font = "bold 16px sans-serif";
+    ctx.fillText("AUTHORIZED BY", 656, 892);
+    ctx.fillStyle = isCh ? "#0b3b8c" : "#7a1616";
+    ctx.font = "italic bold 26px Georgia, serif";
+    ctx.fillText(isCh ? "Traffic Inspector" : "Judge Sahab", 656, 924);
 
     if (state.accepted) {
       ctx.save();
-      ctx.translate(360, 945);
-      ctx.rotate(-0.04);
+      ctx.translate(360, 560);
+      ctx.rotate(-0.18);
+      ctx.fillStyle = "rgba(255,255,255,0.92)";
+      ctx.fillRect(-250, -38, 500, 76);
+      ctx.strokeStyle = "#1b5e20";
+      ctx.lineWidth = 6;
+      ctx.strokeRect(-250, -38, 500, 76);
+      ctx.textAlign = "center";
       ctx.fillStyle = "#1b5e20";
-      ctx.font = "bold 30px sans-serif";
-      ctx.fillText("✓ CASE CLOSED • PARTY CONFIRMED", 0, 0);
+      ctx.font = "bold 28px sans-serif";
+      ctx.fillText("✓ CASE CLOSED • PARTY CONFIRMED", 0, 10);
       ctx.restore();
     }
 
-    ctx.fillStyle = "#666";
-    ctx.font = "bold 20px sans-serif";
-    ctx.fillText("Just for Fun • Make yours at " + (window.location.hostname || "dusrokasach.github.io"), 360, 1015);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#555"; ctx.font = "bold 18px sans-serif";
+    ctx.fillText("Just for Fun • Fake Prank Notice • " + (window.location.hostname || "dusrokasach.github.io"), 360, 1018);
 
     const a = document.createElement("a");
     a.download = "2027-notice-" + d.id + ".png";
