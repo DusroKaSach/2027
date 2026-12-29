@@ -60,19 +60,6 @@
   .btn.blue { background: #2d4c8a; }
   .btn.dark { background: #2f2a45; border: 1px solid #443e61; }
 
-  /* CUSTOM PAID CARD PROMO BOX */
-  .paid-box {
-    margin: 12px 0; padding: 14px;
-    background: linear-gradient(135deg, #2b223a, #1d1829);
-    border: 1.5px dashed #ffca28; border-radius: 14px; text-align: center;
-  }
-  .paid-box h3 { font-size: 14px; color: #ffca28; font-weight: 900; margin-bottom: 4px; }
-  .paid-box p { font-size: 12px; color: #d5d0e6; margin-bottom: 10px; line-height: 1.35; }
-  .paid-btn {
-    display: inline-block; padding: 9px 18px; background: #25D366; color: #fff;
-    font-size: 13px; font-weight: 800; text-decoration: none; border-radius: 20px;
-  }
-
   /* NOTICE PAPER - UPGRADED OFFICIAL DESIGN */
   .paper-wrap { position: relative; margin: 8px 0; }
   .notice {
@@ -351,16 +338,6 @@
       <div class="link-box" id="generatedLink"></div>
     </div>
 
-    <!-- CUSTOM PAID CARD BOX (DIRECT UPI/WHATSAPP EARNING) -->
-    <div class="paid-box" id="paidPromoBox">
-      <h3>🔥 Apne Dost/Partner ka Special Notice Banwao!</h3>
-      <p>Apni photo, naam aur custom audio/message ke saath — <b>Sirf ₹19 mein</b></p>
-      <a class="paid-btn" target="_blank"
-         href="https://wa.me/919794408205?text=Hi%2C%20mujhe%202027%20ka%20special%20custom%20notice%20card%20banwana%20hai%20(Rs.19)">
-        WhatsApp Par Order Karein 💬
-      </a>
-    </div>
-
     <!-- PRANK / FRIEND VIEW ACTIONS (STICKY BOTTOM) -->
     <div id="prankActions" class="panel hidden">
       <div class="nudge-label" id="nudgeLabel">👇 Neeche faisla chuno (Galti Maan Li ya Appeal)</div>
@@ -494,7 +471,6 @@
       state.isPrankView = true;
       document.getElementById("createView").classList.add("hidden");
       document.getElementById("createActions").classList.add("hidden");
-      document.getElementById("paidPromoBox").classList.add("hidden");
       document.getElementById("prankActions").classList.remove("hidden");
       document.querySelector(".app").classList.add("prank-mode");
       try {
@@ -516,8 +492,7 @@
         applyLoadedNotice(d);
         document.getElementById("createView").classList.add("hidden");
         document.getElementById("createActions").classList.add("hidden");
-        document.getElementById("paidPromoBox").classList.add("hidden");
-        document.getElementById("prankActions").classList.remove("hidden");
+          document.getElementById("prankActions").classList.remove("hidden");
         document.querySelector(".app").classList.add("prank-mode");
         document.getElementById("tapOpenView").classList.remove("hidden");
         return;
@@ -530,7 +505,6 @@
       });
       document.getElementById("createView").classList.add("hidden");
       document.getElementById("createActions").classList.add("hidden");
-      document.getElementById("paidPromoBox").classList.add("hidden");
       document.getElementById("prankActions").classList.remove("hidden");
       document.querySelector(".app").classList.add("prank-mode");
       document.getElementById("tapOpenView").classList.remove("hidden");
