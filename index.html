@@ -7,8 +7,8 @@
 <meta name="monetag" content="efc68e7b828a145a6c76a81ba5ac303e" />
 <!-- MONETAG VIGNETTE AD SCRIPT -->
 <script>(function(s){s.dataset.zone='12595649',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
-<title>2027 AI Status Video (10s Viral Shorts Song + Photo Crop) & Game 🎬🎵🎮</title>
-<meta name="description" content="Photo crop karein, AI se background hatayein aur viral Hindi Shorts song ke saath 10 second ka 2027 VIP WhatsApp Status Video banayein!" />
+<title>2027 AI Status Video (15s Viral Shorts Song + Photo Crop) & Game 🎬🎵🎮</title>
+<meta name="description" content="Photo crop karein, AI se background hatayein aur viral Hindi Shorts song ke saath 15 second ka 2027 VIP WhatsApp Status Video banayein!" />
 <!-- MediaPipe AI Selfie Segmentation (Free Client-Side AI Background Remover) -->
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js" crossorigin="anonymous"></script>
 <style>
@@ -261,7 +261,7 @@
 
   <!-- TOP NAVIGATION TABS -->
   <div class="top-tabs">
-    <button id="tabBtnVideo" class="active" onclick="switchTab('video')">🎬 10s AI Video + Shorts Song</button>
+    <button id="tabBtnVideo" class="active" onclick="switchTab('video')">🎬 15s AI Video + Shorts Song</button>
     <button id="tabBtnGame" onclick="switchTab('game')">🎮 2027 Gift Game</button>
   </div>
 
@@ -269,7 +269,7 @@
   <div id="viewVideo" class="tab-view active">
     <div class="hero">
       <h1>🎬 2027 AI Status Video + Viral Song</h1>
-      <p>Photo <b>Crop</b> karein → <b>AI BG Remove</b> hoga → <b>Viral Shorts Hindi Song</b> ke saath 10s Status Video banayein!</p>
+      <p>Photo <b>Crop</b> karein → <b>AI BG Remove</b> hoga → <b>Viral Shorts Hindi Song</b> ke saath 15s Status Video banayein!</p>
     </div>
 
     <div class="panel">
@@ -335,8 +335,8 @@
       <!-- 10-SECOND VIRAL HOOK TRIMMER FOR MP3 -->
       <div class="trim-box" id="trimBox">
         <div class="trim-head">
-          <span>✂️ 10s Viral Chorus Start Time</span>
-          <span id="trimVal">0s → 10s</span>
+          <span>✂️ 15s Viral Chorus Start Time</span>
+          <span id="trimVal">0s → 15s</span>
         </div>
         <input type="range" id="trimStart" min="0" max="60" value="0" step="1" oninput="updateTrimLabel()" />
       </div>
@@ -352,11 +352,11 @@
     <!-- LIVE 9:16 VIDEO CANVAS -->
     <div class="preview-wrap">
       <canvas id="statusCanvas" width="720" height="1280"></canvas>
-      <div class="rec-badge" id="recBadge"><span class="rec-dot"></span> <span id="recTxt">RECORDING 10s...</span></div>
+      <div class="rec-badge" id="recBadge"><span class="rec-dot"></span> <span id="recTxt">RECORDING 15s...</span></div>
     </div>
 
     <div class="panel" style="padding:12px;">
-      <button class="btn btn-rec" id="recBtn" onclick="recordStatusVideo()">🎬 Download 10s Viral Status Video</button>
+      <button class="btn btn-rec" id="recBtn" onclick="recordStatusVideo()">🎬 Download 15s Viral Status Video</button>
       <div class="prog-bar" id="progBar"><div class="prog-fill" id="progFill"></div></div>
 
       <div class="row">
@@ -664,7 +664,7 @@ async function selectOnlineSong(idx) {
   document.getElementById("selectedOnlineTxt").textContent = "⏳ Loading: " + onlineSongObj.title;
 
   const slider = document.getElementById("trimStart");
-  slider.max = "20";
+  slider.max = "15";
   slider.value = "5";
   updateTrimLabel();
   document.getElementById("trimBox").classList.add("show");
@@ -690,7 +690,7 @@ function playOnlinePreviewEl(url, startSec) {
     previewAudioEl.play().catch(() => {});
     previewPlaying = true;
     setPreviewBtns("⏹️ Roko");
-    setTimeout(() => { if (previewPlaying) stopPreview(); }, 10000);
+    setTimeout(() => { if (previewPlaying) stopPreview(); }, 15000);
   } catch (e) {}
 }
 
@@ -744,7 +744,7 @@ function onSongSelectChange() {
 
 function updateTrimLabel() {
   trimStartSec = parseInt(document.getElementById("trimStart").value || "0", 10);
-  document.getElementById("trimVal").textContent = `${trimStartSec}s → ${trimStartSec + 10}s`;
+  document.getElementById("trimVal").textContent = `${trimStartSec}s → ${trimStartSec + 15}s`;
 }
 
 async function handleCustomAudio(ev) {
@@ -756,7 +756,7 @@ async function handleCustomAudio(ev) {
     const tmpCtx = new AC();
     const arr = await file.arrayBuffer();
     customAudioBuffer = await tmpCtx.decodeAudioData(arr);
-    const maxStart = Math.max(0, Math.floor(customAudioBuffer.duration - 10));
+    const maxStart = Math.max(0, Math.floor(customAudioBuffer.duration - 15));
     try { tmpCtx.close(); } catch (e) {}
 
     const slider = document.getElementById("trimStart");
@@ -775,7 +775,7 @@ async function handleCustomAudio(ev) {
     }
     opt.textContent = "🎧 Shorts Cut: " + file.name.slice(0, 24);
     sel.value = "custom_mp3";
-    document.getElementById("customAudioLabel").textContent = "✅ MP3 Ready (Neeche se 10s Hook set karein)";
+    document.getElementById("customAudioLabel").textContent = "✅ MP3 Ready (Neeche se 15s Hook set karein)";
     onSongSelectChange();
   } catch (e) {
     alert("Ye audio file read nahi ho saki — kripya MP3 file chunein.");
@@ -984,10 +984,10 @@ async function togglePreviewAudio() {
   }
   setPreviewBtns("⏹️ Roko");
   previewPlaying = true;
-  const obj = await buildAudioStreamForRecording(10);
+  const obj = await buildAudioStreamForRecording(15);
   if (obj && obj.actx) {
     previewCtx = obj.actx;
-    setTimeout(() => { if (previewPlaying) stopPreview(); }, 10000);
+    setTimeout(() => { if (previewPlaying) stopPreview(); }, 15000);
   } else {
     stopPreview();
   }
@@ -1032,7 +1032,7 @@ function onAIResults(results) {
     cutoutCanvas = off;
     cutoutMode = "ai";
     status.className = "ai-status done";
-    status.textContent = "✅ Photo Crop + AI Background Remove Done! 10s Video ready.";
+    status.textContent = "✅ Photo Crop + AI Background Remove Done! 15s Video ready.";
   } catch (e) {
     status.className = "ai-status warn";
     status.textContent = "⚠️ Cropped Circle Frame mode active hai.";
@@ -1238,7 +1238,7 @@ async function recordStatusVideo() {
   }
 
   isRecording = true;
-  const duration = 10000;
+  const duration = 15000;
   const recBtn = document.getElementById("recBtn");
   const recBadge = document.getElementById("recBadge");
   const recTxt = document.getElementById("recTxt");
@@ -1246,14 +1246,14 @@ async function recordStatusVideo() {
   const progFill = document.getElementById("progFill");
 
   recBtn.disabled = true;
-  recBtn.textContent = "⏳ 10s Viral Video + Song Ban Raha Hai...";
+  recBtn.textContent = "⏳ 15s Viral Video + Song Ban Raha Hai...";
   recBadge.classList.add("on");
   progBar.style.display = "block";
   progFill.style.width = "0%";
 
   spawnFirework();
   const videoStream = canvas.captureStream(30);
-  const audioObj = await buildAudioStreamForRecording(10);
+  const audioObj = await buildAudioStreamForRecording(15);
   const tracks = [...videoStream.getVideoTracks()];
   if (audioObj && audioObj.stream.getAudioTracks().length) {
     tracks.push(...audioObj.stream.getAudioTracks());
@@ -1275,13 +1275,13 @@ async function recordStatusVideo() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     const nameSlug = (document.getElementById("ownerName").value || "2027").trim().replace(/\s+/g, "_");
-    a.download = `HappyNewYear2027-Shorts-10s-${nameSlug}.${ext}`;
+    a.download = `HappyNewYear2027-Shorts-15s-${nameSlug}.${ext}`;
     a.href = url; a.click();
 
     if (audioObj && audioObj.actx) { try { audioObj.actx.close(); } catch (e) {} }
     isRecording = false;
     recBtn.disabled = false;
-    recBtn.textContent = "🎬 Download 10s Viral Status Video";
+    recBtn.textContent = "🎬 Download 15s Viral Status Video";
     recBadge.classList.remove("on");
     progBar.style.display = "none";
   };
@@ -1312,7 +1312,7 @@ function downloadHDPhoto() {
 
 function shareTool() {
   const url = window.location.origin + window.location.pathname;
-  const msg = `🎬 *2027 AI Status Video Maker (10s Viral Song) + Challan Prank + Secret Box* 🔥\nApni photo crop karo → AI background hata dega → Viral Song ke saath apne naam ya dukaan ka VIP 2027 Status Video banao!\n\nAbhi try karo 👇\n${url}`;
+  const msg = `🎬 *2027 AI Status Video Maker (15s Viral Song) + Challan Prank + Secret Box* 🔥\nApni photo crop karo → AI background hata dega → Viral Song ke saath apne naam ya dukaan ka VIP 2027 Status Video banao!\n\nAbhi try karo 👇\n${url}`;
   window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
 }
 
@@ -1405,7 +1405,7 @@ function endGame() {
 
 function shareGameScore() {
   const url = window.location.origin + window.location.pathname;
-  const msg = `🎮 Maine *2027 Gift Catcher Game* mein *${gScore}* score banaya! 🏆\nKya tum mera record tod sakte ho? Saath hi apni photo ka 10s AI 2027 Status Video bhi banao 👇\n${url}`;
+  const msg = `🎮 Maine *2027 Gift Catcher Game* mein *${gScore}* score banaya! 🏆\nKya tum mera record tod sakte ho? Saath hi apni photo ka 15s AI 2027 Status Video bhi banao 👇\n${url}`;
   window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
 }
 
