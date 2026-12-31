@@ -7,8 +7,8 @@
 <meta name="monetag" content="efc68e7b828a145a6c76a81ba5ac303e" />
 <!-- MONETAG VIGNETTE AD SCRIPT -->
 <script>(function(s){s.dataset.zone='12595649',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
-<title>2027 AI Pro Photo Editor ✨ | 1000 Templates, Crop & Face Smooth</title>
-<meta name="description" content="1000 trending 2027 AI Photo Edit templates! Photo crop karein, AI BG change aur face smooth karein." />
+<title>2027 AI Pro Photo Editor ✨ | 1000 Real Photo Templates</title>
+<meta name="description" content="1000 real-photo 2027 AI Photo Edit templates! Photo crop karein, AI BG change aur face smooth karein." />
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js" crossorigin="anonymous"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
@@ -150,7 +150,7 @@
   .ad-prog-bg { width: 100%; height: 8px; background: #0e0a1a; border-radius: 8px; overflow: hidden; margin-top: 8px; }
   .ad-prog-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #ff1744, #ffd700); transition: width 0.1s linear; }
 
-  /* 1000 TEMPLATE BROWSER */
+  /* 1000 REAL-PHOTO TEMPLATE BROWSER */
   .tpl-tools { display: flex; gap: 6px; margin-bottom: 8px; }
   .tpl-tools input { flex: 1; padding: 9px 11px; font-size: 13px; border-radius: 10px; border: 1.5px solid #3b335c; background: #100d1c; color: #fff; outline: none; }
   .tpl-tools input:focus { border-color: #ffd700; }
@@ -176,18 +176,21 @@
   .tpl-card {
     border-radius: 11px; overflow: hidden; border: 2px solid #332b52;
     cursor: pointer; position: relative; aspect-ratio: 3 / 4;
-    display: flex; flex-direction: column; justify-content: space-between;
-    padding: 5px 4px; text-align: center; transition: transform 0.12s, border-color 0.15s;
+    background: #100c1f; transition: transform 0.12s, border-color 0.15s;
   }
-  .tpl-card.active { border-color: #ffd700; transform: scale(1.03); box-shadow: 0 0 12px rgba(255,215,0,0.5); }
+  .tpl-card.active { border-color: #ffd700; transform: scale(1.03); box-shadow: 0 0 14px rgba(255,215,0,0.55); }
+  .tpl-card canvas.thumb-cv, .tpl-card img.thumb-bg {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+  }
   .tpl-card .t-num {
-    font-size: 9px; font-weight: 900; background: rgba(0,0,0,0.62); color: #fff;
-    padding: 2px 5px; border-radius: 6px; align-self: flex-start;
+    position: absolute; top: 4px; left: 4px; z-index: 3;
+    font-size: 8.5px; font-weight: 900; background: rgba(0,0,0,0.7); color: #fff;
+    padding: 2px 5px; border-radius: 6px;
   }
-  .tpl-card .t-yr { font-size: 17px; font-weight: 900; text-shadow: 0 2px 6px rgba(0,0,0,0.75); line-height: 1; }
   .tpl-card .t-lbl {
-    font-size: 8.5px; font-weight: 800; background: rgba(0,0,0,0.68); color: #ffe082;
-    padding: 2px 3px; border-radius: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    position: absolute; bottom: 4px; left: 4px; right: 4px; z-index: 3;
+    font-size: 8.5px; font-weight: 800; background: rgba(0,0,0,0.74); color: #ffe082;
+    padding: 2px 4px; border-radius: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center;
   }
   .pager {
     display: flex; justify-content: space-between; align-items: center;
@@ -221,8 +224,8 @@
   </div>
 
   <div class="hero">
-    <h1>✨ 2027 AI Pro Photo Editor (1000 Styles)</h1>
-    <p>Photo <b>Crop</b> karein → <b>AI BG Change + Face Clear & Smooth</b> → <b>1000 Viral 2027 Templates</b> mein se koi bhi chunein!</p>
+    <h1>✨ 2027 AI Pro Photo Editor (1000 Real Photos)</h1>
+    <p>Har template asli photo background ke saath! <b>Crop + AI BG Change + Face Smooth</b> → 1000 Viral 2027 Edits!</p>
   </div>
 
   <!-- 1. UPLOAD & CROP -->
@@ -237,9 +240,9 @@
     <button class="btn btn-dark" id="recropBtn" style="display:none;padding:9px;font-size:12.5px;" onclick="reopenCropper()">✂️ Photo Re-Crop Karein</button>
   </div>
 
-  <!-- 2. 1000 TEMPLATES GALLERY -->
+  <!-- 2. 1000 REAL-PHOTO TEMPLATES GALLERY -->
   <div class="panel">
-    <label style="margin-top:0;">2. 1000 Viral 2027 Edit Templates Chunein (<span id="tplMatchCount">1000</span> available)</label>
+    <label style="margin-top:0;">2. 1000 Real-Photo 2027 Edit Templates (<span id="tplMatchCount">1000</span> available)</label>
     <div class="tpl-tools">
       <input type="text" id="tplSearch" placeholder="Search: gold, red, sunset, neon, #0450..." oninput="filterTemplates()" />
       <button onclick="pickRandomTpl()">🎲 Random</button>
@@ -337,15 +340,12 @@
 
 <script>
 
-// ================= MONETAG AD TRIGGER BEFORE DOWNLOAD / SHARE =================
-// Agar aapke paas Monetag Direct Link hai, to neeche quotes ke andar paste kar dein (Optional):
 const MONETAG_DIRECT_LINK = "";
 let pendingAdCallback = null;
 let adTimerIv = null;
 
 function pingMonetagVignette() {
   try {
-    // Re-trigger Monetag vignette zone 12595649 on user interaction
     const s = document.createElement("script");
     s.dataset.zone = "12595649";
     s.src = "https://n6wxm.com/vignette.min.js";
@@ -359,13 +359,10 @@ function pingMonetagVignette() {
 function triggerAdThenRun(actionLabel, callback) {
   pendingAdCallback = callback;
   pingMonetagVignette();
-
   const modal = document.getElementById("adGateModal");
   const cdEl = document.getElementById("adCountdown");
   const fill = document.getElementById("adProgFill");
-  const contBtn = document.getElementById("adContinueBtn");
   document.getElementById("adGateTitle").textContent = actionLabel;
-  contBtn.style.display = "none";
   fill.style.width = "0%";
   cdEl.textContent = "3";
   modal.classList.add("open");
@@ -375,8 +372,7 @@ function triggerAdThenRun(actionLabel, callback) {
   const totalMs = 3000;
   adTimerIv = setInterval(() => {
     const elapsed = Date.now() - start;
-    const pct = Math.min(100, (elapsed / totalMs) * 100);
-    fill.style.width = pct + "%";
+    fill.style.width = Math.min(100, (elapsed / totalMs) * 100) + "%";
     const left = Math.max(0, Math.ceil((totalMs - elapsed) / 1000));
     cdEl.textContent = left > 0 ? String(left) : "✓";
     if (elapsed >= totalMs) {
@@ -395,7 +391,84 @@ function finishAdAction() {
 }
 
 
-// ================= 1000 AI PHOTO EDIT TEMPLATES GENERATOR =================
+const photoBgCache = new Map();
+
+function getOnlinePhotoUrl(seedKey, w, h) {
+  return `https://picsum.photos/seed/${encodeURIComponent(seedKey)}/${w}/${h}`;
+}
+
+function loadOnlineBg(seedKey, w, h, onReady) {
+  const k = `${seedKey}_${w}x${h}`;
+  const existing = photoBgCache.get(k);
+  if (existing && existing.done) {
+    if (existing.img) onReady(existing.img);
+    return;
+  }
+  const img = new Image();
+  img.crossOrigin = "anonymous";
+  img.onload = () => {
+    photoBgCache.set(k, { done: true, img });
+    onReady(img);
+  };
+  img.onerror = () => {
+    photoBgCache.set(k, { done: true, img: null });
+  };
+  img.src = getOnlinePhotoUrl(seedKey, w, h);
+}
+
+function drawCoverImage(tctx, img, W, H, filterStr) {
+  const s = Math.max(W / img.width, H / img.height);
+  const dw = img.width * s, dh = img.height * s;
+  tctx.save();
+  if (filterStr) tctx.filter = filterStr;
+  tctx.drawImage(img, (W - dw)/2, (H - dh)/2, dw, dh);
+  tctx.filter = "none";
+  tctx.restore();
+}
+
+function drawMiniFirework(tctx, cx, cy, rad, col) {
+  tctx.save();
+  for (let i = 0; i < 18; i++) {
+    const a = (Math.PI * 2 * i) / 18;
+    const g = tctx.createLinearGradient(cx, cy, cx + Math.cos(a) * rad, cy + Math.sin(a) * rad);
+    g.addColorStop(0, "rgba(255,255,255,0.95)");
+    g.addColorStop(0.55, col);
+    g.addColorStop(1, "rgba(255,215,0,0)");
+    tctx.strokeStyle = g;
+    tctx.lineWidth = Math.max(1.2, rad * 0.025);
+    tctx.beginPath();
+    tctx.moveTo(cx + Math.cos(a) * (rad * 0.1), cy + Math.sin(a) * (rad * 0.1));
+    tctx.lineTo(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad);
+    tctx.stroke();
+  }
+  tctx.restore();
+}
+
+function drawGoldenClock(tctx, cx, cy, r, col) {
+  tctx.save();
+  const g = tctx.createRadialGradient(cx, cy, r*0.1, cx, cy, r);
+  g.addColorStop(0, "rgba(255,248,200,0.38)");
+  g.addColorStop(0.8, "rgba(212,175,55,0.22)");
+  g.addColorStop(1, "rgba(0,0,0,0)");
+  tctx.fillStyle = g;
+  tctx.beginPath(); tctx.arc(cx, cy, r, 0, Math.PI*2); tctx.fill();
+  tctx.strokeStyle = col; tctx.lineWidth = Math.max(2, r*0.05);
+  tctx.beginPath(); tctx.arc(cx, cy, r*0.78, 0, Math.PI*2); tctx.stroke();
+  for (let i = 0; i < 12; i++) {
+    const a = (Math.PI * 2 * i) / 12;
+    tctx.beginPath();
+    tctx.moveTo(cx + Math.cos(a)*r*0.64, cy + Math.sin(a)*r*0.64);
+    tctx.lineTo(cx + Math.cos(a)*r*0.75, cy + Math.sin(a)*r*0.75);
+    tctx.stroke();
+  }
+  // Clock hands near midnight 12:00
+  tctx.lineWidth = Math.max(2.2, r*0.055);
+  tctx.beginPath(); tctx.moveTo(cx, cy); tctx.lineTo(cx, cy - r*0.52); tctx.stroke();
+  tctx.beginPath(); tctx.moveTo(cx, cy); tctx.lineTo(cx - r*0.18, cy - r*0.44); tctx.stroke();
+  tctx.restore();
+}
+
+
 const CATS = [
   { id: "all", label: "🌟 All (1000)" },
   { id: "gold_triple", label: "👑 Gold 3x (100)" },
@@ -429,21 +502,16 @@ const QUOTES_BOT = [
 ];
 
 const PALETTES = [
-  ["#3b2c12","#171310","#070608","#ffd700","#fff3b0"],
-  ["#b71c1c","#7a0909","#380202","#f5ebd6","#ffd700"],
-  ["#d8f8fc","#6cd7e3","#005c6b","#081c24","#26e3f0"],
-  ["#7585a3","#ff9933","#1c1718","#181517","#ffe082"],
-  ["#62b6ff","#72b82a","#2a5c0f","#0e141a","#ffd700"],
-  ["#190438","#4b0b7a","#070214","#00f5d4","#ff1744"],
-  ["#0f2027","#203a43","#081114","#ffd700","#4ef0fa"],
-  ["#2c003e","#6a0572","#12001a","#ff80ab","#ffd700"],
-  ["#3e1010","#8c1d18","#170404","#ffca28","#ffffff"],
-  ["#0a2e1f","#13543a","#04140d","#a5f3c4","#ffd700"],
-  ["#1c1b3a","#3a2e6e","#09081a","#ff9100","#00e5ff"],
-  ["#3d240c","#7a4912","#170c03","#ffe082","#ffffff"],
-  ["#4a0e2e","#9c1657","#1a0310","#ffea00","#ff80ab"],
-  ["#0b1d3a","#15427d","#040a17","#00f5d4","#ffd700"],
-  ["#241e18","#4a3d2f","#0d0a07","#f5d78e","#ffffff"]
+  ["#3b2c12","#171310","#070608","#ffd700","#fff3b0","sepia(34%) contrast(116%) brightness(74%)"],
+  ["#b71c1c","#7a0909","#380202","#f5ebd6","#ffd700","sepia(24%) hue-rotate(-28deg) saturate(150%) brightness(70%)"],
+  ["#0d5c6b","#093d47","#041d24","#4ef0fa","#ffffff","hue-rotate(14deg) saturate(135%) brightness(78%)"],
+  ["#754b24","#ff9933","#1c1718","#ffe082","#ffffff","sepia(42%) saturate(150%) brightness(82%)"],
+  ["#1b5e20","#2e7d32","#09210b","#ffd700","#ffffff","saturate(130%) contrast(112%) brightness(80%)"],
+  ["#190438","#4b0b7a","#070214","#00f5d4","#ff1744","hue-rotate(28deg) saturate(145%) brightness(70%)"],
+  ["#0f2027","#203a43","#081114","#ffd700","#4ef0fa","contrast(118%) brightness(76%)"],
+  ["#2c003e","#6a0572","#12001a","#ff80ab","#ffd700","hue-rotate(-16deg) saturate(140%) brightness(74%)"],
+  ["#3e1010","#8c1d18","#170404","#ffca28","#ffffff","sepia(26%) contrast(118%) brightness(74%)"],
+  ["#0b1d3a","#15427d","#040a17","#00f5d4","#ffd700","contrast(114%) saturate(128%) brightness(76%)"]
 ];
 
 const TEMPLATES = [];
@@ -455,20 +523,15 @@ const TEMPLATES = [];
     const engName = engines[eIdx].label.replace(/\s*\(100\)/, "");
     for (let v = 0; v < 100; v++) {
       const pal = PALETTES[(eIdx + v) % PALETTES.length];
-      const hueShift = (v * 17) % 360;
       const topQ = QUOTES_TOP[(v + eIdx) % QUOTES_TOP.length];
       const botQ = QUOTES_BOT[(v * 3 + eIdx) % QUOTES_BOT.length];
       const idStr = "#" + String(idx).padStart(4, "0");
       TEMPLATES.push({
-        id: idx,
-        code: idStr,
-        engine: eng,
-        catName: engName,
-        variant: v,
-        c1: pal[0], c2: pal[1], c3: pal[2], accent: pal[3], accent2: pal[4],
-        hueShift,
-        topQ,
-        botQ,
+        id: idx, code: idStr,
+        seedKey: `aiedit2027_${eng}_${idx}`,
+        engine: eng, catName: engName, variant: v,
+        c1: pal[0], c2: pal[1], c3: pal[2], accent: pal[3], accent2: pal[4], filter: pal[5],
+        topQ, botQ,
         searchKey: `${idStr} ${eng} ${engName} ${topQ} ${botQ}`.toLowerCase()
       });
       idx++;
@@ -481,14 +544,60 @@ let filteredTpls = TEMPLATES;
 let currentPage = 1;
 const PER_PAGE = 24;
 let selectedTpl = TEMPLATES[0];
+let activeOnlineBgImg = null;
 let customBgImg = null;
 
+function paintEditBgScene(tctx, t, W, H, photoImg) {
+  const sc = W / 1080;
+  if (photoImg) {
+    drawCoverImage(tctx, photoImg, W, H, t.filter);
+    const ov = tctx.createLinearGradient(0, 0, 0, H);
+    ov.addColorStop(0, "rgba(0,0,0,0.45)");
+    ov.addColorStop(0.5, "rgba(0,0,0,0.22)");
+    ov.addColorStop(1, "rgba(0,0,0,0.78)");
+    tctx.fillStyle = ov; tctx.fillRect(0, 0, W, H);
+  } else {
+    const bg = tctx.createRadialGradient(W/2, H*0.4, 60*sc, W/2, H/2, H*0.8);
+    bg.addColorStop(0, t.c1); bg.addColorStop(0.55, t.c2); bg.addColorStop(1, t.c3);
+    tctx.fillStyle = bg; tctx.fillRect(0, 0, W, H);
+  }
+
+  if (t.engine === "gold_triple" || t.engine === "firework_king") {
+    drawMiniFirework(tctx, 130*sc, 380*sc, 155*sc, t.accent);
+    drawMiniFirework(tctx, W - 110*sc, 430*sc, 165*sc, t.accent2);
+  } else if (t.engine === "sunset_road" || t.engine === "nature_cheers") {
+    const sun = tctx.createRadialGradient(W*0.76, H*0.5, 14*sc, W*0.76, H*0.5, 240*sc);
+    sun.addColorStop(0, "rgba(255,255,255,0.9)"); sun.addColorStop(0.3, t.accent); sun.addColorStop(1, "rgba(255,140,0,0)");
+    tctx.fillStyle = sun; tctx.beginPath(); tctx.arc(W*0.76, H*0.5, 240*sc, 0, Math.PI*2); tctx.fill();
+  } else if (t.engine === "neon_cyber" || t.engine === "royal_smoke") {
+    tctx.strokeStyle = t.accent; tctx.globalAlpha = 0.25; tctx.lineWidth = Math.max(1.5, 5*sc);
+    tctx.beginPath(); tctx.arc(W/2, H*0.48, 280*sc, 0, Math.PI*2); tctx.stroke();
+    tctx.globalAlpha = 1;
+  }
+
+  // Top Quote + Giant 3D "2027"
+  tctx.save();
+  tctx.textAlign = "center";
+  tctx.fillStyle = t.accent2;
+  tctx.font = `900 ${Math.round(36*sc)}px sans-serif`;
+  tctx.shadowColor = "rgba(0,0,0,0.85)"; tctx.shadowBlur = 10*sc;
+  tctx.fillText(t.topQ, W/2, 135*sc);
+
+  const yg = tctx.createLinearGradient(0, 180*sc, 0, 480*sc);
+  yg.addColorStop(0, "#ffffff"); yg.addColorStop(0.5, t.accent); yg.addColorStop(1, t.c1);
+  tctx.fillStyle = yg;
+  tctx.font = `900 ${Math.round(340*sc)}px Impact, sans-serif`;
+  tctx.fillText("2027", W/2, 465*sc);
+  tctx.strokeStyle = "rgba(255,255,255,0.55)"; tctx.lineWidth = Math.max(1, 4*sc);
+  tctx.strokeText("2027", W/2, 465*sc);
+  tctx.restore();
+}
+
 function initTemplateUI() {
-  const cb = document.getElementById("catBar");
-  cb.innerHTML = CATS.map(c => `
+  document.getElementById("catBar").innerHTML = CATS.map(c => `
     <button class="cat-pill ${c.id === activeCat ? 'active' : ''}" onclick="setCat('${c.id}', this)">${c.label}</button>
   `).join("");
-  renderTemplatePage();
+  selectTemplate(1);
 }
 
 function setCat(catId, btn) {
@@ -517,36 +626,48 @@ function renderTemplatePage() {
   const start = (currentPage - 1) * PER_PAGE;
   const slice = filteredTpls.slice(start, start + PER_PAGE);
 
-  const grid = document.getElementById("tplGrid");
-  grid.innerHTML = slice.map(t => `
+  document.getElementById("tplGrid").innerHTML = slice.map(t => `
     <div class="tpl-card ${t.id === selectedTpl.id && !customBgImg ? 'active' : ''}"
-         style="background: linear-gradient(155deg, ${t.c1}, ${t.c2}, ${t.c3});"
          onclick="selectTemplate(${t.id})">
+      <canvas class="thumb-cv" id="etcv_${t.id}" width="180" height="225"></canvas>
       <span class="t-num">${t.code}</span>
-      <span class="t-yr" style="color:${t.accent};">2027</span>
       <span class="t-lbl">${t.catName}</span>
     </div>
   `).join("");
+
+  slice.forEach(t => {
+    const cv = document.getElementById("etcv_" + t.id);
+    if (!cv) return;
+    paintEditBgScene(cv.getContext("2d"), t, cv.width, cv.height, null);
+    loadOnlineBg(t.seedKey, 240, 300, (img) => {
+      const liveCv = document.getElementById("etcv_" + t.id);
+      if (liveCv) paintEditBgScene(liveCv.getContext("2d"), t, liveCv.width, liveCv.height, img);
+    });
+  });
 
   document.getElementById("pageInfo").textContent = `Page ${currentPage} / ${totalPages}`;
   document.getElementById("prevPageBtn").disabled = currentPage <= 1;
   document.getElementById("nextPageBtn").disabled = currentPage >= totalPages;
 }
 
-function changePage(delta) {
-  currentPage += delta;
-  renderTemplatePage();
-}
+function changePage(delta) { currentPage += delta; renderTemplatePage(); }
 
 function selectTemplate(id) {
   const found = TEMPLATES.find(t => t.id === id);
   if (!found) return;
   selectedTpl = found;
   customBgImg = null;
+  activeOnlineBgImg = null;
   document.getElementById("customBgLbl").textContent = "🌐 Ya Google / Gallery Se Koi Bhi Custom Background Lagayein";
   subX = 0; subY = 0;
   renderTemplatePage();
   renderEdit();
+  loadOnlineBg(found.seedKey, 720, 900, (img) => {
+    if (selectedTpl.id === found.id && !customBgImg) {
+      activeOnlineBgImg = img;
+      renderEdit();
+    }
+  });
 }
 
 function pickRandomTpl() {
@@ -586,7 +707,6 @@ function openCropper(img) {
   document.getElementById("cropModal").classList.add("open");
   drawCropPreview();
 }
-
 function reopenCropper() { if (origUploadedImg) openCropper(origUploadedImg); }
 function closeCropper() { document.getElementById("cropModal").classList.remove("open"); }
 function updateCropZoom() {
@@ -610,10 +730,7 @@ function drawCropPreview() {
 function getCropPt(e) {
   const rect = cropCanvas.getBoundingClientRect();
   const pt = e.touches ? e.touches[0] : e;
-  return {
-    x: ((pt.clientX - rect.left) / rect.width) * cropCanvas.width,
-    y: ((pt.clientY - rect.top) / rect.height) * cropCanvas.height
-  };
+  return { x: ((pt.clientX - rect.left) / rect.width) * cropCanvas.width, y: ((pt.clientY - rect.top) / rect.height) * cropCanvas.height };
 }
 cropCanvas.addEventListener("mousedown", e => { cropDragging = true; const p = getCropPt(e); cropStartX = p.x - cropOffX; cropStartY = p.y - cropOffY; });
 cropCanvas.addEventListener("touchstart", e => { cropDragging = true; const p = getCropPt(e); cropStartX = p.x - cropOffX; cropStartY = p.y - cropOffY; }, { passive: true });
@@ -625,7 +742,6 @@ window.addEventListener("touchend", () => { cropDragging = false; });
 async function applyCroppedPhoto() {
   if (!origUploadedImg) return;
   closeCropper();
-
   const out = document.createElement("canvas");
   out.width = 760; out.height = 760;
   const octx = out.getContext("2d");
@@ -645,25 +761,19 @@ async function applyCroppedPhoto() {
   status.textContent = "⏳ AI aapki cropped photo smooth aur BG remove kar raha hai... (3-5 sec)";
 
   if (selfieSegmentation) {
-    try {
-      await selfieSegmentation.send({ image: out });
-    } catch (e) {
+    try { await selfieSegmentation.send({ image: out }); }
+    catch (e) {
       status.className = "ai-status warn";
       status.textContent = "⚠️ AI offline hai — Colour & Face Smooth Edit active hai.";
     }
   }
 }
 
-// ================= AI SEGMENTATION & MAIN EDITOR CANVAS =================
+// ================= MAIN EDITOR CANVAS =================
 const canvas = document.getElementById("editCanvas");
 const ctx = canvas.getContext("2d");
-
-let rawImg = null;
-let cutoutCanvas = null;
-let selfieSegmentation = null;
-let autoSmooth = true;
-let autoColorMatch = true;
-
+let rawImg = null, cutoutCanvas = null, selfieSegmentation = null;
+let autoSmooth = true, autoColorMatch = true;
 let subX = 0, subY = 0, dragging = false, dragStartX = 0, dragStartY = 0;
 
 function initAI() {
@@ -694,7 +804,7 @@ function onAIResults(results) {
     octx.globalCompositeOperation = "source-over";
     cutoutCanvas = off;
     status.className = "ai-status done";
-    status.textContent = "✅ Crop + AI BG Change + Face Smooth Ready! 1000 templates try karein.";
+    status.textContent = "✅ Crop + AI BG Change + Face Smooth Ready! 1000 real-photo templates try karein.";
     renderEdit();
   } catch (e) {
     status.className = "ai-status warn";
@@ -709,10 +819,7 @@ function handlePhoto(ev) {
   const url = URL.createObjectURL(file);
   const img = new Image();
   img.crossOrigin = "anonymous";
-  img.onload = () => {
-    openCropper(img);
-    ev.target.value = "";
-  };
+  img.onload = () => { openCropper(img); ev.target.value = ""; };
   img.src = url;
 }
 
@@ -735,10 +842,7 @@ function toggleColorMatch() {
 function getCanvasPt(e) {
   const rect = canvas.getBoundingClientRect();
   const pt = e.touches ? e.touches[0] : e;
-  return {
-    x: ((pt.clientX - rect.left) / rect.width) * canvas.width,
-    y: ((pt.clientY - rect.top) / rect.height) * canvas.height
-  };
+  return { x: ((pt.clientX - rect.left) / rect.width) * canvas.width, y: ((pt.clientY - rect.top) / rect.height) * canvas.height };
 }
 canvas.addEventListener("mousedown", e => { dragging = true; const p = getCanvasPt(e); dragStartX = p.x - subX; dragStartY = p.y - subY; });
 canvas.addEventListener("touchstart", e => { dragging = true; const p = getCanvasPt(e); dragStartX = p.x - subX; dragStartY = p.y - subY; }, { passive: true });
@@ -783,26 +887,6 @@ function buildEnhancedSubject(src, tintFilter) {
   return c;
 }
 
-function drawFireworkBurst(cx, cy, rad, col) {
-  ctx.save();
-  for (let i = 0; i < 24; i++) {
-    const a = (Math.PI * 2 * i) / 24;
-    const g = ctx.createLinearGradient(cx, cy, cx + Math.cos(a) * rad, cy + Math.sin(a) * rad);
-    g.addColorStop(0, "rgba(255,255,255,0.95)"); g.addColorStop(0.5, col); g.addColorStop(1, "rgba(255,215,0,0)");
-    ctx.strokeStyle = g; ctx.lineWidth = 3.5;
-    ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * 14, cy + Math.sin(a) * 14); ctx.lineTo(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad); ctx.stroke();
-  }
-  ctx.restore();
-}
-
-function drawBalloon(bx, by, r, c1, c2) {
-  ctx.save();
-  const g = ctx.createRadialGradient(bx - r * 0.3, by - r * 0.3, r * 0.1, bx, by, r);
-  g.addColorStop(0, "#ffffff"); g.addColorStop(0.25, c1); g.addColorStop(1, c2);
-  ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(bx, by, r * 0.88, r, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.restore();
-}
-
 function renderEdit() {
   const W = canvas.width, H = canvas.height;
   ctx.clearRect(0, 0, W, H);
@@ -826,112 +910,42 @@ function renderEdit() {
   };
   const subject = buildEnhancedSubject(srcRaw, tintMap[t.engine] || "");
 
-  // Custom Google / Gallery Background Mode
-  if (customBgImg) {
-    const bs = Math.max(W / customBgImg.width, H / customBgImg.height);
-    const bw = customBgImg.width * bs, bh = customBgImg.height * bs;
-    ctx.drawImage(customBgImg, (W - bw)/2, (H - bh)/2, bw, bh);
-    draw2027Typography(W, H, t, name, subject, scale, "standard");
-    return;
-  }
-
-  // Background Base
-  const bg = ctx.createRadialGradient(W/2, H*0.4, 60, W/2, H/2, H*0.8);
-  bg.addColorStop(0, t.c1); bg.addColorStop(0.55, t.c2); bg.addColorStop(1, t.c3);
-  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-
-  // Decorative Variant Elements per Engine
-  if (t.engine === "gold_triple" || t.engine === "firework_king") {
-    drawFireworkBurst(110 + (t.variant % 5) * 20, 390, 155, t.accent);
-    drawFireworkBurst(W - 95 - (t.variant % 4) * 20, 440, 165, t.accent2);
-    if (t.engine === "firework_king") drawFireworkBurst(W * 0.5, 220, 190, t.accent);
-    draw2027Typography(W, H, t, name, subject, scale, t.engine === "gold_triple" ? "triple" : "standard");
-  }
-  else if (t.engine === "red_mag" || t.engine === "cinema_poster") {
-    ctx.fillStyle = "rgba(255,255,255,0.06)";
-    for (let y = 110; y < H - 110; y += 22) ctx.fillRect(0, y, W, 2);
-    draw2027Typography(W, H, t, name, subject, scale, "ghost");
-  }
-  else if (t.engine === "cyan_double") {
-    drawBalloon(105, 195, 72, t.accent2, t.c3);
-    drawBalloon(W - 95, 650, 74, t.accent2, t.c3);
-    drawBalloon(95, 940, 96, t.accent2, t.c3);
-    draw2027Typography(W, H, t, name, subject, scale, "double");
-  }
-  else if (t.engine === "sunset_road") {
-    const sun = ctx.createRadialGradient(W*0.75, H*0.54, 15, W*0.75, H*0.54, 260);
-    sun.addColorStop(0, "#ffffff"); sun.addColorStop(0.25, t.accent2); sun.addColorStop(1, "rgba(255,140,0,0)");
-    ctx.fillStyle = sun; ctx.beginPath(); ctx.arc(W*0.75, H*0.54, 260, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "rgba(20,16,20,0.75)";
-    ctx.beginPath(); ctx.moveTo(W*0.44, H*0.62); ctx.lineTo(W*0.56, H*0.62); ctx.lineTo(W*1.05, H); ctx.lineTo(-W*0.05, H); ctx.closePath(); ctx.fill();
-    draw2027Typography(W, H, t, name, subject, scale, "standard");
-  }
-  else if (t.engine === "neon_cyber" || t.engine === "royal_smoke") {
-    // Glowing rings / smoke aura
-    for (let r = 180; r <= 420; r += 80) {
-      ctx.strokeStyle = t.accent; ctx.globalAlpha = 0.16; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.arc(W/2, H*0.52, r, 0, Math.PI * 2); ctx.stroke();
-    }
-    ctx.globalAlpha = 1;
-    draw2027Typography(W, H, t, name, subject, scale, t.engine === "neon_cyber" ? "ghost" : "double");
-  }
-  else if (t.engine === "orig_grade") {
+  if (t.engine === "orig_grade" && !customBgImg) {
     if (subject) {
       const baseS = Math.max(W / subject.width, H / subject.height) * scale;
       const dw = subject.width * baseS, dh = subject.height * baseS;
       ctx.drawImage(subject, (W - dw)/2 + subX, (H - dh)/2 + subY, dw, dh);
+    } else {
+      paintEditBgScene(ctx, t, W, H, activeOnlineBgImg);
     }
-    draw2027Typography(W, H, t, name, null, scale, "orig_only");
-  }
-  else {
-    // nature_cheers
-    const flare = ctx.createRadialGradient(W*0.8, H*0.45, 15, W*0.8, H*0.45, 220);
-    flare.addColorStop(0, "#ffffff"); flare.addColorStop(0.35, "rgba(255,240,150,0.8)"); flare.addColorStop(1, "rgba(255,240,150,0)");
-    ctx.fillStyle = flare; ctx.beginPath(); ctx.arc(W*0.8, H*0.45, 220, 0, Math.PI * 2); ctx.fill();
-    draw2027Typography(W, H, t, name, subject, scale, "standard");
-  }
-}
+  } else {
+    const bgSource = customBgImg || activeOnlineBgImg;
+    paintEditBgScene(ctx, t, W, H, bgSource);
 
-function draw2027Typography(W, H, t, name, subject, scale, mode) {
-  // Top text + giant 2027 behind subject
-  ctx.save();
-  ctx.textAlign = "center";
-  ctx.fillStyle = t.accent2; ctx.font = "900 34px sans-serif";
-  ctx.fillText(t.topQ, W/2, 125);
-
-  ctx.font = "900 360px Impact, sans-serif";
-  ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = 28;
-  ctx.fillStyle = t.accent;
-  ctx.fillText("2027", W/2, 465);
-  ctx.strokeStyle = "rgba(255,255,255,0.45)"; ctx.lineWidth = 4;
-  ctx.strokeText("2027", W/2, 465);
-  ctx.restore();
-
-  if (mode !== "orig_only") {
     if (subject) {
       const baseH = 920 * scale;
       const ratio = baseH / subject.height;
       const dw = subject.width * ratio, dh = subject.height * ratio;
 
-      if (mode === "triple") {
+      if (t.engine === "gold_triple") {
         ctx.save(); ctx.globalAlpha = 0.85;
         const sW = dw * 0.62, sH = dh * 0.62;
         ctx.drawImage(subject, -sW * 0.14 + subX * 0.4, H - sH - 130 + subY * 0.4, sW, sH);
         ctx.save(); ctx.translate(W + sW * 0.14 + subX * 0.4, H - sH - 110 + subY * 0.4); ctx.scale(-1, 1);
         ctx.drawImage(subject, 0, 0, sW, sH); ctx.restore();
         ctx.restore();
-      } else if (mode === "ghost") {
+      } else if (t.engine === "red_mag" || t.engine === "cinema_poster" || t.engine === "neon_cyber") {
         ctx.save(); ctx.globalAlpha = 0.46; ctx.filter = "blur(9px)";
         ctx.drawImage(subject, (W - dw)/2 - 185 + subX, H - dh - 75 + subY, dw * 0.96, dh * 0.96);
         ctx.filter = "none"; ctx.restore();
-      } else if (mode === "double") {
+      } else if (t.engine === "cyan_double" || t.engine === "royal_smoke") {
         ctx.save(); ctx.globalAlpha = 0.45;
         ctx.drawImage(subject, -dw * 0.18 + subX * 0.35, 110 + subY * 0.35, dw * 1.25, dh * 1.25);
         ctx.restore();
       }
 
       ctx.save();
-      ctx.shadowColor = "rgba(0,0,0,0.7)"; ctx.shadowBlur = 32;
+      ctx.shadowColor = "rgba(0,0,0,0.72)"; ctx.shadowBlur = 32;
       ctx.drawImage(subject, (W - dw)/2 + subX, H - dh - 45 + subY, dw, dh);
       ctx.restore();
     } else {
@@ -945,7 +959,6 @@ function draw2027Typography(W, H, t, name, subject, scale, mode) {
     }
   }
 
-  // Bottom Vignette + Quote + Signature Name
   const fade = ctx.createLinearGradient(0, H - 330, 0, H);
   fade.addColorStop(0, "rgba(0,0,0,0)"); fade.addColorStop(0.6, "rgba(0,0,0,0.82)"); fade.addColorStop(1, "rgba(0,0,0,0.96)");
   ctx.fillStyle = fade; ctx.fillRect(0, H - 330, W, 330);
@@ -959,27 +972,35 @@ function draw2027Typography(W, H, t, name, subject, scale, mode) {
   ctx.fillText(`HAPPY NEW YEAR 2027 • STYLE ${t.code}`, W/2, H - 30);
 }
 
-// Download & Share wrapped with Pre-Action Ad Gate
 function onDownloadClick() {
   triggerAdThenRun("⬇️ HD Photo Unlock Ho Raha Hai...", () => {
-    const nm = (document.getElementById("userName").value || "2027").trim().replace(/\s+/g, "_");
-    const a = document.createElement("a");
-    a.download = `2027-AI-Edit-${selectedTpl.id}-${nm}.png`;
-    a.href = canvas.toDataURL("image/png");
-    a.click();
+    try {
+      const nm = (document.getElementById("userName").value || "2027").trim().replace(/\s+/g, "_");
+      const a = document.createElement("a");
+      a.download = `2027-AI-Edit-${selectedTpl.id}-${nm}.png`;
+      a.href = canvas.toDataURL("image/png");
+      a.click();
+    } catch (e) {
+      activeOnlineBgImg = null;
+      renderEdit();
+      const nm = (document.getElementById("userName").value || "2027").trim().replace(/\s+/g, "_");
+      const a = document.createElement("a");
+      a.download = `2027-AI-Edit-${selectedTpl.id}-${nm}.png`;
+      a.href = canvas.toDataURL("image/png");
+      a.click();
+    }
   });
 }
 
 function onShareClick() {
   triggerAdThenRun("🚀 WhatsApp Share Ready Ho Raha Hai...", () => {
     const url = window.location.origin + window.location.pathname;
-    const msg = `✨ *2027 AI Pro Photo Editor (1000 Viral Styles)* 📸\nApni photo crop karo → AI khud BG change aur face smooth karke 2027 ka trending Insta/WhatsApp edit bana dega!\n\nAbhi try karo 👇\n${url}`;
+    const msg = `✨ *2027 AI Pro Photo Editor (1000 Real Photo Styles)* 📸\nApni photo crop karo → AI khud BG change aur face smooth karke 2027 ka trending Insta/WhatsApp edit bana dega!\n\nAbhi try karo 👇\n${url}`;
     window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
   });
 }
 
 initTemplateUI();
-renderEdit();
 </script>
 </body>
 </html>
