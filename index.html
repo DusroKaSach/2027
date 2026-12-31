@@ -204,6 +204,48 @@
     background: rgba(255,215,0,0.16); border: 1.5px solid #ffd700;
     color: #ffd700; font-size: 14px; font-weight: 900; margin-bottom: 10px;
   }
+
+  /* ONLINE SONG SEARCH BAR */
+  .song-search-row { display: flex; gap: 6px; margin-top: 4px; }
+  .song-search-row input { flex: 1; padding: 10px 12px; font-size: 13.5px; }
+  .song-search-btn {
+    padding: 0 14px; border: none; border-radius: 11px;
+    background: linear-gradient(135deg, #ff1744, #ff9100); color: #fff;
+    font-size: 13px; font-weight: 900; cursor: pointer; white-space: nowrap;
+  }
+  .song-chips { display: flex; gap: 6px; overflow-x: auto; padding: 6px 0 2px; scrollbar-width: none; }
+  .song-chips::-webkit-scrollbar { display: none; }
+  .song-chip {
+    white-space: nowrap; padding: 5px 10px; border-radius: 16px;
+    background: #231c3d; border: 1px solid #443773; color: #ffe082;
+    font-size: 11px; font-weight: 800; cursor: pointer;
+  }
+  .song-results {
+    margin-top: 8px; max-height: 220px; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .song-item {
+    display: flex; align-items: center; gap: 9px; padding: 7px 8px;
+    border-radius: 11px; background: #120e21; border: 1.5px solid #2e264d;
+    cursor: pointer; transition: border-color 0.15s;
+  }
+  .song-item.selected { border-color: #00f5d4; background: #14262b; }
+  .song-item img { width: 42px; height: 42px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+  .song-info { flex: 1; min-width: 0; text-align: left; }
+  .song-title { font-size: 12.5px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .song-artist { font-size: 11px; color: #b5aecf; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .song-use-btn {
+    padding: 6px 10px; border: none; border-radius: 8px;
+    background: #ffd700; color: #140f24; font-size: 11px; font-weight: 900;
+    cursor: pointer; flex-shrink: 0;
+  }
+  .selected-online-bar {
+    margin-top: 8px; padding: 9px 10px; border-radius: 11px;
+    background: #10331e; border: 1.5px solid #2ecc71; color: #b9f6ca;
+    display: none; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 12px; font-weight: 800;
+  }
+  .selected-online-bar.show { display: flex; }
 </style>
 </head>
 <body>
@@ -254,21 +296,40 @@
       <label>4. Mobile Number / Tagline (Optional)</label>
       <input type="text" id="phoneLine" value="Happy New Year 2027 • Sabhi Ko Shubhkamnayein" placeholder="e.g. Mo: 9876543210 ya koi wish" maxlength="46" />
 
-      <label>5. Viral Shorts Song / DJ Beat Chunein (10s Auto Hook)</label>
+      <label>5. Online Hindi Song Search Karein (Yahi Se Song Lag Jayega)</label>
+      <div class="song-search-row">
+        <input type="text" id="songSearchInput" placeholder="e.g. Arijit Singh, Kesariya, Honey Singh, Party..." onkeydown="if(event.key==='Enter') searchOnlineSongs()" />
+        <button class="song-search-btn" id="songSearchBtn" onclick="searchOnlineSongs()">🔍 Search</button>
+      </div>
+      <div class="song-chips">
+        <span class="song-chip" onclick="quickSongSearch('Arijit Singh Hindi')">🎤 Arijit Singh</span>
+        <span class="song-chip" onclick="quickSongSearch('Bollywood Party 2026')">🔥 Party Hits</span>
+        <span class="song-chip" onclick="quickSongSearch('Honey Singh Punjabi')">💥 Honey Singh</span>
+        <span class="song-chip" onclick="quickSongSearch('Happy New Year Bollywood')">🎆 New Year</span>
+        <span class="song-chip" onclick="quickSongSearch('Bhojpuri DJ Song')">💃 Bhojpuri DJ</span>
+      </div>
+      <div id="songResults" class="song-results"></div>
+
+      <div id="selectedOnlineBar" class="selected-online-bar">
+        <span id="selectedOnlineTxt" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">🎵 Online Song Selected</span>
+        <button class="music-play-btn" style="flex:0 0 auto;padding:6px 10px;" id="previewAudioBtn" onclick="togglePreviewAudio()">🔊 Suno</button>
+      </div>
+
+      <label style="margin-top:8px;">Ya Built-in Viral Beat / Apna MP3 Chunein</label>
       <div class="music-row">
         <select id="songSelect" onchange="onSongSelectChange()">
-          <option value="reels_drop">🔥 Viral Reels Bass Drop (Shorts Beat)</option>
-          <option value="dhol">🥁 Desi Dhol DJ Remix (Shorts Beat)</option>
-          <option value="bolly">🎵 Bollywood Party Hook (Shorts Beat)</option>
-          <option value="bhangra">💥 Punjabi New Year Drop (Shorts Beat)</option>
+          <option value="reels_drop">🔥 Viral Reels Bass Drop (Auto Beat)</option>
+          <option value="dhol">🥁 Desi Dhol DJ Remix (Auto Beat)</option>
+          <option value="bolly">🎵 Bollywood Party Hook (Auto Beat)</option>
+          <option value="bhangra">💥 Punjabi New Year Drop (Auto Beat)</option>
           <option value="romantic">❤️ Hindi Slowed + Reverb Vibe</option>
         </select>
-        <button class="music-play-btn" id="previewAudioBtn" onclick="togglePreviewAudio()">🔊 Suno</button>
+        <button class="music-play-btn" id="previewBeatBtn" onclick="togglePreviewAudio()">🔊 Suno</button>
       </div>
 
       <div class="audio-upload">
         <input type="file" id="customAudioInput" accept="audio/*" onchange="handleCustomAudio(event)" />
-        <span id="customAudioLabel">🎧 Apna Koi Bhi Viral Hindi MP3 Song Lagayein (10s Shorts Cut)</span>
+        <span id="customAudioLabel">🎧 Ya Phone Se Koi Bhi Hindi MP3 Song Lagayein (Optional)</span>
       </div>
 
       <!-- 10-SECOND VIRAL HOOK TRIMMER FOR MP3 -->
@@ -496,10 +557,149 @@ async function applyCroppedPhoto() {
 
 // ================= VIRAL SHORTS HINDI SONG ENGINE =================
 let customAudioBuffer = null;
+let onlineSongObj = null; // { title, artist, previewUrl, audioBuffer }
+let previewAudioEl = null;
 let repoSongs = {}; // stores discovered repo MP3s: song.mp3, song1.mp3, song2.mp3, song3.mp3
 let previewCtx = null;
 let previewPlaying = false;
 let trimStartSec = 0;
+
+function quickSongSearch(q) {
+  document.getElementById("songSearchInput").value = q;
+  searchOnlineSongs();
+}
+
+async function searchOnlineSongs() {
+  const q = (document.getElementById("songSearchInput").value || "").trim();
+  if (!q) { alert("Pehle kisi Hindi song ya singer ka naam likhein!"); return; }
+  const resBox = document.getElementById("songResults");
+  const btn = document.getElementById("songSearchBtn");
+  btn.disabled = true; btn.textContent = "⏳...";
+  resBox.innerHTML = `<div style="text-align:center;font-size:12px;color:#ffd700;padding:10px;">🔍 Online songs search ho rahe hain...</div>`;
+  try {
+    const url = `https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=music&entity=song&country=IN&limit=8`;
+    const r = await fetch(url);
+    const data = await r.json();
+    const list = (data.results || []).filter(x => x.previewUrl);
+    if (!list.length) {
+      resBox.innerHTML = `<div style="text-align:center;font-size:12px;color:#ff8a80;padding:10px;">Koi song nahi mila — doosra naam try karein!</div>`;
+    } else {
+      window._lastSearchList = list;
+      resBox.innerHTML = list.map((s, i) => `
+        <div class="song-item" id="sItem_${i}" onclick="selectOnlineSong(${i})">
+          <img src="${s.artworkUrl60 || ''}" alt="cover" />
+          <div class="song-info">
+            <div class="song-title">${escapeHtmlSimple(s.trackName || 'Song')}</div>
+            <div class="song-artist">${escapeHtmlSimple(s.artistName || '')}</div>
+          </div>
+          <button class="song-use-btn" onclick="event.stopPropagation();selectOnlineSong(${i})">Lagao 🎵</button>
+        </div>
+      `).join("");
+    }
+  } catch (e) {
+    resBox.innerHTML = `<div style="text-align:center;font-size:12px;color:#ff8a80;padding:10px;">Internet check karein ya phone se MP3 upload karein.</div>`;
+  }
+  btn.disabled = false; btn.textContent = "🔍 Search";
+}
+
+function escapeHtmlSimple(s) {
+  return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[m]));
+}
+
+async function fetchOnlineSongBuffer(previewUrl) {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  const attempts = [
+    previewUrl,
+    "https://corsproxy.io/?" + encodeURIComponent(previewUrl),
+    "https://api.allorigins.win/raw?url=" + encodeURIComponent(previewUrl)
+  ];
+  for (const u of attempts) {
+    try {
+      const controller = new AbortController();
+      const tid = setTimeout(() => controller.abort(), 6500);
+      const resp = await fetch(u, { signal: controller.signal });
+      clearTimeout(tid);
+      if (!resp.ok) continue;
+      const arr = await resp.arrayBuffer();
+      const tmpCtx = new AC();
+      const decoded = await tmpCtx.decodeAudioData(arr);
+      try { tmpCtx.close(); } catch (e) {}
+      return decoded;
+    } catch (e) {}
+  }
+  return null;
+}
+
+async function selectOnlineSong(idx) {
+  const list = window._lastSearchList || [];
+  const s = list[idx];
+  if (!s) return;
+  stopPreview();
+
+  document.querySelectorAll(".song-item").forEach(el => el.classList.remove("selected"));
+  const el = document.getElementById("sItem_" + idx);
+  if (el) el.classList.add("selected");
+
+  onlineSongObj = {
+    title: s.trackName || "Online Song",
+    artist: s.artistName || "",
+    previewUrl: s.previewUrl,
+    audioBuffer: null
+  };
+
+  // Add/select in dropdown
+  const sel = document.getElementById("songSelect");
+  let opt = sel.querySelector('option[value="online_song"]');
+  if (!opt) {
+    opt = document.createElement("option");
+    opt.value = "online_song";
+    sel.insertBefore(opt, sel.firstChild);
+  }
+  opt.textContent = "🌐 Online: " + onlineSongObj.title.slice(0, 26);
+  sel.value = "online_song";
+
+  // Show selected bar + trim slider (30s preview -> max start 20s)
+  const bar = document.getElementById("selectedOnlineBar");
+  bar.classList.add("show");
+  document.getElementById("selectedOnlineTxt").textContent = "⏳ Loading: " + onlineSongObj.title;
+
+  const slider = document.getElementById("trimStart");
+  slider.max = "20";
+  slider.value = "5";
+  updateTrimLabel();
+  document.getElementById("trimBox").classList.add("show");
+
+  // Auto-play quick preview so user immediately hears the song!
+  playOnlinePreviewEl(onlineSongObj.previewUrl, trimStartSec);
+
+  // Decode audio buffer in background so video recording gets crystal-clear audio
+  const buf = await fetchOnlineSongBuffer(onlineSongObj.previewUrl);
+  if (onlineSongObj && onlineSongObj.previewUrl === s.previewUrl) {
+    onlineSongObj.audioBuffer = buf;
+    document.getElementById("selectedOnlineTxt").textContent = buf
+      ? "✅ Ready: " + onlineSongObj.title
+      : "🎵 Selected: " + onlineSongObj.title;
+  }
+}
+
+function playOnlinePreviewEl(url, startSec) {
+  stopPreview();
+  try {
+    previewAudioEl = new Audio(url);
+    previewAudioEl.currentTime = startSec || 0;
+    previewAudioEl.play().catch(() => {});
+    previewPlaying = true;
+    setPreviewBtns("⏹️ Roko");
+    setTimeout(() => { if (previewPlaying) stopPreview(); }, 10000);
+  } catch (e) {}
+}
+
+function setPreviewBtns(txt) {
+  const b1 = document.getElementById("previewAudioBtn");
+  const b2 = document.getElementById("previewBeatBtn");
+  if (b1) b1.textContent = txt;
+  if (b2) b2.textContent = txt;
+}
 
 // Auto-discover viral Hindi Shorts MP3s uploaded in GitHub repo
 (async function checkRepoSongs() {
@@ -535,7 +735,7 @@ function onSongSelectChange() {
   stopPreview();
   const val = document.getElementById("songSelect").value;
   const trimBox = document.getElementById("trimBox");
-  if (val === "custom_mp3" || val.startsWith("repo_")) {
+  if (val === "online_song" || val === "custom_mp3" || val.startsWith("repo_")) {
     trimBox.classList.add("show");
   } else {
     trimBox.classList.remove("show");
@@ -710,6 +910,24 @@ async function buildAudioStreamForRecording(durationSec) {
     const choice = document.getElementById("songSelect").value;
     const offset = Math.max(0, trimStartSec);
 
+    if (choice === "online_song" && onlineSongObj) {
+      let buf = onlineSongObj.audioBuffer;
+      if (!buf) {
+        buf = await fetchOnlineSongBuffer(onlineSongObj.previewUrl);
+        onlineSongObj.audioBuffer = buf;
+      }
+      if (buf) {
+        const src = actx.createBufferSource();
+        src.buffer = buf;
+        src.loop = true;
+        const safeOffset = offset < buf.duration ? offset : 0;
+        src.connect(dest);
+        src.connect(actx.destination);
+        src.start(0, safeOffset, durationSec + 0.1);
+        return { stream: dest.stream, actx };
+      }
+    }
+
     if (choice === "custom_mp3" && customAudioBuffer) {
       const src = actx.createBufferSource();
       src.buffer = customAudioBuffer;
@@ -745,19 +963,26 @@ async function buildAudioStreamForRecording(durationSec) {
 }
 
 function stopPreview() {
+  if (previewAudioEl) {
+    try { previewAudioEl.pause(); previewAudioEl.src = ""; } catch (e) {}
+    previewAudioEl = null;
+  }
   if (previewCtx) {
     try { previewCtx.close(); } catch (e) {}
     previewCtx = null;
   }
   previewPlaying = false;
-  const btn = document.getElementById("previewAudioBtn");
-  if (btn) btn.textContent = "🔊 Suno";
+  setPreviewBtns("🔊 Suno");
 }
 
 async function togglePreviewAudio() {
   if (previewPlaying) { stopPreview(); return; }
-  const btn = document.getElementById("previewAudioBtn");
-  btn.textContent = "⏹️ Roko";
+  const choice = document.getElementById("songSelect").value;
+  if (choice === "online_song" && onlineSongObj && onlineSongObj.previewUrl) {
+    playOnlinePreviewEl(onlineSongObj.previewUrl, trimStartSec);
+    return;
+  }
+  setPreviewBtns("⏹️ Roko");
   previewPlaying = true;
   const obj = await buildAudioStreamForRecording(10);
   if (obj && obj.actx) {
