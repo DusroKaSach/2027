@@ -2,13 +2,13 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <!-- MONETAG VERIFICATION META TAG -->
 <meta name="monetag" content="efc68e7b828a145a6c76a81ba5ac303e" />
 <!-- MONETAG VIGNETTE AD SCRIPT -->
 <script>(function(s){s.dataset.zone='12595649',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
-<title>2027 AI Status Video Maker 🎬 | Photo BG Remove + Name & Shop</title>
-<meta name="description" content="Apni photo ka background AI se hata kar 2027 ka VIP WhatsApp Status Video banayein — apna naam ya dukaan ke naam ke saath!" />
+<title>2027 AI Status Video (10s Viral Shorts Song + Photo Crop) & Game 🎬🎵🎮</title>
+<meta name="description" content="Photo crop karein, AI se background hatayein aur viral Hindi Shorts song ke saath 10 second ka 2027 VIP WhatsApp Status Video banayein!" />
 <!-- MediaPipe AI Selfie Segmentation (Free Client-Side AI Background Remover) -->
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js" crossorigin="anonymous"></script>
 <style>
@@ -19,12 +19,48 @@
     padding: 12px 12px 44px; overflow-x: hidden;
   }
   .app { width: 100%; max-width: 440px; }
+
+  /* UNIFIED MULTI-PAGE NAVIGATION BAR */
+  .site-nav {
+    display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    background: #19142b; padding: 6px; border-radius: 14px;
+    border: 1.5px solid #3a315e; margin-bottom: 12px; scrollbar-width: none;
+  }
+  .site-nav::-webkit-scrollbar { display: none; }
+  .site-nav a {
+    white-space: nowrap; flex: 0 0 auto; text-decoration: none;
+    padding: 8px 11px; border-radius: 10px; font-size: 12px; font-weight: 800;
+    color: #cfc8e8; background: #110d1f; border: 1px solid #2e264d;
+    transition: all 0.15s;
+  }
+  .site-nav a.active {
+    background: linear-gradient(135deg, #d4af37, #ef6c00);
+    color: #140f24; border-color: #ffd700;
+  }
+
+  /* TOP TABS */
+  .top-tabs {
+    display: flex; gap: 6px; background: #1a152b; padding: 5px;
+    border-radius: 16px; border: 1.5px solid #382f5c; margin-bottom: 12px;
+  }
+  .top-tabs button {
+    flex: 1; padding: 11px 8px; border: none; border-radius: 12px;
+    background: transparent; color: #bdb5d9; font-size: 13.5px; font-weight: 900; cursor: pointer;
+    transition: all 0.15s;
+  }
+  .top-tabs button.active {
+    background: linear-gradient(135deg, #ff1744, #ff9100); color: #fff;
+    box-shadow: 0 4px 14px rgba(255,23,68,0.4);
+  }
+  .tab-view { display: none; }
+  .tab-view.active { display: block; }
+
   .hero {
     text-align: center; background: rgba(255,215,0,0.08);
     border: 1.5px solid rgba(255,215,0,0.45); border-radius: 18px;
-    padding: 14px 12px; margin-bottom: 12px;
+    padding: 13px 12px; margin-bottom: 12px;
   }
-  .hero h1 { font-size: 20px; font-weight: 900; color: #ffd700; }
+  .hero h1 { font-size: 18.5px; font-weight: 900; color: #ffd700; }
   .hero p { font-size: 12px; color: #dfd8f5; margin-top: 4px; line-height: 1.4; }
 
   .panel {
@@ -35,7 +71,7 @@
   input[type="text"], select {
     width: 100%; padding: 11px 12px; border-radius: 11px;
     border: 1.5px solid #3b335c; background: #100d1c; color: #fff;
-    font-size: 14.5px; font-weight: 600; outline: none;
+    font-size: 14px; font-weight: 600; outline: none;
   }
   input:focus, select:focus { border-color: #ffd700; }
 
@@ -48,6 +84,22 @@
   .upload-title { font-size: 14px; font-weight: 900; color: #ffd700; }
   .upload-sub { font-size: 11.5px; color: #cfc8e6; margin-top: 3px; }
 
+  .audio-upload {
+    border: 1.5px dashed #00f5d4; border-radius: 12px; padding: 10px;
+    text-align: center; background: rgba(0,245,212,0.06); cursor: pointer;
+    position: relative; margin-top: 8px; font-size: 12px; font-weight: 800; color: #00f5d4;
+  }
+  .audio-upload input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+
+  /* 10-SECOND VIRAL HOOK TRIMMER */
+  .trim-box {
+    margin-top: 8px; padding: 10px 12px; border-radius: 12px;
+    background: #120e21; border: 1px solid #3e3466; display: none;
+  }
+  .trim-box.show { display: block; }
+  .trim-head { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 800; color: #ffd700; margin-bottom: 6px; }
+  .trim-box input[type="range"] { width: 100%; accent-color: #ff9100; }
+
   .ai-status {
     margin-top: 8px; padding: 8px 10px; border-radius: 10px;
     font-size: 12px; font-weight: 700; text-align: center; display: none;
@@ -59,9 +111,17 @@
   .seg { display: flex; gap: 6px; margin-top: 6px; }
   .seg button {
     flex: 1; padding: 9px 6px; border-radius: 10px; border: 1.5px solid #3b335c;
-    background: #120f21; color: #cfc8e6; font-size: 12px; font-weight: 800; cursor: pointer;
+    background: #120f21; color: #cfc8e6; font-size: 11.5px; font-weight: 800; cursor: pointer;
   }
   .seg button.active { background: #ffd700; color: #141022; border-color: #ffd700; }
+
+  .music-row { display: flex; gap: 6px; align-items: center; margin-top: 4px; }
+  .music-row select { flex: 3; }
+  .music-play-btn {
+    flex: 1; padding: 11px 6px; border-radius: 11px; border: 1.5px solid #ffd700;
+    background: #241b3d; color: #ffd700; font-size: 12.5px; font-weight: 900; cursor: pointer;
+    white-space: nowrap;
+  }
 
   .preview-wrap {
     background: #0d0a17; border: 2px solid #ffd700; border-radius: 18px;
@@ -87,82 +147,638 @@
   .btn-rec { background: linear-gradient(135deg, #ff1744, #ff9100); box-shadow: 0 6px 20px rgba(255,23,68,0.45); }
   .btn-png { background: linear-gradient(135deg, #d4af37, #ef6c00); color: #141022; }
   .btn-wa { background: #25D366; }
+  .btn-dark { background: #2a2342; border: 1px solid #44396b; color: #ffd700; }
   .row { display: flex; gap: 8px; }
   .row > * { flex: 1; }
 
   .prog-bar { width: 100%; height: 8px; background: #120e1f; border-radius: 8px; overflow: hidden; margin-top: 8px; display: none; }
   .prog-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #ff1744, #ffd700); transition: width 0.1s linear; }
   .note { text-align: center; font-size: 11px; color: #9c95b3; margin-top: 10px; line-height: 1.4; }
+
+  /* PHOTO CROPPER MODAL */
+  .crop-modal {
+    position: fixed; inset: 0; background: rgba(7, 5, 16, 0.94);
+    z-index: 100; display: none; align-items: center; justify-content: center;
+    padding: 14px;
+  }
+  .crop-modal.open { display: flex; }
+  .crop-box {
+    width: 100%; max-width: 390px; background: #1b162e;
+    border: 2px solid #ffd700; border-radius: 20px; padding: 14px; text-align: center;
+    box-shadow: 0 18px 44px rgba(0,0,0,0.8);
+  }
+  .crop-box h3 { font-size: 17px; color: #ffd700; font-weight: 900; }
+  .crop-box p { font-size: 11.5px; color: #cfc8e6; margin: 4px 0 10px; }
+  .crop-stage {
+    width: 280px; height: 280px; margin: 0 auto 10px; position: relative;
+    border-radius: 14px; overflow: hidden; background: #0b0814;
+    border: 2px solid #4e427d; touch-action: none;
+  }
+  #cropCanvas { width: 280px; height: 280px; display: block; cursor: grab; touch-action: none; }
+  #cropCanvas:active { cursor: grabbing; }
+  .crop-ctrl { margin: 8px 0; text-align: left; }
+  .crop-ctrl span { font-size: 11.5px; font-weight: 800; color: #ffe082; display: block; margin-bottom: 4px; }
+  .crop-ctrl input[type="range"] { width: 100%; accent-color: #ffd700; }
+
+  /* GAME STYLES */
+  .hud { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+  .hud-box { background: #120e1f; border: 1px solid #3c3261; border-radius: 12px; padding: 8px 6px; text-align: center; }
+  .hud-lbl { font-size: 10px; color: #b5aecf; font-weight: 800; text-transform: uppercase; }
+  .hud-val { font-size: 19px; font-weight: 900; color: #ffd700; margin-top: 2px; }
+  .game-wrap {
+    position: relative; width: 100%; border-radius: 18px; overflow: hidden;
+    border: 2px solid #ffd700; background: #0c0818; touch-action: none;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.65);
+  }
+  #gameCanvas { width: 100%; height: 430px; display: block; touch-action: none; }
+  .game-overlay {
+    position: absolute; inset: 0; background: rgba(11, 8, 22, 0.88);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 20px; text-align: center; z-index: 5;
+  }
+  .game-overlay.hidden { display: none; }
+  .game-overlay h2 { font-size: 24px; color: #ffd700; font-weight: 900; }
+  .game-overlay p { font-size: 13px; color: #dfd8f5; margin: 8px 0 14px; line-height: 1.45; }
+  .rank-pill {
+    display: inline-block; padding: 6px 14px; border-radius: 20px;
+    background: rgba(255,215,0,0.16); border: 1.5px solid #ffd700;
+    color: #ffd700; font-size: 14px; font-weight: 900; margin-bottom: 10px;
+  }
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="hero">
-    <h1>🎬 2027 AI Status Video Maker</h1>
-    <p>Photo upload karein → <b>AI khud Background hata dega</b> → Naam / Dukaan ke saath VIP WhatsApp Status Video banayein!</p>
+  <!-- UNIFIED MULTI-PAGE NAV -->
+  <div class="site-nav">
+    <a href="index.html" class="active">🎬 AI Video & Game</a>
+    <a href="challan.html">⚖️ Challan Prank</a>
+    <a href="secret.html">💌 Secret Box</a>
+    <a href="receipt.html">🧾 2027 Receipt</a>
+    <a href="shayari.html">🎆 1000 Shayari</a>
   </div>
 
-  <div class="panel">
-    <label style="margin-top:0;">1. Apni Photo Upload Karein (AI Auto BG Remove)</label>
-    <div class="upload-box">
-      <input type="file" id="photoInput" accept="image/*" onchange="handlePhoto(event)" />
-      <div class="upload-title">📸 Photo Select / Upload Karein</div>
-      <div class="upload-sub">Selfie ya apni photo daalein — AI background hata dega</div>
+  <!-- TOP NAVIGATION TABS -->
+  <div class="top-tabs">
+    <button id="tabBtnVideo" class="active" onclick="switchTab('video')">🎬 10s AI Video + Shorts Song</button>
+    <button id="tabBtnGame" onclick="switchTab('game')">🎮 2027 Gift Game</button>
+  </div>
+
+  <!-- ================= TAB 1: 10-SECOND AI STATUS VIDEO MAKER ================= -->
+  <div id="viewVideo" class="tab-view active">
+    <div class="hero">
+      <h1>🎬 2027 AI Status Video + Viral Song</h1>
+      <p>Photo <b>Crop</b> karein → <b>AI BG Remove</b> hoga → <b>Viral Shorts Hindi Song</b> ke saath 10s Status Video banayein!</p>
     </div>
-    <div id="aiStatus" class="ai-status"></div>
 
-    <div class="seg" id="cutoutSeg">
-      <button class="active" onclick="setCutoutMode('ai', this)">✨ AI BG Removed</button>
-      <button onclick="setCutoutMode('circle', this)">⭕ Original (Circle)</button>
+    <div class="panel">
+      <label style="margin-top:0;">1. Photo Upload & Crop Karein (AI Auto BG Remove)</label>
+      <div class="upload-box">
+        <input type="file" id="photoInput" accept="image/*" onchange="handlePhoto(event)" />
+        <div class="upload-title">📸 Photo Select Karein (Auto Crop Khulega)</div>
+        <div class="upload-sub">Photo zoom/crop karke set karein — AI background hata dega</div>
+      </div>
+      <div id="aiStatus" class="ai-status"></div>
+
+      <div class="seg" id="cutoutSeg">
+        <button class="active" onclick="setCutoutMode('ai', this)">✨ AI BG Removed</button>
+        <button onclick="setCutoutMode('circle', this)">⭕ Circle Frame</button>
+        <button onclick="reopenCropper()" id="recropBtn" style="display:none;color:#00f5d4;">✂️ Re-Crop</button>
+      </div>
+
+      <label>2. Aapka Naam (Owner / Person Name)</label>
+      <input type="text" id="ownerName" value="Deepak Verma" placeholder="Apna naam likhein..." maxlength="28" />
+
+      <label>3. Dukaan / Business Ka Naam (Optional)</label>
+      <input type="text" id="shopName" value="Verma Mobile & Electronics" placeholder="e.g. Sharma Kirana Store / Khali chhodein" maxlength="38" />
+
+      <label>4. Mobile Number / Tagline (Optional)</label>
+      <input type="text" id="phoneLine" value="Happy New Year 2027 • Sabhi Ko Shubhkamnayein" placeholder="e.g. Mo: 9876543210 ya koi wish" maxlength="46" />
+
+      <label>5. Viral Shorts Song / DJ Beat Chunein (10s Auto Hook)</label>
+      <div class="music-row">
+        <select id="songSelect" onchange="onSongSelectChange()">
+          <option value="reels_drop">🔥 Viral Reels Bass Drop (Shorts Beat)</option>
+          <option value="dhol">🥁 Desi Dhol DJ Remix (Shorts Beat)</option>
+          <option value="bolly">🎵 Bollywood Party Hook (Shorts Beat)</option>
+          <option value="bhangra">💥 Punjabi New Year Drop (Shorts Beat)</option>
+          <option value="romantic">❤️ Hindi Slowed + Reverb Vibe</option>
+        </select>
+        <button class="music-play-btn" id="previewAudioBtn" onclick="togglePreviewAudio()">🔊 Suno</button>
+      </div>
+
+      <div class="audio-upload">
+        <input type="file" id="customAudioInput" accept="audio/*" onchange="handleCustomAudio(event)" />
+        <span id="customAudioLabel">🎧 Apna Koi Bhi Viral Hindi MP3 Song Lagayein (10s Shorts Cut)</span>
+      </div>
+
+      <!-- 10-SECOND VIRAL HOOK TRIMMER FOR MP3 -->
+      <div class="trim-box" id="trimBox">
+        <div class="trim-head">
+          <span>✂️ 10s Viral Chorus Start Time</span>
+          <span id="trimVal">0s → 10s</span>
+        </div>
+        <input type="range" id="trimStart" min="0" max="60" value="0" step="1" oninput="updateTrimLabel()" />
+      </div>
+
+      <label>6. Video Theme Chunein</label>
+      <div class="seg" id="themeSeg">
+        <button class="active" onclick="setTheme('gold', this)">✨ Royal Gold</button>
+        <button onclick="setTheme('fire', this)">🎆 Fireworks</button>
+        <button onclick="setTheme('neon', this)">🔥 Neon VIP</button>
+      </div>
     </div>
 
-    <label>2. Aapka Naam (Owner / Person Name)</label>
-    <input type="text" id="ownerName" value="Deepak Verma" placeholder="Apna naam likhein..." maxlength="28" />
+    <!-- LIVE 9:16 VIDEO CANVAS -->
+    <div class="preview-wrap">
+      <canvas id="statusCanvas" width="720" height="1280"></canvas>
+      <div class="rec-badge" id="recBadge"><span class="rec-dot"></span> <span id="recTxt">RECORDING 10s...</span></div>
+    </div>
 
-    <label>3. Dukaan / Business Ka Naam (Optional)</label>
-    <input type="text" id="shopName" value="Verma Mobile & Electronics" placeholder="e.g. Sharma Kirana Store / Khali chhodein" maxlength="38" />
+    <div class="panel" style="padding:12px;">
+      <button class="btn btn-rec" id="recBtn" onclick="recordStatusVideo()">🎬 Download 10s Viral Status Video</button>
+      <div class="prog-bar" id="progBar"><div class="prog-fill" id="progFill"></div></div>
 
-    <label>4. Mobile Number / Tagline (Optional)</label>
-    <input type="text" id="phoneLine" value="Happy New Year 2027 • Sabhi Ko Shubhkamnayein" placeholder="e.g. Mo: 9876543210 ya koi wish" maxlength="46" />
-
-    <label>5. Video Theme Chunein</label>
-    <div class="seg" id="themeSeg">
-      <button class="active" onclick="setTheme('gold', this)">✨ Royal Gold</button>
-      <button onclick="setTheme('fire', this)">🎆 Fireworks</button>
-      <button onclick="setTheme('neon', this)">🔥 Neon VIP</button>
+      <div class="row">
+        <button class="btn btn-png" onclick="downloadHDPhoto()">🖼️ Save Status Photo</button>
+        <button class="btn btn-wa" onclick="shareTool()">🚀 Share on WhatsApp</button>
+      </div>
+      <p class="note">Tip: Video download hone ke baad seedha WhatsApp Status ya Instagram Reels/Story par lagayein!</p>
     </div>
   </div>
 
-  <!-- LIVE 9:16 VIDEO CANVAS -->
-  <div class="preview-wrap">
-    <canvas id="statusCanvas" width="720" height="1280"></canvas>
-    <div class="rec-badge" id="recBadge"><span class="rec-dot"></span> <span id="recTxt">RECORDING 7s...</span></div>
+  <!-- ================= TAB 2: 2027 VIRAL GIFT CATCHER GAME ================= -->
+  <div id="viewGame" class="tab-view">
+    <div class="hero">
+      <h1>🎮 2027 Gold & Gift Catcher</h1>
+      <p><b>25 Second</b> mein zyada se zyada 🎁 Gift (+10) aur 💰 Gold (+25) pakdo! 💣 Bomb (-30) se bachna!</p>
+    </div>
+
+    <div class="panel" style="padding:12px;">
+      <div class="hud">
+        <div class="hud-box">
+          <div class="hud-lbl">Score</div>
+          <div class="hud-val" id="gScore">0</div>
+        </div>
+        <div class="hud-box">
+          <div class="hud-lbl">Time Left</div>
+          <div class="hud-val" id="gTime">25s</div>
+        </div>
+        <div class="hud-box">
+          <div class="hud-lbl">Best</div>
+          <div class="hud-val" id="gBest">0</div>
+        </div>
+      </div>
+
+      <div class="game-wrap">
+        <canvas id="gameCanvas" width="400" height="460"></canvas>
+
+        <div class="game-overlay" id="gameOverlay">
+          <div style="font-size:48px;margin-bottom:6px;" id="ovIcon">🎁</div>
+          <h2 id="ovTitle">2027 Gift Catcher</h2>
+          <div class="rank-pill" id="ovRank" style="display:none;"></div>
+          <p id="ovDesc">Ungli se basket ko left-right slide karo!<br>🎁 Gift = +10 | 💰 Gold = +25 | 💣 Bomb = -30</p>
+          <button class="btn btn-rec" style="max-width:260px;" onclick="startGame()">▶️ Game Shuru Karein</button>
+          <button class="btn btn-wa" id="ovShareBtn" style="max-width:260px;display:none;" onclick="shareGameScore()">🚀 Doston Ko Challenge Bhejo</button>
+        </div>
+      </div>
+
+      <p class="note">Apna High Score banao aur WhatsApp group mein doston ko record todne ka challenge bhejo!</p>
+    </div>
   </div>
+</div>
 
-  <div class="panel" style="padding:12px;">
-    <button class="btn btn-rec" id="recBtn" onclick="recordStatusVideo()">🎬 Download 2027 Status Video (7 Sec)</button>
-    <div class="prog-bar" id="progBar"><div class="prog-fill" id="progFill"></div></div>
-
+<!-- ================= PHOTO CROPPER MODAL ================= -->
+<div class="crop-modal" id="cropModal">
+  <div class="crop-box">
+    <h3>✂️ Photo Crop & Zoom Karein</h3>
+    <p>Ungli se photo ko drag karein aur Zoom slider se apna chehra center mein set karein</p>
+    <div class="crop-stage">
+      <canvas id="cropCanvas" width="560" height="560"></canvas>
+    </div>
+    <div class="crop-ctrl">
+      <span>🔍 Zoom: <b id="zoomPct">100%</b></span>
+      <input type="range" id="cropZoom" min="0.6" max="3.0" step="0.02" value="1" oninput="updateCropZoom()" />
+    </div>
     <div class="row">
-      <button class="btn btn-png" onclick="downloadHDPhoto()">🖼️ Save Status Photo</button>
-      <button class="btn btn-wa" onclick="shareTool()">🚀 Share on WhatsApp</button>
+      <button class="btn btn-dark" onclick="closeCropper()">Cancel</button>
+      <button class="btn btn-rec" onclick="applyCroppedPhoto()">✅ Crop & AI BG Remove</button>
     </div>
-    <p class="note">Tip: Video download hone ke baad seedha WhatsApp Status ya Instagram Story par lagayein!</p>
   </div>
 </div>
 
 <script>
+// ================= TAB SWITCHER =================
+function switchTab(tab) {
+  stopPreview();
+  document.getElementById("tabBtnVideo").classList.toggle("active", tab === "video");
+  document.getElementById("tabBtnGame").classList.toggle("active", tab === "game");
+  document.getElementById("viewVideo").classList.toggle("active", tab === "video");
+  document.getElementById("viewGame").classList.toggle("active", tab === "game");
+}
+
+// ================= INTERACTIVE PHOTO CROPPER =================
+const cropCanvas = document.getElementById("cropCanvas");
+const cropCtx = cropCanvas.getContext("2d");
+let origUploadedImg = null;
+let cropScale = 1;
+let cropBaseScale = 1;
+let cropOffX = 0;
+let cropOffY = 0;
+let dragging = false;
+let dragStartX = 0, dragStartY = 0;
+
+function openCropper(img) {
+  origUploadedImg = img;
+  const CW = cropCanvas.width, CH = cropCanvas.height;
+  cropBaseScale = Math.max(CW / img.width, CH / img.height);
+  cropScale = 1;
+  cropOffX = 0;
+  cropOffY = 0;
+  document.getElementById("cropZoom").value = "1";
+  document.getElementById("zoomPct").textContent = "100%";
+  document.getElementById("cropModal").classList.add("open");
+  drawCropPreview();
+}
+
+function reopenCropper() {
+  if (origUploadedImg) openCropper(origUploadedImg);
+}
+
+function closeCropper() {
+  document.getElementById("cropModal").classList.remove("open");
+}
+
+function updateCropZoom() {
+  cropScale = parseFloat(document.getElementById("cropZoom").value || "1");
+  document.getElementById("zoomPct").textContent = Math.round(cropScale * 100) + "%";
+  drawCropPreview();
+}
+
+function drawCropPreview() {
+  if (!origUploadedImg) return;
+  const CW = cropCanvas.width, CH = cropCanvas.height;
+  cropCtx.clearRect(0, 0, CW, CH);
+  cropCtx.fillStyle = "#0b0814";
+  cropCtx.fillRect(0, 0, CW, CH);
+
+  const s = cropBaseScale * cropScale;
+  const dw = origUploadedImg.width * s;
+  const dh = origUploadedImg.height * s;
+  const dx = (CW - dw) / 2 + cropOffX;
+  const dy = (CH - dh) / 2 + cropOffY;
+  cropCtx.drawImage(origUploadedImg, dx, dy, dw, dh);
+
+  // Draw crisp framing guide overlay (rule-of-thirds + golden border)
+  cropCtx.strokeStyle = "rgba(255, 215, 0, 0.85)";
+  cropCtx.lineWidth = 4;
+  cropCtx.strokeRect(20, 20, CW - 40, CH - 40);
+  cropCtx.strokeStyle = "rgba(255, 255, 255, 0.25)";
+  cropCtx.lineWidth = 2;
+  cropCtx.beginPath();
+  cropCtx.arc(CW / 2, CH / 2, (CW - 48) / 2, 0, Math.PI * 2);
+  cropCtx.stroke();
+}
+
+function getPointerPos(e) {
+  const rect = cropCanvas.getBoundingClientRect();
+  const pt = e.touches ? e.touches[0] : e;
+  return {
+    x: ((pt.clientX - rect.left) / rect.width) * cropCanvas.width,
+    y: ((pt.clientY - rect.top) / rect.height) * cropCanvas.height
+  };
+}
+
+cropCanvas.addEventListener("mousedown", e => { dragging = true; const p = getPointerPos(e); dragStartX = p.x - cropOffX; dragStartY = p.y - cropOffY; });
+cropCanvas.addEventListener("touchstart", e => { dragging = true; const p = getPointerPos(e); dragStartX = p.x - cropOffX; dragStartY = p.y - cropOffY; }, { passive: true });
+window.addEventListener("mousemove", e => { if (!dragging) return; const p = getPointerPos(e); cropOffX = p.x - dragStartX; cropOffY = p.y - dragStartY; drawCropPreview(); });
+window.addEventListener("touchmove", e => { if (!dragging) return; const p = getPointerPos(e); cropOffX = p.x - dragStartX; cropOffY = p.y - dragStartY; drawCropPreview(); }, { passive: true });
+window.addEventListener("mouseup", () => { dragging = false; });
+window.addEventListener("touchend", () => { dragging = false; });
+
+async function applyCroppedPhoto() {
+  if (!origUploadedImg) return;
+  closeCropper();
+
+  // Render clean cropped image (without guide lines) at 640x640
+  const out = document.createElement("canvas");
+  out.width = 640; out.height = 640;
+  const octx = out.getContext("2d");
+  const factor = 640 / cropCanvas.width;
+  const s = cropBaseScale * cropScale * factor;
+  const dw = origUploadedImg.width * s;
+  const dh = origUploadedImg.height * s;
+  const dx = (640 - dw) / 2 + cropOffX * factor;
+  const dy = (640 - dh) / 2 + cropOffY * factor;
+  octx.drawImage(origUploadedImg, dx, dy, dw, dh);
+
+  rawImg = out;
+  cutoutCanvas = null;
+  document.getElementById("recropBtn").style.display = "inline-block";
+
+  const status = document.getElementById("aiStatus");
+  status.className = "ai-status loading";
+  status.textContent = "⏳ Cropped photo se AI background hata raha hai... (3-5 sec)";
+
+  if (selfieSegmentation) {
+    try {
+      await selfieSegmentation.send({ image: out });
+    } catch (e) {
+      status.className = "ai-status warn";
+      status.textContent = "⚠️ AI offline hai — Cropped Circle Frame use ho raha hai.";
+      cutoutMode = "circle";
+    }
+  } else {
+    status.className = "ai-status warn";
+    status.textContent = "⚠️ Cropped Circle Frame active hai.";
+    cutoutMode = "circle";
+  }
+}
+
+// ================= VIRAL SHORTS HINDI SONG ENGINE =================
+let customAudioBuffer = null;
+let repoSongs = {}; // stores discovered repo MP3s: song.mp3, song1.mp3, song2.mp3, song3.mp3
+let previewCtx = null;
+let previewPlaying = false;
+let trimStartSec = 0;
+
+// Auto-discover viral Hindi Shorts MP3s uploaded in GitHub repo
+(async function checkRepoSongs() {
+  const candidates = [
+    { file: "song.mp3", label: "🔥 Viral Hindi Short Song (Default)" },
+    { file: "song1.mp3", label: "🎵 Viral Hindi Short #1" },
+    { file: "song2.mp3", label: "💃 Viral Hindi Short #2" },
+    { file: "song3.mp3", label: "❤️ Viral Hindi Short #3" }
+  ];
+  const sel = document.getElementById("songSelect");
+  let firstKey = null;
+  for (const c of candidates) {
+    try {
+      const res = await fetch(c.file, { method: "HEAD" });
+      if (res.ok) {
+        const key = "repo_" + c.file;
+        repoSongs[key] = c.file;
+        const opt = document.createElement("option");
+        opt.value = key;
+        opt.textContent = c.label;
+        sel.insertBefore(opt, sel.firstChild);
+        if (!firstKey) firstKey = key;
+      }
+    } catch (e) {}
+  }
+  if (firstKey) {
+    sel.value = firstKey;
+    onSongSelectChange();
+  }
+})();
+
+function onSongSelectChange() {
+  stopPreview();
+  const val = document.getElementById("songSelect").value;
+  const trimBox = document.getElementById("trimBox");
+  if (val === "custom_mp3" || val.startsWith("repo_")) {
+    trimBox.classList.add("show");
+  } else {
+    trimBox.classList.remove("show");
+  }
+}
+
+function updateTrimLabel() {
+  trimStartSec = parseInt(document.getElementById("trimStart").value || "0", 10);
+  document.getElementById("trimVal").textContent = `${trimStartSec}s → ${trimStartSec + 10}s`;
+}
+
+async function handleCustomAudio(ev) {
+  const file = ev.target.files && ev.target.files[0];
+  if (!file) return;
+  stopPreview();
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const tmpCtx = new AC();
+    const arr = await file.arrayBuffer();
+    customAudioBuffer = await tmpCtx.decodeAudioData(arr);
+    const maxStart = Math.max(0, Math.floor(customAudioBuffer.duration - 10));
+    try { tmpCtx.close(); } catch (e) {}
+
+    const slider = document.getElementById("trimStart");
+    slider.max = String(maxStart);
+    // Auto-jump to ~25% of song (where Hindi song chorus/hook usually hits!)
+    const autoHook = maxStart > 20 ? Math.min(maxStart, Math.floor(customAudioBuffer.duration * 0.25)) : 0;
+    slider.value = String(autoHook);
+    updateTrimLabel();
+
+    const sel = document.getElementById("songSelect");
+    let opt = sel.querySelector('option[value="custom_mp3"]');
+    if (!opt) {
+      opt = document.createElement("option");
+      opt.value = "custom_mp3";
+      sel.insertBefore(opt, sel.firstChild);
+    }
+    opt.textContent = "🎧 Shorts Cut: " + file.name.slice(0, 24);
+    sel.value = "custom_mp3";
+    document.getElementById("customAudioLabel").textContent = "✅ MP3 Ready (Neeche se 10s Hook set karein)";
+    onSongSelectChange();
+  } catch (e) {
+    alert("Ye audio file read nahi ho saki — kripya MP3 file chunein.");
+  }
+}
+
+// High-Energy 10-Second Viral Shorts / Reels Drop Synthesizer
+function scheduleViralShortsBeat(actx, targetNode, style, durationSec) {
+  const now = actx.currentTime + 0.05;
+  const master = actx.createGain();
+  master.gain.setValueAtTime(0.8, now);
+  master.connect(targetNode);
+
+  // 1. Short 1.5s Viral Riser Sweep (like Instagram Reels / Shorts intro)
+  const riser = actx.createOscillator();
+  const rGain = actx.createGain();
+  riser.type = "sawtooth";
+  riser.frequency.setValueAtTime(160, now);
+  riser.frequency.exponentialRampToValueAtTime(980, now + 1.45);
+  rGain.gain.setValueAtTime(0.01, now);
+  rGain.gain.linearRampToValueAtTime(0.16, now + 1.4);
+  rGain.gain.exponentialRampToValueAtTime(0.001, now + 1.52);
+  riser.connect(rGain); rGain.connect(master);
+  riser.start(now); riser.stop(now + 1.55);
+
+  const presets = {
+    reels_drop: {
+      bpm: 132,
+      notes: [659.25, 783.99, 880.00, 1046.50, 880.00, 783.99, 659.25, 587.33, 659.25, 880.00, 1046.50, 1174.66, 1046.50, 880.00, 783.99, 659.25],
+      bass: [130.81, 146.83, 164.81, 196.00],
+      wave: "sawtooth",
+      dhol: true
+    },
+    dhol: {
+      bpm: 128,
+      notes: [523.25, 587.33, 659.25, 783.99, 880.00, 783.99, 659.25, 587.33, 523.25, 659.25, 783.99, 1046.50, 880.00, 783.99, 659.25, 523.25],
+      bass: [130.81, 130.81, 196.00, 146.83],
+      wave: "sawtooth",
+      dhol: true
+    },
+    bolly: {
+      bpm: 118,
+      notes: [587.33, 659.25, 783.99, 880.00, 783.99, 659.25, 587.33, 523.25, 659.25, 783.99, 880.00, 1046.50, 880.00, 783.99, 659.25, 587.33],
+      bass: [146.83, 196.00, 164.81, 130.81],
+      wave: "triangle",
+      dhol: true
+    },
+    bhangra: {
+      bpm: 138,
+      notes: [440.00, 523.25, 587.33, 659.25, 587.33, 523.25, 440.00, 392.00, 440.00, 587.33, 659.25, 880.00, 659.25, 587.33, 523.25, 440.00],
+      bass: [110.00, 110.00, 146.83, 164.81],
+      wave: "square",
+      dhol: true
+    },
+    romantic: {
+      bpm: 92,
+      notes: [523.25, 659.25, 783.99, 739.99, 659.25, 587.33, 523.25, 493.88, 523.25, 659.25, 880.00, 783.99, 659.25, 587.33, 523.25, 523.25],
+      bass: [130.81, 164.81, 174.61, 196.00],
+      wave: "sine",
+      dhol: false
+    }
+  };
+
+  const p = presets[style] || presets.reels_drop;
+  const beatDur = 60 / p.bpm;
+  const stepDur = beatDur / 2;
+  const dropStart = now + 1.5;
+  const totalSteps = Math.floor((durationSec - 1.4) / stepDur);
+
+  for (let i = 0; i < totalSteps; i++) {
+    const t = dropStart + i * stepDur;
+    const freq = p.notes[i % p.notes.length];
+
+    // Lead Synth
+    const osc = actx.createOscillator();
+    const g = actx.createGain();
+    osc.type = p.wave;
+    osc.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(0.001, t);
+    g.gain.linearRampToValueAtTime(p.wave === "sine" ? 0.24 : 0.13, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.001, t + stepDur * 0.9);
+    osc.connect(g); g.connect(master);
+    osc.start(t); osc.stop(t + stepDur);
+
+    // Punchy Kick / Bass Drop
+    if (i % 2 === 0) {
+      const kOsc = actx.createOscillator();
+      const kGain = actx.createGain();
+      kOsc.type = "sine";
+      kOsc.frequency.setValueAtTime(p.dhol ? 165 : 115, t);
+      kOsc.frequency.exponentialRampToValueAtTime(38, t + 0.14);
+      kGain.gain.setValueAtTime(p.dhol ? 0.46 : 0.22, t);
+      kGain.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+      kOsc.connect(kGain); kGain.connect(master);
+      kOsc.start(t); kOsc.stop(t + 0.17);
+    }
+
+    // Desi Dhol Tasha / Snare hit
+    if (p.dhol && (i % 4 === 2 || i % 8 === 7)) {
+      const dOsc = actx.createOscillator();
+      const dGain = actx.createGain();
+      dOsc.type = "triangle";
+      dOsc.frequency.setValueAtTime(340, t);
+      dOsc.frequency.exponentialRampToValueAtTime(135, t + 0.08);
+      dGain.gain.setValueAtTime(0.25, t);
+      dGain.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+      dOsc.connect(dGain); dGain.connect(master);
+      dOsc.start(t); dOsc.stop(t + 0.1);
+    }
+
+    // Sub Bassline
+    if (i % 4 === 0) {
+      const bFreq = p.bass[Math.floor(i / 4) % p.bass.length];
+      const bOsc = actx.createOscillator();
+      const bGain = actx.createGain();
+      bOsc.type = "triangle";
+      bOsc.frequency.setValueAtTime(bFreq, t);
+      bGain.gain.setValueAtTime(0.2, t);
+      bGain.gain.exponentialRampToValueAtTime(0.001, t + stepDur * 3.6);
+      bOsc.connect(bGain); bGain.connect(master);
+      bOsc.start(t); bOsc.stop(t + stepDur * 3.8);
+    }
+  }
+}
+
+async function buildAudioStreamForRecording(durationSec) {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const actx = new AC();
+    if (actx.state === "suspended") await actx.resume();
+    const dest = actx.createMediaStreamDestination();
+    const choice = document.getElementById("songSelect").value;
+    const offset = Math.max(0, trimStartSec);
+
+    if (choice === "custom_mp3" && customAudioBuffer) {
+      const src = actx.createBufferSource();
+      src.buffer = customAudioBuffer;
+      src.loop = true;
+      const safeOffset = offset < customAudioBuffer.duration ? offset : 0;
+      src.connect(dest);
+      src.connect(actx.destination);
+      src.start(0, safeOffset, durationSec + 0.1);
+      return { stream: dest.stream, actx };
+    }
+
+    if (choice.startsWith("repo_") && repoSongs[choice]) {
+      try {
+        const resp = await fetch(repoSongs[choice]);
+        const buf = await actx.decodeAudioData(await resp.arrayBuffer());
+        const src = actx.createBufferSource();
+        src.buffer = buf;
+        src.loop = true;
+        const safeOffset = offset < buf.duration ? offset : 0;
+        src.connect(dest);
+        src.connect(actx.destination);
+        src.start(0, safeOffset, durationSec + 0.1);
+        return { stream: dest.stream, actx };
+      } catch (e) {}
+    }
+
+    scheduleViralShortsBeat(actx, dest, choice, durationSec);
+    scheduleViralShortsBeat(actx, actx.destination, choice, durationSec);
+    return { stream: dest.stream, actx };
+  } catch (e) {
+    return null;
+  }
+}
+
+function stopPreview() {
+  if (previewCtx) {
+    try { previewCtx.close(); } catch (e) {}
+    previewCtx = null;
+  }
+  previewPlaying = false;
+  const btn = document.getElementById("previewAudioBtn");
+  if (btn) btn.textContent = "🔊 Suno";
+}
+
+async function togglePreviewAudio() {
+  if (previewPlaying) { stopPreview(); return; }
+  const btn = document.getElementById("previewAudioBtn");
+  btn.textContent = "⏹️ Roko";
+  previewPlaying = true;
+  const obj = await buildAudioStreamForRecording(10);
+  if (obj && obj.actx) {
+    previewCtx = obj.actx;
+    setTimeout(() => { if (previewPlaying) stopPreview(); }, 10000);
+  } else {
+    stopPreview();
+  }
+}
+
+// ================= VIDEO MAKER CANVAS & AI BG REMOVER =================
 const canvas = document.getElementById("statusCanvas");
 const ctx = canvas.getContext("2d");
 
 let theme = "gold";
-let cutoutMode = "ai"; // 'ai' or 'circle'
+let cutoutMode = "ai";
 let rawImg = null;
-let cutoutCanvas = null; // holds AI background-removed person image
+let cutoutCanvas = null;
 let isRecording = false;
 let selfieSegmentation = null;
 
-// Setup MediaPipe Selfie Segmentation
 function initAI() {
   if (typeof SelfieSegmentation === "undefined") return;
   try {
@@ -171,83 +787,52 @@ function initAI() {
     });
     selfieSegmentation.setOptions({ modelSelection: 1 });
     selfieSegmentation.onResults(onAIResults);
-  } catch (e) {
-    console.warn("AI init fallback:", e);
-  }
+  } catch (e) {}
 }
 initAI();
 
 function onAIResults(results) {
   const status = document.getElementById("aiStatus");
   try {
-    const w = results.image.width || 512;
-    const h = results.image.height || 512;
+    const w = results.image.width || 640;
+    const h = results.image.height || 640;
     const off = document.createElement("canvas");
     off.width = w; off.height = h;
     const octx = off.getContext("2d");
-
-    // Draw segmentation mask with slight softness
     octx.clearRect(0, 0, w, h);
     octx.drawImage(results.segmentationMask, 0, 0, w, h);
     octx.globalCompositeOperation = "source-in";
     octx.drawImage(results.image, 0, 0, w, h);
     octx.globalCompositeOperation = "source-over";
-
     cutoutCanvas = off;
     cutoutMode = "ai";
     status.className = "ai-status done";
-    status.textContent = "✅ AI ne Background hata diya! Video preview ready hai.";
+    status.textContent = "✅ Photo Crop + AI Background Remove Done! 10s Video ready.";
   } catch (e) {
     status.className = "ai-status warn";
-    status.textContent = "⚠️ Circle Frame mode active hai (Photo clear dikhegi).";
+    status.textContent = "⚠️ Cropped Circle Frame mode active hai.";
     cutoutMode = "circle";
   }
 }
 
-async function handlePhoto(ev) {
+function handlePhoto(ev) {
   const file = ev.target.files && ev.target.files[0];
   if (!file) return;
-  const status = document.getElementById("aiStatus");
-  status.className = "ai-status loading";
-  status.textContent = "⏳ AI aapki photo ka background hata raha hai... (3-5 sec)";
-
   const url = URL.createObjectURL(file);
   const img = new Image();
   img.crossOrigin = "anonymous";
-  img.onload = async () => {
-    rawImg = img;
-    cutoutCanvas = null;
-
-    if (selfieSegmentation) {
-      try {
-        // Resize large mobile photo to max 720px for fast AI processing
-        const maxSide = 720;
-        let tw = img.width, th = img.height;
-        if (Math.max(tw, th) > maxSide) {
-          const r = maxSide / Math.max(tw, th);
-          tw = Math.round(tw * r); th = Math.round(th * r);
-        }
-        const tmp = document.createElement("canvas");
-        tmp.width = tw; tmp.height = th;
-        tmp.getContext("2d").drawImage(img, 0, 0, tw, th);
-        await selfieSegmentation.send({ image: tmp });
-      } catch (e) {
-        status.className = "ai-status warn";
-        status.textContent = "⚠️ AI offline hai — Original Circle Frame use ho raha hai.";
-        cutoutMode = "circle";
-      }
-    } else {
-      status.className = "ai-status warn";
-      status.textContent = "⚠️ Circle Frame mode active hai.";
-      cutoutMode = "circle";
-    }
+  img.onload = () => {
+    openCropper(img);
+    ev.target.value = "";
   };
   img.src = url;
 }
 
 function setCutoutMode(m, btn) {
   cutoutMode = m;
-  document.querySelectorAll("#cutoutSeg button").forEach(b => b.classList.remove("active"));
+  document.querySelectorAll("#cutoutSeg button").forEach(b => {
+    if (b.id !== "recropBtn") b.classList.remove("active");
+  });
   btn.classList.add("active");
 }
 
@@ -257,13 +842,9 @@ function setTheme(t, btn) {
   btn.classList.add("active");
 }
 
-// Animated Fireworks & Sparkles Engine
 const sparkles = Array.from({ length: 55 }, () => ({
-  x: Math.random() * 720,
-  y: Math.random() * 1280,
-  r: 1.5 + Math.random() * 3.5,
-  vy: -0.6 - Math.random() * 1.4,
-  phase: Math.random() * Math.PI * 2
+  x: Math.random() * 720, y: Math.random() * 1280,
+  r: 1.5 + Math.random() * 3.5, vy: -0.6 - Math.random() * 1.4, phase: Math.random() * Math.PI * 2
 }));
 
 let fwParticles = [];
@@ -291,32 +872,21 @@ function drawFrame() {
   const th = THEMES[theme];
   const W = 720, H = 1280;
 
-  // 1. Background Gradient
   const g = ctx.createLinearGradient(0, 0, W, H);
-  g.addColorStop(0, th.bg1);
-  g.addColorStop(0.5, th.bg2);
-  g.addColorStop(1, th.bg3);
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, W, H);
+  g.addColorStop(0, th.bg1); g.addColorStop(0.5, th.bg2); g.addColorStop(1, th.bg3);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 
-  // 2. Rotating Golden Rays behind subject
   ctx.save();
   ctx.translate(W / 2, 610);
   ctx.rotate(tFrame * 0.008);
   for (let i = 0; i < 16; i++) {
     ctx.rotate(Math.PI / 8);
     ctx.fillStyle = "rgba(255, 215, 0, 0.055)";
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.lineTo(-42, -520);
-    ctx.lineTo(42, -520);
-    ctx.closePath();
-    ctx.fill();
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-42, -520); ctx.lineTo(42, -520); ctx.closePath(); ctx.fill();
   }
   ctx.restore();
 
-  // 3. Fireworks
-  if (tFrame % 38 === 0) spawnFirework();
+  if (tFrame % 36 === 0) spawnFirework();
   fwParticles.forEach(p => {
     p.x += p.vx; p.y += p.vy; p.vy += 0.05; p.life -= 0.022;
     ctx.globalAlpha = Math.max(0, p.life);
@@ -326,7 +896,6 @@ function drawFrame() {
   fwParticles = fwParticles.filter(p => p.life > 0);
   ctx.globalAlpha = 1;
 
-  // 4. Floating Sparkles
   sparkles.forEach(s => {
     s.y += s.vy;
     if (s.y < -10) { s.y = H + 10; s.x = Math.random() * W; }
@@ -335,57 +904,45 @@ function drawFrame() {
     ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
   });
 
-  // 5. Outer Luxury Border
-  ctx.strokeStyle = th.accent;
-  ctx.lineWidth = 8;
-  ctx.strokeRect(24, 24, W - 48, H - 48);
-  ctx.strokeStyle = "rgba(255,255,255,0.22)";
-  ctx.lineWidth = 2;
-  ctx.strokeRect(38, 38, W - 76, H - 76);
+  ctx.strokeStyle = th.accent; ctx.lineWidth = 8; ctx.strokeRect(24, 24, W - 48, H - 48);
+  ctx.strokeStyle = "rgba(255,255,255,0.22)"; ctx.lineWidth = 2; ctx.strokeRect(38, 38, W - 76, H - 76);
 
-  // 6. Top Animated Header ("HAPPY NEW YEAR 2027")
   const pulse = 1 + Math.sin(tFrame * 0.08) * 0.035;
   ctx.save();
-  ctx.translate(W / 2, 165);
-  ctx.scale(pulse, pulse);
+  ctx.translate(W / 2, 165); ctx.scale(pulse, pulse);
   ctx.textAlign = "center";
-  ctx.fillStyle = th.sub;
-  ctx.font = "900 34px sans-serif";
+  ctx.fillStyle = th.sub; ctx.font = "900 34px sans-serif";
   ctx.fillText("✨ HAPPY NEW YEAR ✨", 0, -45);
-
-  ctx.shadowColor = th.accent;
-  ctx.shadowBlur = 26;
-  ctx.fillStyle = th.accent;
-  ctx.font = "900 132px sans-serif";
+  ctx.shadowColor = th.accent; ctx.shadowBlur = 26;
+  ctx.fillStyle = th.accent; ctx.font = "900 132px sans-serif";
   ctx.fillText("2027", 0, 72);
-  ctx.restore();
-  ctx.shadowBlur = 0;
+  ctx.restore(); ctx.shadowBlur = 0;
 
-  // 7. Center Glowing Halo + Subject Photo (AI Cutout or Circle)
+  // Viral Shorts Music Visualizer Bars
+  for (let b = 0; b < 7; b++) {
+    const bh = 10 + Math.abs(Math.sin(tFrame * 0.18 + b * 0.9)) * 30;
+    ctx.fillStyle = th.accent;
+    ctx.fillRect(58 + b * 14, 886 - bh, 8, bh);
+    ctx.fillRect(W - 66 - b * 14, 886 - bh, 8, bh);
+  }
+
   const cx = W / 2, cy = 625;
   const halo = ctx.createRadialGradient(cx, cy, 40, cx, cy, 290);
-  halo.addColorStop(0, "rgba(255,215,0,0.42)");
-  halo.addColorStop(0.6, "rgba(255,145,0,0.12)");
-  halo.addColorStop(1, "rgba(0,0,0,0)");
-  ctx.fillStyle = halo;
-  ctx.beginPath(); ctx.arc(cx, cy, 290, 0, Math.PI * 2); ctx.fill();
+  halo.addColorStop(0, "rgba(255,215,0,0.42)"); halo.addColorStop(0.6, "rgba(255,145,0,0.12)"); halo.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(cx, cy, 290, 0, Math.PI * 2); ctx.fill();
 
   const srcImg = (cutoutMode === "ai" && cutoutCanvas) ? cutoutCanvas : rawImg;
   if (srcImg) {
     if (cutoutMode === "ai" && cutoutCanvas) {
-      // Draw AI cutout nicely fitted above the bottom banner
       const maxW = 540, maxH = 560;
       const ratio = Math.min(maxW / srcImg.width, maxH / srcImg.height);
-      const dw = srcImg.width * ratio;
-      const dh = srcImg.height * ratio;
+      const dw = srcImg.width * ratio, dh = srcImg.height * ratio;
       const bob = Math.sin(tFrame * 0.05) * 6;
       ctx.save();
-      ctx.shadowColor = th.accent;
-      ctx.shadowBlur = 22;
+      ctx.shadowColor = th.accent; ctx.shadowBlur = 22;
       ctx.drawImage(srcImg, cx - dw / 2, 915 - dh + bob, dw, dh);
       ctx.restore();
     } else {
-      // Crisp Golden Circle Frame
       const rad = 215;
       ctx.save();
       ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.closePath(); ctx.clip();
@@ -393,66 +950,45 @@ function drawFrame() {
       const dw = srcImg.width * ratio, dh = srcImg.height * ratio;
       ctx.drawImage(srcImg, cx - dw / 2, cy - dh / 2, dw, dh);
       ctx.restore();
-      ctx.strokeStyle = th.accent;
-      ctx.lineWidth = 10;
+      ctx.strokeStyle = th.accent; ctx.lineWidth = 10;
       ctx.beginPath(); ctx.arc(cx, cy, rad + 4, 0, Math.PI * 2); ctx.stroke();
     }
   } else {
-    // Placeholder prompt circle
-    ctx.strokeStyle = "rgba(255,215,0,0.6)";
-    ctx.setLineDash([12, 10]);
-    ctx.lineWidth = 4;
+    ctx.strokeStyle = "rgba(255,215,0,0.6)"; ctx.setLineDash([12, 10]); ctx.lineWidth = 4;
     ctx.beginPath(); ctx.arc(cx, cy, 175, 0, Math.PI * 2); ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = "rgba(255,255,255,0.8)";
-    ctx.textAlign = "center";
-    ctx.font = "bold 30px sans-serif";
+    ctx.fillStyle = "rgba(255,255,255,0.8)"; ctx.textAlign = "center"; ctx.font = "bold 30px sans-serif";
     ctx.fillText("📸 APNI PHOTO", cx, cy - 10);
-    ctx.fillText("UPLOAD KAREIN", cx, cy + 32);
+    ctx.fillText("UPLOAD & CROP", cx, cy + 32);
   }
 
-  // 8. Bottom Luxury Name & Shop Banner
   const owner = (document.getElementById("ownerName").value || "Aapka Naam").trim();
   const shop = (document.getElementById("shopName").value || "").trim();
   const phone = (document.getElementById("phoneLine").value || "").trim();
 
-  // Dark backdrop card at bottom
   const bx = 52, by = 910, bw = W - 104, bh = 285;
   ctx.fillStyle = "rgba(12, 8, 22, 0.88)";
-  roundRect(ctx, bx, by, bw, bh, 26);
-  ctx.fill();
-  ctx.strokeStyle = th.accent;
-  ctx.lineWidth = 4;
-  ctx.stroke();
+  roundRect(ctx, bx, by, bw, bh, 26); ctx.fill();
+  ctx.strokeStyle = th.accent; ctx.lineWidth = 4; ctx.stroke();
 
-  // Ribbon pill for Owner Name
   const rg = ctx.createLinearGradient(bx + 30, by - 26, bx + bw - 30, by + 34);
-  rg.addColorStop(0, th.ribbon1);
-  rg.addColorStop(1, th.ribbon2);
+  rg.addColorStop(0, th.ribbon1); rg.addColorStop(1, th.ribbon2);
   ctx.fillStyle = rg;
-  roundRect(ctx, bx + 44, by - 32, bw - 88, 68, 34);
-  ctx.fill();
+  roundRect(ctx, bx + 44, by - 32, bw - 88, 68, 34); ctx.fill();
 
   ctx.textAlign = "center";
-  ctx.fillStyle = th.ribbonTxt;
-  ctx.font = "900 36px sans-serif";
+  ctx.fillStyle = th.ribbonTxt; ctx.font = "900 36px sans-serif";
   ctx.fillText(owner.toUpperCase(), W / 2, by + 14);
 
-  // Shop / Business Name
   if (shop) {
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "900 36px sans-serif";
+    ctx.fillStyle = "#ffffff"; ctx.font = "900 36px sans-serif";
     ctx.fillText(shop, W / 2, by + 105);
   }
 
-  // Wish / Phone line
-  ctx.fillStyle = th.sub;
-  ctx.font = "bold 25px sans-serif";
+  ctx.fillStyle = th.sub; ctx.font = "bold 25px sans-serif";
   ctx.fillText(phone || "Naya Saal 2027 Ki Hardik Shubhkamnayein!", W / 2, shop ? by + 168 : by + 135);
 
-  // Bottom small watermark CTA
-  ctx.fillStyle = "rgba(255,255,255,0.65)";
-  ctx.font = "bold 20px sans-serif";
+  ctx.fillStyle = "rgba(255,255,255,0.65)"; ctx.font = "bold 20px sans-serif";
   ctx.fillText("🎆 Naya Saal 2027 Mubarak Ho! 🎆", W / 2, by + 235);
 
   requestAnimationFrame(drawFrame);
@@ -468,59 +1004,31 @@ function roundRect(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
-// Create celebratory background music stream for video recording
-function createFestiveAudioTrack(durationSec) {
-  try {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    const actx = new AC();
-    const dest = actx.createMediaStreamDestination();
-    const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 880, 1046.5, 1318.5];
-    const now = actx.currentTime;
-    for (let i = 0; i < Math.floor(durationSec * 2.5); i++) {
-      const freq = notes[i % notes.length];
-      const o = actx.createOscillator();
-      const g = actx.createGain();
-      o.type = "triangle";
-      o.frequency.setValueAtTime(freq, now + i * 0.4);
-      g.gain.setValueAtTime(0.001, now + i * 0.4);
-      g.gain.linearRampToValueAtTime(0.14, now + i * 0.4 + 0.04);
-      g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.4 + 0.36);
-      o.connect(g);
-      g.connect(dest);
-      g.connect(actx.destination);
-      o.start(now + i * 0.4);
-      o.stop(now + i * 0.4 + 0.38);
-    }
-    return { stream: dest.stream, actx };
-  } catch (e) {
-    return null;
-  }
-}
-
-// Record 7-second Status Video directly in browser
-function recordStatusVideo() {
+async function recordStatusVideo() {
   if (isRecording) return;
+  stopPreview();
   if (typeof MediaRecorder === "undefined" || !canvas.captureStream) {
     alert("Aapka browser direct video recording support nahi karta — kripya 'Save Status Photo' use karein ya Chrome browser mein kholein.");
     return;
   }
 
   isRecording = true;
-  const duration = 7000;
+  const duration = 10000;
   const recBtn = document.getElementById("recBtn");
   const recBadge = document.getElementById("recBadge");
+  const recTxt = document.getElementById("recTxt");
   const progBar = document.getElementById("progBar");
   const progFill = document.getElementById("progFill");
 
   recBtn.disabled = true;
-  recBtn.textContent = "⏳ Video Ban Raha Hai (7 Sec)...";
+  recBtn.textContent = "⏳ 10s Viral Video + Song Ban Raha Hai...";
   recBadge.classList.add("on");
   progBar.style.display = "block";
   progFill.style.width = "0%";
 
   spawnFirework();
   const videoStream = canvas.captureStream(30);
-  const audioObj = createFestiveAudioTrack(7);
+  const audioObj = await buildAudioStreamForRecording(10);
   const tracks = [...videoStream.getVideoTracks()];
   if (audioObj && audioObj.stream.getAudioTracks().length) {
     tracks.push(...audioObj.stream.getAudioTracks());
@@ -542,14 +1050,13 @@ function recordStatusVideo() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     const nameSlug = (document.getElementById("ownerName").value || "2027").trim().replace(/\s+/g, "_");
-    a.download = `HappyNewYear2027-${nameSlug}.${ext}`;
-    a.href = url;
-    a.click();
+    a.download = `HappyNewYear2027-Shorts-10s-${nameSlug}.${ext}`;
+    a.href = url; a.click();
 
     if (audioObj && audioObj.actx) { try { audioObj.actx.close(); } catch (e) {} }
     isRecording = false;
     recBtn.disabled = false;
-    recBtn.textContent = "🎬 Download 2027 Status Video (7 Sec)";
+    recBtn.textContent = "🎬 Download 10s Viral Status Video";
     recBadge.classList.remove("on");
     progBar.style.display = "none";
   };
@@ -557,7 +1064,10 @@ function recordStatusVideo() {
   recorder.start();
   const startTime = Date.now();
   const iv = setInterval(() => {
-    const pct = Math.min(100, ((Date.now() - startTime) / duration) * 100);
+    const elapsed = Date.now() - startTime;
+    const left = Math.max(0, Math.ceil((duration - elapsed) / 1000));
+    recTxt.textContent = `RECORDING ${left}s...`;
+    const pct = Math.min(100, (elapsed / duration) * 100);
     progFill.style.width = pct + "%";
     if (pct >= 100) clearInterval(iv);
   }, 100);
@@ -577,11 +1087,160 @@ function downloadHDPhoto() {
 
 function shareTool() {
   const url = window.location.origin + window.location.pathname;
-  const msg = `🎬 *2027 AI Status Video Maker*\nApni photo daalo → AI khud background hata dega → Apne naam ya dukaan ke naam ka VIP New Year 2027 WhatsApp Status Video banao!\n\nAbhi try karo 👇\n${url}`;
+  const msg = `🎬 *2027 AI Status Video Maker (10s Viral Song) + Challan Prank + Secret Box* 🔥\nApni photo crop karo → AI background hata dega → Viral Song ke saath apne naam ya dukaan ka VIP 2027 Status Video banao!\n\nAbhi try karo 👇\n${url}`;
   window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
 }
 
 drawFrame();
+
+// ================= TAB 2: 2027 GOLD & GIFT CATCHER GAME =================
+const gCanvas = document.getElementById("gameCanvas");
+const gCtx = gCanvas.getContext("2d");
+let gRunning = false;
+let gScore = 0;
+let gTimeLeft = 25;
+let gBest = parseInt(localStorage.getItem("hny2027_best") || "0", 10);
+document.getElementById("gBest").textContent = gBest;
+
+let playerX = 200;
+const playerW = 74;
+let items = [];
+let pops = [];
+let gTimerIv = null;
+let gSpawnTick = 0;
+
+function playBeep(freq, dur, type = "sine", vol = 0.16) {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const c = new AC();
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(vol, c.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + dur);
+    o.connect(g); g.connect(c.destination);
+    o.start(); o.stop(c.currentTime + dur + 0.02);
+  } catch (e) {}
+}
+
+function moveBasketFromEvent(e) {
+  const rect = gCanvas.getBoundingClientRect();
+  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+  const relX = ((clientX - rect.left) / rect.width) * gCanvas.width;
+  playerX = Math.max(playerW / 2, Math.min(gCanvas.width - playerW / 2, relX));
+}
+gCanvas.addEventListener("touchstart", moveBasketFromEvent, { passive: true });
+gCanvas.addEventListener("touchmove", moveBasketFromEvent, { passive: true });
+gCanvas.addEventListener("mousemove", e => { if (gRunning) moveBasketFromEvent(e); });
+
+function startGame() {
+  gRunning = true;
+  gScore = 0;
+  gTimeLeft = 25;
+  items = [];
+  pops = [];
+  playerX = gCanvas.width / 2;
+  document.getElementById("gScore").textContent = "0";
+  document.getElementById("gTime").textContent = "25s";
+  document.getElementById("gameOverlay").classList.add("hidden");
+  playBeep(660, 0.12, "triangle");
+
+  if (gTimerIv) clearInterval(gTimerIv);
+  gTimerIv = setInterval(() => {
+    gTimeLeft--;
+    document.getElementById("gTime").textContent = gTimeLeft + "s";
+    if (gTimeLeft <= 0) endGame();
+  }, 1000);
+}
+
+function endGame() {
+  gRunning = false;
+  clearInterval(gTimerIv);
+  if (gScore > gBest) {
+    gBest = gScore;
+    localStorage.setItem("hny2027_best", String(gBest));
+    document.getElementById("gBest").textContent = gBest;
+  }
+  playBeep(523, 0.15, "triangle");
+  setTimeout(() => playBeep(784, 0.25, "triangle"), 140);
+
+  let rank = "🔥 2027 Lucky Star";
+  if (gScore >= 300) rank = "👑 2027 Billionaire Boss";
+  else if (gScore >= 180) rank = "💎 2027 VIP Champion";
+  else if (gScore >= 90) rank = "🎉 2027 Party King";
+
+  document.getElementById("ovIcon").textContent = "🏆";
+  document.getElementById("ovTitle").textContent = `Score: ${gScore}`;
+  const rk = document.getElementById("ovRank");
+  rk.style.display = "inline-block";
+  rk.textContent = rank;
+  document.getElementById("ovDesc").innerHTML = `Aapka Best Score: <b>${gBest}</b><br>Ab doston ko WhatsApp par challenge bhejo!`;
+  document.getElementById("ovShareBtn").style.display = "block";
+  document.getElementById("gameOverlay").classList.remove("hidden");
+}
+
+function shareGameScore() {
+  const url = window.location.origin + window.location.pathname;
+  const msg = `🎮 Maine *2027 Gift Catcher Game* mein *${gScore}* score banaya! 🏆\nKya tum mera record tod sakte ho? Saath hi apni photo ka 10s AI 2027 Status Video bhi banao 👇\n${url}`;
+  window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
+}
+
+function gameLoop() {
+  const W = gCanvas.width, H = gCanvas.height;
+  const bg = gCtx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, "#150b2e"); bg.addColorStop(1, "#080512");
+  gCtx.fillStyle = bg; gCtx.fillRect(0, 0, W, H);
+
+  if (gRunning) {
+    gSpawnTick++;
+    if (gSpawnTick % 24 === 0) {
+      const r = Math.random();
+      let type = "gift", emoji = "🎁", pts = 10, spd = 3.2 + Math.random() * 2.2;
+      if (r > 0.78) { type = "bomb"; emoji = "💣"; pts = -30; spd = 3.8 + Math.random() * 2.4; }
+      else if (r > 0.55) { type = "gold"; emoji = "💰"; pts = 25; spd = 4.2 + Math.random() * 2.2; }
+      items.push({ x: 24 + Math.random() * (W - 48), y: -24, emoji, pts, spd, type });
+    }
+
+    const basketY = H - 54;
+    for (let i = items.length - 1; i >= 0; i--) {
+      const it = items[i];
+      it.y += it.spd;
+      gCtx.font = "32px sans-serif";
+      gCtx.textAlign = "center";
+      gCtx.fillText(it.emoji, it.x, it.y);
+
+      if (it.y >= basketY - 12 && it.y <= basketY + 26 && Math.abs(it.x - playerX) < playerW * 0.62) {
+        gScore = Math.max(0, gScore + it.pts);
+        document.getElementById("gScore").textContent = gScore;
+        pops.push({ x: it.x, y: basketY - 18, txt: it.pts > 0 ? `+${it.pts}` : `${it.pts}`, col: it.pts > 0 ? "#00f5d4" : "#ff5252", life: 1 });
+        playBeep(it.pts > 0 ? (it.pts === 25 ? 980 : 720) : 160, 0.1, it.pts > 0 ? "triangle" : "sawtooth");
+        items.splice(i, 1);
+      } else if (it.y > H + 30) {
+        items.splice(i, 1);
+      }
+    }
+
+    gCtx.fillStyle = "#ffd700";
+    roundRect(gCtx, playerX - playerW / 2, basketY, playerW, 24, 10);
+    gCtx.fill();
+    gCtx.fillStyle = "#140c02";
+    gCtx.font = "900 13px sans-serif";
+    gCtx.textAlign = "center";
+    gCtx.fillText("2027", playerX, basketY + 17);
+
+    pops.forEach(p => {
+      p.y -= 1.6; p.life -= 0.035;
+      gCtx.globalAlpha = Math.max(0, p.life);
+      gCtx.fillStyle = p.col;
+      gCtx.font = "900 20px sans-serif";
+      gCtx.fillText(p.txt, p.x, p.y);
+    });
+    pops = pops.filter(p => p.life > 0);
+    gCtx.globalAlpha = 1;
+  }
+
+  requestAnimationFrame(gameLoop);
+}
+gameLoop();
 </script>
 </body>
 </html>
