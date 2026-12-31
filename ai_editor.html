@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<!-- MONETAG VERIFICATION META TAG -->
+<meta name="monetag" content="efc68e7b828a145a6c76a81ba5ac303e" />
+<!-- MONETAG VIGNETTE AD SCRIPT -->
+<script>(function(s){s.dataset.zone='12595649',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+<title>2027 AI Pro Photo Editor ✨ | BG Change, Face Smooth & Viral Edit</title>
+<meta name="description" content="Kaisi bhi photo upload karein — AI background badal kar, face smooth aur clear karke 2027 ka trending Insta/WhatsApp edit banayein!" />
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js" crossorigin="anonymous"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body {
+    background: radial-gradient(circle at top, #21103d 0%, #0b0814 75%);
+    color: #fff; min-height: 100vh; display: flex; justify-content: center;
+    padding: 12px 12px 48px; overflow-x: hidden;
+  }
+  .app { width: 100%; max-width: 440px; }
+
+  /* UNIFIED MULTI-PAGE NAVIGATION BAR */
+  .site-nav {
+    display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    background: #19142b; padding: 6px; border-radius: 14px;
+    border: 1.5px solid #3a315e; margin-bottom: 12px; scrollbar-width: none;
+  }
+  .site-nav::-webkit-scrollbar { display: none; }
+  .site-nav a {
+    white-space: nowrap; flex: 0 0 auto; text-decoration: none;
+    padding: 8px 11px; border-radius: 10px; font-size: 12px; font-weight: 800;
+    color: #cfc8e8; background: #110d1f; border: 1px solid #2e264d;
+    transition: all 0.15s;
+  }
+  .site-nav a.active {
+    background: linear-gradient(135deg, #d4af37, #ef6c00);
+    color: #140f24; border-color: #ffd700;
+  }
+
+  .hero {
+    text-align: center; background: rgba(255,215,0,0.08);
+    border: 1.5px solid rgba(255,215,0,0.45); border-radius: 18px;
+    padding: 12px; margin-bottom: 12px;
+  }
+  .hero h1 { font-size: 19px; font-weight: 900; color: #ffd700; }
+  .hero p { font-size: 12px; color: #dfd8f5; margin-top: 3px; line-height: 1.38; }
+
+  .panel {
+    background: #1a152b; border: 1px solid #332b52; border-radius: 18px;
+    padding: 14px; margin-bottom: 12px; box-shadow: 0 12px 28px rgba(0,0,0,0.45);
+  }
+  label { display: block; font-size: 12px; color: #dcd6f0; font-weight: 700; margin: 10px 0 5px; }
+
+  .upload-box {
+    border: 2px dashed #ffd700; border-radius: 14px; padding: 13px;
+    text-align: center; background: rgba(255,215,0,0.06); cursor: pointer;
+    position: relative;
+  }
+  .upload-box input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+  .upload-title { font-size: 14px; font-weight: 900; color: #ffd700; }
+  .upload-sub { font-size: 11px; color: #cfc8e6; margin-top: 2px; }
+
+  .ai-status {
+    margin-top: 8px; padding: 8px 10px; border-radius: 10px;
+    font-size: 12px; font-weight: 700; text-align: center; display: none;
+  }
+  .ai-status.loading { display: block; background: #2d224a; color: #ffca28; border: 1px solid #ffca28; }
+  .ai-status.done { display: block; background: #10331e; color: #a5f3c4; border: 1px solid #2ecc71; }
+  .ai-status.warn { display: block; background: #3b2210; color: #ffd180; border: 1px solid #ff9100; }
+
+  /* TEMPLATE STYLE CARDS */
+  .tpl-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; margin-top: 6px;
+  }
+  .tpl-btn {
+    padding: 9px 5px; border-radius: 12px; border: 1.5px solid #3b335c;
+    background: #120e21; color: #dcd6f0; font-size: 11px; font-weight: 800;
+    cursor: pointer; text-align: center; line-height: 1.25;
+  }
+  .tpl-btn span { display: block; font-size: 18px; margin-bottom: 3px; }
+  .tpl-btn.active {
+    background: linear-gradient(135deg, #ffd700, #ff9100);
+    color: #140f24; border-color: #ffd700; box-shadow: 0 4px 14px rgba(255,215,0,0.35);
+  }
+
+  /* LIVE CANVAS */
+  .canvas-wrap {
+    position: relative; width: 100%; max-width: 350px; margin: 0 auto 10px;
+    border-radius: 16px; overflow: hidden; border: 2px solid #ffd700;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.65); background: #0a0714;
+    touch-action: none;
+  }
+  #editCanvas { width: 100%; height: auto; display: block; cursor: grab; touch-action: none; }
+  #editCanvas:active { cursor: grabbing; }
+  .drag-hint { text-align: center; font-size: 11px; color: #00f5d4; font-weight: 800; margin-bottom: 10px; }
+
+  input[type="text"] {
+    width: 100%; padding: 11px 12px; border-radius: 11px;
+    border: 1.5px solid #3b335c; background: #100d1c; color: #fff;
+    font-size: 14px; font-weight: 700; outline: none;
+  }
+  input[type="text"]:focus { border-color: #ffd700; }
+
+  .sliders { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+  .sl-box span { display: block; font-size: 11px; color: #ffe082; font-weight: 800; margin-bottom: 3px; }
+  .sl-box input[type="range"] { width: 100%; accent-color: #ffd700; }
+
+  .toggle-row { display: flex; gap: 7px; margin-top: 8px; }
+  .t-chip {
+    flex: 1; padding: 9px 6px; border-radius: 11px; border: 1.5px solid #3b335c;
+    background: #120e21; color: #cfc8e6; font-size: 11.5px; font-weight: 800; cursor: pointer;
+  }
+  .t-chip.active { background: #00f5d4; color: #0b181a; border-color: #00f5d4; }
+
+  .btn {
+    width: 100%; padding: 13px; border: none; border-radius: 13px; margin-top: 9px;
+    font-size: 14.5px; font-weight: 900; cursor: pointer; color: #fff;
+  }
+  .btn-dl { background: linear-gradient(135deg, #ff1744, #ff9100); box-shadow: 0 6px 20px rgba(255,23,68,0.45); }
+  .btn-wa { background: #25D366; }
+  .note { text-align: center; font-size: 11px; color: #9c95b3; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="site-nav">
+    <a href="index.html">🎬 AI Video & Game</a>
+    <a href="ai_editor.html" class="active">✨ AI Photo Edit</a>
+    <a href="poster.html">🖼️ Photo Poster</a>
+    <a href="challan.html">⚖️ Challan Prank</a>
+    <a href="secret.html">💌 Secret Box</a>
+    <a href="receipt.html">🧾 2027 Receipt</a>
+    <a href="shayari.html">🎆 1000 Shayari</a>
+  </div>
+
+  <div class="hero">
+    <h1>✨ 2027 AI Pro Photo Editor</h1>
+    <p>Kaisi bhi photo upload karein → <b>AI BG Change + Face Clear & Smooth</b> → Trending 2027 Magazine / Triple-Pose / Sunset Edit banayein!</p>
+  </div>
+
+  <!-- 1. UPLOAD & STYLE -->
+  <div class="panel">
+    <label style="margin-top:0;">1. Apni Photo Upload Karein (AI Auto BG Remove + Face Smooth)</label>
+    <div class="upload-box">
+      <input type="file" id="photoInput" accept="image/*" onchange="handlePhoto(event)" />
+      <div class="upload-title">📸 Photo Select Karein</div>
+      <div class="upload-sub">Selfie ya full photo — AI khud clear, smooth aur BG change kar dega</div>
+    </div>
+    <div id="aiStatus" class="ai-status"></div>
+
+    <label>2. Trending 2027 Edit Style Chunein (6 Viral Styles)</label>
+    <div class="tpl-grid" id="tplGrid">
+      <button class="tpl-btn active" onclick="setTpl('gold_triple', this)"><span>👑</span>Gold 3x Pose</button>
+      <button class="tpl-btn" onclick="setTpl('red_mag', this)"><span>🔴</span>Red Magazine</button>
+      <button class="tpl-btn" onclick="setTpl('cyan_double', this)"><span>🩵</span>Cyan 2x Cloud</button>
+      <button class="tpl-btn" onclick="setTpl('sunset_road', this)"><span>🌅</span>Sunset 2027</button>
+      <button class="tpl-btn" onclick="setTpl('nature_cheers', this)"><span>🌿</span>Nature Cheers</button>
+      <button class="tpl-btn" onclick="setTpl('orig_grade', this)"><span>🎨</span>Same BG Edit</button>
+    </div>
+  </div>
+
+  <!-- 2. LIVE PREVIEW CANVAS -->
+  <div class="canvas-wrap">
+    <canvas id="editCanvas" width="1080" height="1350"></canvas>
+  </div>
+  <div class="drag-hint">👆 Apni photo ko ungli se drag karke kahin bhi set karein!</div>
+
+  <!-- 3. FACE SMOOTH, COLOR & NAME CONTROLS -->
+  <div class="panel">
+    <label style="margin-top:0;">3. Face Smooth & Colour Enhance (AI Glow)</label>
+    <div class="toggle-row">
+      <button class="t-chip active" id="btnAutoSmooth" onclick="toggleAutoSmooth()">✨ Face Smooth: ON</button>
+      <button class="t-chip active" id="btnColorMatch" onclick="toggleColorMatch()">🎨 Auto BG Colour: ON</button>
+    </div>
+
+    <div class="sliders">
+      <div class="sl-box">
+        <span>✨ Face Smoothness</span>
+        <input type="range" id="slSmooth" min="0" max="100" value="55" oninput="renderEdit()" />
+      </div>
+      <div class="sl-box">
+        <span>☀️ Face Clear / Bright</span>
+        <input type="range" id="slBright" min="85" max="140" value="110" oninput="renderEdit()" />
+      </div>
+      <div class="sl-box">
+        <span>🌈 Colour Boost</span>
+        <input type="range" id="slSat" min="80" max="165" value="120" oninput="renderEdit()" />
+      </div>
+      <div class="sl-box">
+        <span>🔍 Photo Size</span>
+        <input type="range" id="slScale" min="0.55" max="1.8" step="0.02" value="1.0" oninput="renderEdit()" />
+      </div>
+    </div>
+
+    <label>4. Aapka Naam (Poster Par Signature Style Mein Aayega)</label>
+    <input type="text" id="userName" value="Deepak Verma" placeholder="Apna naam likhein..." maxlength="26" oninput="renderEdit()" />
+
+    <button class="btn btn-dl" onclick="downloadEdit()">⬇️ HD 2027 Photo Save Karein (PNG)</button>
+    <button class="btn btn-wa" onclick="shareEditor()">🚀 WhatsApp Par Doston Ko Bhejo</button>
+    <p class="note">HD 1080×1350 size — Instagram Post, Story aur WhatsApp Status ke liye bilkul perfect!</p>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById("editCanvas");
+const ctx = canvas.getContext("2d");
+
+let activeTpl = "gold_triple";
+let rawImg = null;
+let cutoutCanvas = null;
+let selfieSegmentation = null;
+let autoSmooth = true;
+let autoColorMatch = true;
+
+let subX = 0;
+let subY = 0;
+let dragging = false;
+let dragStartX = 0, dragStartY = 0;
+
+// Initialize MediaPipe AI Selfie Segmentation
+function initAI() {
+  if (typeof SelfieSegmentation === "undefined") return;
+  try {
+    selfieSegmentation = new SelfieSegmentation({
+      locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/${file}`
+    });
+    selfieSegmentation.setOptions({ modelSelection: 1 });
+    selfieSegmentation.onResults(onAIResults);
+  } catch (e) {}
+}
+initAI();
+
+function onAIResults(results) {
+  const status = document.getElementById("aiStatus");
+  try {
+    const w = results.image.width || 720;
+    const h = results.image.height || 720;
+    const off = document.createElement("canvas");
+    off.width = w; off.height = h;
+    const octx = off.getContext("2d");
+    octx.clearRect(0, 0, w, h);
+    // Slight feather on mask edges for natural blending
+    octx.filter = "blur(1.2px)";
+    octx.drawImage(results.segmentationMask, 0, 0, w, h);
+    octx.filter = "none";
+    octx.globalCompositeOperation = "source-in";
+    octx.drawImage(results.image, 0, 0, w, h);
+    octx.globalCompositeOperation = "source-over";
+    cutoutCanvas = off;
+    status.className = "ai-status done";
+    status.textContent = "✅ AI Background Change + Face Smooth Ready! Neeche se style badal kar dekhein.";
+    renderEdit();
+  } catch (e) {
+    status.className = "ai-status warn";
+    status.textContent = "⚠️ Same BG Colour Edit mode active hai.";
+    renderEdit();
+  }
+}
+
+function handlePhoto(ev) {
+  const file = ev.target.files && ev.target.files[0];
+  if (!file) return;
+  const status = document.getElementById("aiStatus");
+  status.className = "ai-status loading";
+  status.textContent = "⏳ AI aapki photo clear, smooth aur BG remove kar raha hai... (3-5 sec)";
+
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.crossOrigin = "anonymous";
+  img.onload = async () => {
+    rawImg = img;
+    cutoutCanvas = null;
+    subX = 0; subY = 0;
+    renderEdit();
+
+    if (selfieSegmentation) {
+      try {
+        const maxSide = 840;
+        let tw = img.width, th = img.height;
+        if (Math.max(tw, th) > maxSide) {
+          const r = maxSide / Math.max(tw, th);
+          tw = Math.round(tw * r); th = Math.round(th * r);
+        }
+        const tmp = document.createElement("canvas");
+        tmp.width = tw; tmp.height = th;
+        tmp.getContext("2d").drawImage(img, 0, 0, tw, th);
+        await selfieSegmentation.send({ image: tmp });
+      } catch (e) {
+        status.className = "ai-status warn";
+        status.textContent = "⚠️ AI offline hai — Colour & Face Smooth Edit active hai.";
+      }
+    }
+  };
+  img.src = url;
+}
+
+function setTpl(t, btn) {
+  activeTpl = t;
+  subX = 0; subY = 0;
+  document.querySelectorAll(".tpl-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderEdit();
+}
+
+function toggleAutoSmooth() {
+  autoSmooth = !autoSmooth;
+  const b = document.getElementById("btnAutoSmooth");
+  b.classList.toggle("active", autoSmooth);
+  b.textContent = autoSmooth ? "✨ Face Smooth: ON" : "✨ Face Smooth: OFF";
+  renderEdit();
+}
+
+function toggleColorMatch() {
+  autoColorMatch = !autoColorMatch;
+  const b = document.getElementById("btnColorMatch");
+  b.classList.toggle("active", autoColorMatch);
+  b.textContent = autoColorMatch ? "🎨 Auto BG Colour: ON" : "🎨 Auto BG Colour: OFF";
+  renderEdit();
+}
+
+// Drag subject on canvas
+function getCanvasPt(e) {
+  const rect = canvas.getBoundingClientRect();
+  const pt = e.touches ? e.touches[0] : e;
+  return {
+    x: ((pt.clientX - rect.left) / rect.width) * canvas.width,
+    y: ((pt.clientY - rect.top) / rect.height) * canvas.height
+  };
+}
+canvas.addEventListener("mousedown", e => { dragging = true; const p = getCanvasPt(e); dragStartX = p.x - subX; dragStartY = p.y - subY; });
+canvas.addEventListener("touchstart", e => { dragging = true; const p = getCanvasPt(e); dragStartX = p.x - subX; dragStartY = p.y - subY; }, { passive: true });
+window.addEventListener("mousemove", e => { if (!dragging) return; const p = getCanvasPt(e); subX = p.x - dragStartX; subY = p.y - dragStartY; renderEdit(); });
+window.addEventListener("touchmove", e => { if (!dragging) return; const p = getCanvasPt(e); subX = p.x - dragStartX; subY = p.y - dragStartY; renderEdit(); }, { passive: true });
+window.addEventListener("mouseup", () => { dragging = false; });
+window.addEventListener("touchend", () => { dragging = false; });
+
+// Build Face-Smoothed & Color-Graded Subject Buffer
+function buildEnhancedSubject(src, tintFilter) {
+  if (!src) return null;
+  const w = src.width, h = src.height;
+  const c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  const x = c.getContext("2d");
+
+  const bright = parseInt(document.getElementById("slBright").value || "110", 10);
+  const sat = parseInt(document.getElementById("slSat").value || "120", 10);
+  const smoothAmt = autoSmooth ? parseInt(document.getElementById("slSmooth").value || "55", 10) : 0;
+  const contrast = 104 + Math.round((bright - 100) * 0.25);
+
+  const baseFilter = `brightness(${bright}%) contrast(${contrast}%) saturate(${sat}%) ${autoColorMatch ? tintFilter : ''}`;
+
+  // 1. Crisp base layer
+  x.filter = baseFilter;
+  x.drawImage(src, 0, 0, w, h);
+
+  // 2. Portrait Skin Smooth & Soft Glow pass (retains sharp eyes/hair while smoothing skin!)
+  if (smoothAmt > 0) {
+    const blurPx = (smoothAmt / 100) * 4.2;
+    const alpha = (smoothAmt / 100) * 0.36;
+    x.save();
+    x.globalAlpha = alpha;
+    x.globalCompositeOperation = "soft-light";
+    x.filter = `${baseFilter} blur(${blurPx.toFixed(1)}px)`;
+    x.drawImage(src, 0, 0, w, h);
+    x.restore();
+
+    // Subtle clarity sheen
+    x.save();
+    x.globalAlpha = (smoothAmt / 100) * 0.16;
+    x.globalCompositeOperation = "screen";
+    x.filter = `brightness(115%) blur(${(blurPx * 1.3).toFixed(1)}px)`;
+    x.drawImage(src, 0, 0, w, h);
+    x.restore();
+  }
+  x.filter = "none";
+  return c;
+}
+
+// Helper: Draw Golden Fireworks Burst
+function drawFireworkBurst(cx, cy, rad, col) {
+  ctx.save();
+  for (let i = 0; i < 24; i++) {
+    const a = (Math.PI * 2 * i) / 24;
+    const g = ctx.createLinearGradient(cx, cy, cx + Math.cos(a) * rad, cy + Math.sin(a) * rad);
+    g.addColorStop(0, "rgba(255,255,255,0.95)");
+    g.addColorStop(0.5, col);
+    g.addColorStop(1, "rgba(255,215,0,0)");
+    ctx.strokeStyle = g;
+    ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    ctx.moveTo(cx + Math.cos(a) * 14, cy + Math.sin(a) * 14);
+    ctx.lineTo(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+// Helper: Draw glossy balloon
+function drawBalloon(bx, by, r, c1, c2) {
+  ctx.save();
+  const g = ctx.createRadialGradient(bx - r * 0.3, by - r * 0.3, r * 0.1, bx, by, r);
+  g.addColorStop(0, "#ffffff");
+  g.addColorStop(0.25, c1);
+  g.addColorStop(1, c2);
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.ellipse(bx, by, r * 0.88, r, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function renderEdit() {
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+  const scale = parseFloat(document.getElementById("slScale").value || "1.0");
+  const name = (document.getElementById("userName").value || "Deepak Verma").trim();
+  const useCutout = activeTpl !== "orig_grade" && cutoutCanvas;
+  const srcRaw = useCutout ? cutoutCanvas : rawImg;
+
+  // Tint filter matched to each template
+  const tints = {
+    gold_triple: "sepia(14%) contrast(108%)",
+    red_mag: "contrast(112%) sepia(10%) hue-rotate(-8deg)",
+    cyan_double: "hue-rotate(-8deg) saturate(112%)",
+    sunset_road: "sepia(22%) saturate(120%)",
+    nature_cheers: "brightness(104%) saturate(112%)",
+    orig_grade: "contrast(106%) saturate(115%)"
+  };
+  const subject = buildEnhancedSubject(srcRaw, tints[activeTpl] || "");
+
+  // ==================== TEMPLATE 1: GOLD TRIPLE-POSE 2027 ====================
+  if (activeTpl === "gold_triple") {
+    const bg = ctx.createRadialGradient(W/2, H*0.38, 60, W/2, H/2, H*0.75);
+    bg.addColorStop(0, "#3b2c12"); bg.addColorStop(0.45, "#171310"); bg.addColorStop(1, "#070608");
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+    // Smoky golden glow + Fireworks
+    drawFireworkBurst(110, 420, 155, "#ffd700");
+    drawFireworkBurst(W - 95, 460, 165, "#ffae00");
+
+    // Top Header
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#ffffff"; ctx.font = "italic 900 84px Georgia, serif";
+    ctx.fillText("Happy", W/2, 130);
+    const yg = ctx.createLinearGradient(0, 150, 0, 260);
+    yg.addColorStop(0, "#fff2a6"); yg.addColorStop(0.5, "#ffd700"); yg.addColorStop(1, "#c78c06");
+    ctx.fillStyle = yg; ctx.font = "italic 900 104px Georgia, serif";
+    ctx.fillText("New Year", W/2, 232);
+
+    // Side quotes
+    ctx.textAlign = "left"; ctx.fillStyle = "#f5e6c4"; ctx.font = "italic bold 28px Georgia, serif";
+    ctx.fillText("New Year...", 42, 110); ctx.fillText("New Dreams...", 42, 150); ctx.fillText("New Success...", 42, 190);
+    ctx.textAlign = "right"; ctx.font = "bold 23px sans-serif";
+    ctx.fillText("May this New Year", W - 40, 105);
+    ctx.fillText("bring new energy &", W - 40, 138);
+    ctx.fillText("endless happiness...", W - 40, 171);
+
+    // Giant 3D Metallic "2027" behind subject
+    ctx.save();
+    ctx.textAlign = "center";
+    ctx.font = "900 370px sans-serif";
+    ctx.shadowColor = "rgba(255, 200, 0, 0.7)"; ctx.shadowBlur = 40;
+    const g27 = ctx.createLinearGradient(0, 280, 0, 580);
+    g27.addColorStop(0, "#fff3b0"); g27.addColorStop(0.45, "#d49b1a"); g27.addColorStop(0.8, "#5c3b09"); g27.addColorStop(1, "#ffd700");
+    ctx.fillStyle = g27;
+    ctx.fillText("2027", W/2, 555);
+    ctx.strokeStyle = "#fff1a8"; ctx.lineWidth = 6;
+    ctx.strokeText("2027", W/2, 555);
+    ctx.restore();
+
+    if (subject) {
+      const baseH = 920 * scale;
+      const ratio = baseH / subject.height;
+      const dw = subject.width * ratio, dh = subject.height * ratio;
+
+      // Left & Right smaller clone poses (just like the viral reference!)
+      ctx.save();
+      ctx.globalAlpha = 0.88;
+      const sW = dw * 0.64, sH = dh * 0.64;
+      ctx.drawImage(subject, -sW * 0.14 + subX * 0.4, H - sH - 130 + subY * 0.4, sW, sH);
+      // Mirrored right clone
+      ctx.save();
+      ctx.translate(W + sW * 0.14 + subX * 0.4, H - sH - 110 + subY * 0.4);
+      ctx.scale(-1, 1);
+      ctx.drawImage(subject, 0, 0, sW, sH);
+      ctx.restore();
+      ctx.restore();
+
+      // Main Center Subject
+      ctx.save();
+      ctx.shadowColor = "rgba(0,0,0,0.75)"; ctx.shadowBlur = 35;
+      ctx.drawImage(subject, (W - dw)/2 + subX, H - dh - 40 + subY, dw, dh);
+      ctx.restore();
+    } else {
+      drawPlaceholder(W, H, "#ffd700");
+    }
+
+    // Bottom Vignette Fade
+    const fade = ctx.createLinearGradient(0, H - 380, 0, H);
+    fade.addColorStop(0, "rgba(7,6,8,0)"); fade.addColorStop(0.55, "rgba(7,6,8,0.85)"); fade.addColorStop(1, "rgba(7,6,8,0.98)");
+    ctx.fillStyle = fade; ctx.fillRect(0, H - 380, W, 380);
+
+    // Bottom Wishing Typography + Name
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#ffffff"; ctx.font = "bold 30px sans-serif";
+    ctx.fillText("Wishing you and your family a very", W/2, H - 235);
+    ctx.fillStyle = "#ffd700"; ctx.font = "italic 900 72px Georgia, serif";
+    ctx.fillText("Happy New Year 2027", W/2, H - 155);
+    ctx.fillStyle = "#e8dec8"; ctx.font = "600 24px sans-serif";
+    ctx.fillText("Let's welcome 2027 with new hopes & bigger dreams...", W/2, H - 102);
+    ctx.fillStyle = "#ffd700"; ctx.font = "800 26px sans-serif";
+    ctx.fillText("—  HAPPY NEW YEAR 2027  —", W/2, H - 42);
+
+    // Bottom-right signature name
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#f5e6c4"; ctx.font = "italic 700 24px Georgia, serif";
+    ctx.fillText("With Best Wishes...", W - 36, H - 96);
+    ctx.fillStyle = "#ffd700"; ctx.font = "italic 900 42px Georgia, serif";
+    ctx.fillText(name, W - 36, H - 46);
+  }
+
+  // ==================== TEMPLATE 2: RED MAGAZINE GHOST 2027 ====================
+  else if (activeTpl === "red_mag") {
+    const bg = ctx.createRadialGradient(W/2, H*0.42, 80, W/2, H/2, H*0.75);
+    bg.addColorStop(0, "#b71c1c"); bg.addColorStop(0.6, "#7a0909"); bg.addColorStop(1, "#380202");
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+    // Subtle editorial horizontal speed lines
+    ctx.fillStyle = "rgba(255,255,255,0.06)";
+    for (let y = 120; y < H - 120; y += 22) { ctx.fillRect(0, y, W, 2); }
+
+    // Giant Cream "2027" behind subject
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#f5ebd6"; ctx.font = "900 430px Impact, sans-serif";
+    ctx.fillText("2027", W/2, 430);
+
+    if (subject) {
+      const baseH = 1040 * scale;
+      const ratio = baseH / subject.height;
+      const dw = subject.width * ratio, dh = subject.height * ratio;
+
+      // Blurred motion-ghost echo on the left!
+      ctx.save();
+      ctx.globalAlpha = 0.48;
+      ctx.filter = "blur(9px) brightness(95%)";
+      ctx.drawImage(subject, (W - dw)/2 - 190 + subX, H - dh - 85 + subY, dw * 0.96, dh * 0.96);
+      ctx.filter = "none";
+      ctx.restore();
+
+      // Sharp Foreground Subject
+      ctx.save();
+      ctx.shadowColor = "rgba(0,0,0,0.7)"; ctx.shadowBlur = 30;
+      ctx.drawImage(subject, (W - dw)/2 + 30 + subX, H - dh - 75 + subY, dw, dh);
+      ctx.restore();
+    } else {
+      drawPlaceholder(W, H, "#f5ebd6");
+    }
+
+    // Barcode at bottom right
+    ctx.fillStyle = "#f5ebd6";
+    for (let bx = W - 210; bx < W - 44; bx += 10) {
+      ctx.fillRect(bx, H - 175, (bx % 20 === 0) ? 6 : 3, 62);
+    }
+    ctx.textAlign = "center"; ctx.font = "900 22px monospace";
+    ctx.fillText("2027", W - 127, H - 90);
+
+    // Name tag at bottom left
+    ctx.textAlign = "left"; ctx.fillStyle = "#ffd700"; ctx.font = "900 38px sans-serif";
+    ctx.fillText(name.toUpperCase(), 44, H - 115);
+
+    // Editorial Footer Line
+    ctx.textAlign = "center"; ctx.fillStyle = "#f5ebd6"; ctx.font = "800 22px sans-serif";
+    ctx.fillText("NEW YEAR. NEW CHAPTER.  |  BIGGER DREAMS.  |  STRONGER YOU.", W/2, H - 42);
+  }
+
+  // ==================== TEMPLATE 3: CYAN DOUBLE-EXPOSURE 2027 ====================
+  else if (activeTpl === "cyan_double") {
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, "#d8f8fc"); bg.addColorStop(0.55, "#6cd7e3"); bg.addColorStop(1, "#005c6b");
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+    // Top-right bold 2026 / 2027 typography
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#081c24"; ctx.font = "900 135px Impact, sans-serif";
+    ctx.fillText("2026", W - 46, 195);
+    ctx.fillStyle = "#006978"; ctx.font = "900 165px Impact, sans-serif";
+    ctx.fillText("2027", W - 42, 345);
+    ctx.fillStyle = "#08303b"; ctx.fillRect(W - 410, 368, 366, 48);
+    ctx.fillStyle = "#ffffff"; ctx.font = "900 26px sans-serif";
+    ctx.fillText("A NEW JOURNEY", W - 62, 401);
+    ctx.fillStyle = "#081c24"; ctx.font = "900 38px sans-serif";
+    ctx.fillText("365 / 365", W - 56, 462);
+
+    if (subject) {
+      // 1. Giant faded portrait in the sky (double exposure effect)
+      const bigH = 1120 * scale;
+      const bigR = bigH / subject.height;
+      const bW = subject.width * bigR, bH = subject.height * bigR;
+      ctx.save();
+      ctx.globalAlpha = 0.62;
+      ctx.drawImage(subject, -bW * 0.12 + subX * 0.4, 40 + subY * 0.4, bW, bH);
+      ctx.restore();
+
+      // White dreamy cloud mist separating background & foreground
+      const mist = ctx.createLinearGradient(0, H * 0.56, 0, H);
+      mist.addColorStop(0, "rgba(255,255,255,0)");
+      mist.addColorStop(0.5, "rgba(255,255,255,0.88)");
+      mist.addColorStop(0.85, "rgba(210,250,255,0.92)");
+      mist.addColorStop(1, "rgba(0,92,107,0.95)");
+      ctx.fillStyle = mist; ctx.fillRect(0, H * 0.56, W, H * 0.44);
+
+      // 2. Sharp foreground subject
+      const fgH = 820 * scale;
+      const fgR = fgH / subject.height;
+      const fW = subject.width * fgR, fH = subject.height * fgR;
+      ctx.save();
+      ctx.shadowColor = "rgba(0,40,50,0.45)"; ctx.shadowBlur = 24;
+      ctx.drawImage(subject, (W - fW)/2 + subX, H - fH - 80 + subY, fW, fH);
+      ctx.restore();
+    } else {
+      drawPlaceholder(W, H, "#005c6b");
+    }
+
+    // Glossy Teal Balloons
+    drawBalloon(105, 195, 76, "#26e3f0", "#005e6a");
+    drawBalloon(185, 365, 44, "#4ef0fa", "#007382");
+    drawBalloon(95, 920, 105, "#26e3f0", "#004e59");
+    drawBalloon(W - 95, 650, 72, "#26e3f0", "#005e6a");
+    drawBalloon(W - 70, 1180, 115, "#26e3f0", "#004852");
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#ffffff"; ctx.font = "900 34px sans-serif";
+    ctx.fillText(`—  HAPPY NEW YEAR 2027 • ${name.toUpperCase()}  —`, W/2, H - 36);
+  }
+
+  // ==================== TEMPLATE 4: GOLDEN SUNSET 2027 ====================
+  else if (activeTpl === "sunset_road") {
+    // Warm Golden Sunset Sky
+    const sky = ctx.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, "#7585a3"); sky.addColorStop(0.32, "#e8b38e");
+    sky.addColorStop(0.56, "#ff9933"); sky.addColorStop(0.7, "#3b2c26"); sky.addColorStop(1, "#1c1718");
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+
+    // Glowing Sun
+    const sun = ctx.createRadialGradient(W*0.76, H*0.56, 12, W*0.76, H*0.56, 260);
+    sun.addColorStop(0, "#ffffff"); sun.addColorStop(0.22, "#ffe082"); sun.addColorStop(0.6, "rgba(255,140,0,0.35)"); sun.addColorStop(1, "rgba(255,140,0,0)");
+    ctx.fillStyle = sun; ctx.beginPath(); ctx.arc(W*0.76, H*0.56, 260, 0, Math.PI * 2); ctx.fill();
+
+    // Horizon silhouettes + Perspective Road
+    ctx.fillStyle = "#3a2e2e";
+    ctx.beginPath(); ctx.moveTo(0, H*0.62); ctx.quadraticCurveTo(W*0.3, H*0.56, W*0.6, H*0.62); ctx.lineTo(W, H*0.62); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.fill();
+    ctx.fillStyle = "#2b2528";
+    ctx.beginPath(); ctx.moveTo(W*0.44, H*0.62); ctx.lineTo(W*0.56, H*0.62); ctx.lineTo(W*1.05, H); ctx.lineTo(-W*0.05, H); ctx.closePath(); ctx.fill();
+
+    // Road center dashes
+    ctx.strokeStyle = "rgba(255,220,160,0.55)"; ctx.lineWidth = 6; ctx.setLineDash([28, 28]);
+    ctx.beginPath(); ctx.moveTo(W*0.5, H*0.63); ctx.lineTo(W*0.5, H); ctx.stroke(); ctx.setLineDash([]);
+
+    // Viral "THANK YOU FOR THE LESSONS / 2026->2027 / A NEW BEGINNING" Typography
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#181517"; ctx.font = "700 32px sans-serif";
+    ctx.fillText("THANK YOU FOR THE LESSONS.", W/2, 130);
+    ctx.font = "900 220px sans-serif";
+    ctx.fillText("2027", W/2, 365);
+    ctx.save(); ctx.globalAlpha = 0.32; ctx.font = "italic 900 120px sans-serif";
+    ctx.fillText("6", W/2 + 235, 225); ctx.restore();
+    ctx.fillStyle = "#181517"; ctx.font = "800 32px sans-serif";
+    ctx.fillText("A  N E W  B E G I N N I N G .", W/2, 430);
+
+    if (subject) {
+      const baseH = 840 * scale;
+      const ratio = baseH / subject.height;
+      const dw = subject.width * ratio, dh = subject.height * ratio;
+      ctx.save();
+      ctx.shadowColor = "rgba(255, 165, 50, 0.45)"; ctx.shadowBlur = 32;
+      ctx.drawImage(subject, (W - dw)/2 + subX, H - dh - 20 + subY, dw, dh);
+      ctx.restore();
+    } else {
+      drawPlaceholder(W, H, "#ffe082");
+    }
+
+    ctx.textAlign = "center"; ctx.fillStyle = "#ffe082"; ctx.font = "800 30px sans-serif";
+    ctx.fillText(name.toUpperCase() + "  •  2027", W/2, H - 36);
+  }
+
+  // ==================== TEMPLATE 5: NATURE CHEERS 2027 ====================
+  else if (activeTpl === "nature_cheers") {
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, "#62b6ff"); bg.addColorStop(0.45, "#cceeff"); bg.addColorStop(0.68, "#72b82a"); bg.addColorStop(1, "#2a5c0f");
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+    // Sunflare bokeh
+    const flare = ctx.createRadialGradient(W*0.8, H*0.48, 15, W*0.8, H*0.48, 220);
+    flare.addColorStop(0, "#ffffff"); flare.addColorStop(0.3, "rgba(255,240,150,0.85)"); flare.addColorStop(1, "rgba(255,240,150,0)");
+    ctx.fillStyle = flare; ctx.beginPath(); ctx.arc(W*0.8, H*0.48, 220, 0, Math.PI * 2); ctx.fill();
+
+    // "Cheers to 2027" Typography
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#0e141a"; ctx.font = "italic 900 105px Georgia, serif";
+    ctx.fillText("Cheers to", W/2, 165);
+    ctx.font = "900 205px Impact, sans-serif";
+    ctx.fillText("2027", W/2, 350);
+    // Yellow brush stroke underline
+    ctx.strokeStyle = "#ffd700"; ctx.lineWidth = 14; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(W*0.24, 372); ctx.quadraticCurveTo(W*0.5, 354, W*0.76, 372); ctx.stroke();
+
+    ctx.fillStyle = "#0e141a"; ctx.font = "800 30px sans-serif";
+    ctx.fillText("A YEAR OF GROWTH, HAPPINESS", W/2, 430);
+    ctx.fillText("AND SUCCESS.", W/2, 470);
+
+    if (subject) {
+      const baseH = 850 * scale;
+      const ratio = baseH / subject.height;
+      const dw = subject.width * ratio, dh = subject.height * ratio;
+      ctx.save();
+      ctx.shadowColor = "rgba(0,0,0,0.35)"; ctx.shadowBlur = 24;
+      ctx.drawImage(subject, (W - dw)/2 + subX, H - dh - 10 + subY, dw, dh);
+      ctx.restore();
+    } else {
+      drawPlaceholder(W, H, "#0e141a");
+    }
+
+    ctx.fillStyle = "rgba(10,30,10,0.75)";
+    ctx.fillRect(W/2 - 220, H - 82, 440, 56);
+    ctx.fillStyle = "#ffd700"; ctx.font = "900 30px sans-serif";
+    ctx.fillText(name.toUpperCase() + " ✨", W/2, H - 44);
+  }
+
+  // ==================== TEMPLATE 6: KEEP ORIGINAL BG + PRO COLOUR GRADE ====================
+  else if (activeTpl === "orig_grade") {
+    if (subject) {
+      const baseS = Math.max(W / subject.width, H / subject.height) * scale;
+      const dw = subject.width * baseS, dh = subject.height * baseS;
+      ctx.drawImage(subject, (W - dw)/2 + subX, (H - dh)/2 + subY, dw, dh);
+    } else {
+      ctx.fillStyle = "#181228"; ctx.fillRect(0, 0, W, H);
+      drawPlaceholder(W, H, "#ffd700");
+    }
+
+    // Top soft gradient so 2027 text always pops clearly
+    const topFade = ctx.createLinearGradient(0, 0, 0, 440);
+    topFade.addColorStop(0, "rgba(0,0,0,0.68)"); topFade.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = topFade; ctx.fillRect(0, 0, W, 440);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#ffe082"; ctx.font = "700 30px sans-serif";
+    ctx.fillText("THANK YOU FOR THE LESSONS", W/2, 115);
+    ctx.fillStyle = "#ffffff"; ctx.font = "900 215px sans-serif";
+    ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = 18;
+    ctx.fillText("2027", W/2, 325);
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = "#ffe082"; ctx.font = "800 30px sans-serif";
+    ctx.fillText("A  N E W  B E G I N N I N G", W/2, 385);
+
+    const botFade = ctx.createLinearGradient(0, H - 180, 0, H);
+    botFade.addColorStop(0, "rgba(0,0,0,0)"); botFade.addColorStop(1, "rgba(0,0,0,0.82)");
+    ctx.fillStyle = botFade; ctx.fillRect(0, H - 180, W, 180);
+    ctx.fillStyle = "#ffd700"; ctx.font = "italic 900 42px Georgia, serif";
+    ctx.fillText("With Best Wishes • " + name, W/2, H - 46);
+  }
+}
+
+function drawPlaceholder(W, H, col) {
+  ctx.save();
+  ctx.textAlign = "center";
+  ctx.strokeStyle = col; ctx.setLineDash([16, 12]); ctx.lineWidth = 5;
+  ctx.strokeRect(W/2 - 220, H*0.48, 440, 440);
+  ctx.setLineDash([]);
+  ctx.fillStyle = col; ctx.font = "900 42px sans-serif";
+  ctx.fillText("📸 PHOTO UPLOAD", W/2, H*0.64);
+  ctx.font = "700 28px sans-serif";
+  ctx.fillText("AI BG Change + Face Smooth", W/2, H*0.69);
+  ctx.restore();
+}
+
+function downloadEdit() {
+  const nm = (document.getElementById("userName").value || "2027").trim().replace(/\s+/g, "_");
+  const a = document.createElement("a");
+  a.download = `2027-AI-Edit-${activeTpl}-${nm}.png`;
+  a.href = canvas.toDataURL("image/png");
+  a.click();
+}
+
+function shareEditor() {
+  const url = window.location.origin + window.location.pathname;
+  const msg = `✨ *2027 AI Pro Photo Editor* 📸\nKaisi bhi photo upload karo → AI khud background badal dega, face smooth/clear kar dega aur 2027 ka trending Insta/WhatsApp edit bana dega!\n\nAbhi try karo 👇\n${url}`;
+  window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
+}
+
+renderEdit();
+</script>
+</body>
+</html>
